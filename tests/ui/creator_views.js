@@ -1,10 +1,20 @@
-// Checks the Creator in the situations around it: search finds it first, "הבורא · מרחוק" works from the exploded view
-// and from an isolated item, its names stay out of the model when seen from above, the whole view keeps the top name
-// below the phone's buttons (portrait and landscape), the ring moves smoothly when the camera tilts close by, the journey
-// "out" shows the Creator even if it was off, and isolating the Creator leaves no layer names behind.
+// Checks the Creator in the situations around it: search finds it first (with or without the article ה), "הבורא · מרחוק"
+// works from the exploded view and from an isolated item, its names stay out of the model when seen from above, the whole
+// view keeps the top name below the phone's buttons (portrait, tablet and landscape, where the model is not made smaller
+// and the name moves aside from the round buttons instead), the ring moves smoothly when the camera tilts close by, the
+// journey "out" shows the Creator even if it was off, and isolating the Creator leaves no layer names behind. In the
+// exploded view, "מבט כולל" frames the whole row again and "תקריב גוף" leaves the exploded view. The Creator's names
+// stand left of its lights, apart from the layer names on the right; "מלמטה" shows the Creator below, lit and named;
+// "הבורא · מרחוק" is clearly farther than the whole view; high contrast brightens the figure; and on the phone no name
+// hides under the zoom buttons (the lower crown's name moves to the crown's other side).
+const crPos = () => window.__soul.creatorLabs.map(L => { if(!L.on) return null; const s = window.__soul, q = s.scr({x:0, y:L.sg*s.CRE.y, z:0});
+  const r = L.el.getBoundingClientRect(), c = document.getElementById('cv').getBoundingClientRect(); return {left:L.el.classList.contains('flip'), right:r.right - c.left, lx:q[0]}; });
+const zoomHits = () => { const z = document.getElementById('ovZoom').getBoundingClientRect(), out = [];
+  document.querySelectorAll('.lab').forEach(el => { if(+getComputedStyle(el).opacity < .5) return; const r = el.getBoundingClientRect();
+    if(r.width && r.left < z.right && r.right > z.left && r.top < z.bottom && r.bottom > z.top) out.push(el.textContent.trim()); }); return out; };
 // Prints PASS/FAIL lines. Exit code 1 if anything failed.
 //   node tests/ui/creator_views.js            (desktop 1440x900)
-//   MOBILE=1 node tests/ui/creator_views.js   (phone 390x844, then 844x390 landscape)
+//   MOBILE=1 node tests/ui/creator_views.js   (phone 390x844, then a tablet 820x1180, then 844x390 landscape)
 const { chromium } = require('playwright');
 const path = require('path');
 const FILE = process.argv[2] || path.resolve(__dirname, '../../soul_architecture_360_pro.html');
@@ -31,6 +41,22 @@ const check = (ok, what, extra='') => { if(!ok) failed++; console.log((ok ? 'PAS
     const sel = await p.evaluate(() => window.__soul.S.sel);
     check(sel && sel.t==='creator', 'search: "הבורא" + Enter opens the Creator', JSON.stringify(sel));
     await p.evaluate(() => window.__soul.select(null)); await settle(1);
+    await p.evaluate(() => { if(!document.getElementById('srchIn').offsetParent) document.getElementById('tSearch').click(); }); await p.waitForTimeout(300);
+    await p.fill('#srchIn', 'בורא'); await p.press('#srchIn', 'Enter'); await settle(2);
+    const sel2 = await p.evaluate(() => window.__soul.S.sel);
+    check(sel2 && sel2.t==='creator', 'search: "בורא" (without ה) + Enter opens the Creator', JSON.stringify(sel2));
+    await p.evaluate(() => window.__soul.select(null)); await settle(1);
+
+    // 2a. exploded view: "מבט כולל" frames the whole row again, "תקריב גוף" leaves the exploded view
+    await click('#tExplode'); await settle(2);
+    await p.evaluate(() => { const O = window.__soul.O; O.td = O.d = O.d*.45; }); await settle(1);
+    await click('[data-view="all"]'); await settle(3);
+    let ex = await p.evaluate(() => { const s = window.__soul; return {ex:s.S.explode, td:+s.O.td.toFixed(2), fit:+s.exFit().toFixed(2)}; });
+    check(ex.ex && Math.abs(ex.td - ex.fit) < ex.fit*.01, 'exploded view: "מבט כולל" frames the whole row again', JSON.stringify(ex));
+    await click('[data-view="body"]'); await settle(3);
+    ex = await p.evaluate(() => ({ex:window.__soul.S.explode}));
+    check(!ex.ex, 'exploded view: "תקריב גוף" leaves the exploded view', JSON.stringify(ex));
+    await click('[data-view="all"]'); await settle(3);
 
     // 2. "הבורא · מרחוק" from the exploded view and from an isolated layer
     await click('#tExplode'); await settle(2);
@@ -44,11 +70,23 @@ const check = (ok, what, extra='') => { if(!ok) failed++; console.log((ok ? 'PAS
     check(!st.iso && st.on && st.labs===2, '"הבורא · מרחוק" from an isolated layer shows the Creator', JSON.stringify(st));
     await p.evaluate(() => { window.__soul.select(null); window.__soul.view('all'); }); await settle(3);
 
-    // 3. from above and from below the names are not drawn inside the model; from the side they are
-    for(const v of ['top', 'below']){ await click(`[data-view="${v}"]`); await settle(4);
-      check((await crLabs()).every(y => y===null), `view "${v}": no Creator names inside the model`); }
+    // 3. from straight above the names are not drawn inside the model; from low below the Creator below is lit and named
+    await click('[data-view="top"]'); await settle(4);
+    check((await crLabs()).every(y => y===null), 'view "top": no Creator names inside the model');
+    await click('[data-view="below"]'); await settle(4);
+    const bl = await p.evaluate(() => { const s = window.__soul; return {ph:+s.O.ph.toFixed(2), below:s.creatorLabs[1].on}; });
+    check(bl.below, 'view "below": the Creator below is shown with its name', JSON.stringify(bl));
     await click('[data-view="all"]'); await settle(4);
     check((await crLabs()).every(y => y!==null), 'whole view: both Creator names shown', JSON.stringify(await crLabs()));
+    let cp = await p.evaluate(crPos);
+    check(cp.every(c => c && c.left && c.right < c.lx), 'whole view: the Creator names stand left of the lights', JSON.stringify(cp));
+    const fa = await p.evaluate(() => ({all:window.__soul.fitAll(), cr:window.__soul.fitCreator()}));
+    check(fa.cr > fa.all*1.3, '"הבורא · מרחוק" is clearly farther than the whole view', fa.cr.toFixed(0) + ' vs ' + fa.all.toFixed(0));
+    await click('#tContrast'); await settle(2);
+    let fg = await p.evaluate(() => window.__soul.vm.uniforms.fg.value);
+    await click('#tContrast'); await settle(2);
+    const fg0 = await p.evaluate(() => window.__soul.vm.uniforms.fg.value);
+    check(fg > 1.1 && fg0===1, 'high contrast: the figure gets brighter, and back to normal after', fg + ' / ' + fg0);
 
     // 5. the ring moves smoothly while the camera tilts close by
     const cys = await p.evaluate(async () => { const s = window.__soul, out = [];
@@ -80,12 +118,39 @@ const check = (ok, what, extra='') => { if(!ok) failed++; console.log((ok ? 'PAS
       const l = await crLabs(), H = await p.evaluate(() => document.getElementById('cv').clientHeight);
       check(l[0]!==null && l[1]!==null && Math.min(l[0], l[1]) > 46, `phone ${det}: both Creator names shown, the top one below the buttons`, JSON.stringify(l) + ' of ' + H);
     }
+    await p.evaluate(() => { const s = window.__soul; s.ctlSheet.set('peek', false); s.view('all'); }); await p.waitForTimeout(600); await settle(4);
+    let cp = await p.evaluate(crPos);
+    check(cp.every(c => c && c.left && c.right < c.lx), 'phone: the Creator names stand left of the lights, apart from the layer names', JSON.stringify(cp));
+    await p.evaluate(() => window.__soul.view('below')); await settle(4);
+    check(await p.evaluate(() => window.__soul.creatorLabs[1].on), 'phone, view "below": the Creator below is shown with its name');
+    // no name under the zoom buttons: the body close-up (the lower crown's name) and the Creator's card at half
+    await p.evaluate(() => window.__soul.view('body')); await p.waitForTimeout(400); await settle(4);
+    let zh = await p.evaluate(zoomHits);
+    const crown = await p.evaluate(() => { const s = window.__soul; if(!s.S.crowns) return 'off'; const el = [...document.querySelectorAll('.lab')].find(e => e.textContent.trim()==='הכתר התחתון'); return el ? +getComputedStyle(el).opacity : 'none'; });
+    check(!zh.length && (crown==='off' || crown > .5), 'phone body close-up: no name under the zoom buttons, the lower crown named', JSON.stringify({zh, crown}));
+    await p.evaluate(() => { const s = window.__soul; s.view('all'); s.select({t:'creator'}, true); }); await p.waitForTimeout(300);
+    await p.evaluate(() => { const s = window.__soul; if(s.infoSheet && s.infoSheet.set) s.infoSheet.set('half', false); }); await p.waitForTimeout(600); await settle(4);
+    zh = await p.evaluate(zoomHits);
+    check(!zh.length, 'phone, the Creator selected with its card at half: no name under the zoom buttons', JSON.stringify(zh));
+    await p.evaluate(() => { const s = window.__soul; s.select(null); s.view('all'); }); await p.waitForTimeout(400); await settle(2);
+    // a tablet held upright, the sheet at half
+    await p.setViewportSize({width:820, height:1180}); await p.waitForTimeout(800);
+    await p.evaluate(() => { const s = window.__soul; s.ctlSheet.set('half', false); s.view('all'); }); await p.waitForTimeout(600); await settle(4);
+    let l = await crLabs();
+    check(l[0]!==null && l[1]!==null && Math.min(l[0], l[1]) > 46, 'tablet half: both Creator names shown, the top one below the buttons', JSON.stringify(l));
     await p.evaluate(() => window.__soul.ctlSheet.set('peek', false));
-    // landscape phone: names clear of the top button band
+    // landscape phone: the model keeps its size, and the names stay clear of the round buttons at the top, at any name size
     await p.setViewportSize({width:844, height:390}); await p.waitForTimeout(800);
-    await p.evaluate(() => window.__soul.view('all')); await settle(4);
-    const l = await crLabs();
-    check(l[0]!==null && l[1]!==null && Math.min(l[0], l[1]) >= 44, 'landscape phone: both Creator names shown, clear of the top buttons', JSON.stringify(l));
+    for(const lab of ['1', '1.5']){
+      await p.evaluate(v => { const i = document.getElementById('sLab'); i.value = v; i.dispatchEvent(new Event('input', {bubbles:true})); window.__soul.view('all'); }, lab); await settle(4);
+      const r = await p.evaluate(() => { const s = window.__soul, tn = Math.tan(20*Math.PI/180);
+        const base = Math.max(s.fitR(s.tierOuter(s.OUTER), 1.35), s.crY()*1.1/(tn*.9)), b = document.getElementById('ovTop').getBoundingClientRect();
+        const hit = s.creatorLabs.filter(L => L.on).map(L => L.el.getBoundingClientRect()).filter(a => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top).length;
+        return {on:s.creatorLabs.filter(L => L.on).length, hit, td:+s.O.td.toFixed(1), base:+base.toFixed(1), y:s.creatorLabs.map(L => L.on ? Math.round(L.y0) : null)}; });
+      check(r.on===2 && !r.hit, `landscape phone, names at ${lab}: both Creator names shown, none under the round buttons`, JSON.stringify(r));
+      check(r.td <= r.base*1.03, `landscape phone, names at ${lab}: the whole view keeps the model's size`, r.td + ' vs ' + r.base);
+    }
+    await p.evaluate(() => { const i = document.getElementById('sLab'); i.value = '1'; i.dispatchEvent(new Event('input', {bubbles:true})); });
   }
   check(!errs.length, 'no errors on the page', errs.slice(0,3).join(' | '));
   await b.close();

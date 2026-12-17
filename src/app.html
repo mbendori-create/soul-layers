@@ -76,6 +76,9 @@ html.hc #stage{background:radial-gradient(ellipse at 50% 45%,#0f1550 0%,#050828 
 .lab em{width:18px;height:1px;background:var(--c);opacity:.7;flex:none}
 .lab span{direction:rtl;font-size:calc(14px*var(--ls,1));font-weight:700;color:#fff;text-shadow:0 1px 4px #000c;background:#060a22b8;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);padding:1px 8px;border-radius:20px}
 .lab.flip{flex-direction:row-reverse}
+.lab.cr span{color:#ffe9a8;border-color:#ffe9a8;background:#2a1d00c8}
+.lab.cr span::before{content:'✦ '}
+html.hc .lab.cr span{color:#ffe9a8;border-color:#ffe9a8}
 .lab.chip span{font-size:calc(13px*var(--ls,1));padding:0 6px;min-width:22px;text-align:center}
 #hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--mute);background:#060a22b8;padding:4px 12px;border-radius:20px;white-space:nowrap;pointer-events:none}
 #load{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font:700 18px Assistant,sans-serif;color:var(--gold);z-index:8}
@@ -797,7 +800,7 @@ TIERS.forEach((t, ti) => t.r.forEach((a, i) => {
    ===================================================================== */
 const VVS = `varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`;
 const VFS = `precision highp float;
-uniform vec3 B,off; uniform float time,cutc,bright,fig,dens,fmode,figOn,brf;
+uniform vec3 B,off; uniform float time,cutc,bright,fig,dens,fmode,figOn,brf,fg;
 uniform float on[6]; uniform vec3 cl[6]; uniform float of[6];
 varying vec3 vW;
 float sdCap(vec3 p,vec3 a,vec3 b,float r){ vec3 pa=p-a,ba=b-a; float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.); return length(pa-ba*h)-r; }
@@ -928,12 +931,12 @@ void main(){
   }
   t+=dt;
  }
- gl_FragColor=vec4(acc*bright*(1.-ha)+hc*ha,ha);
+ gl_FragColor=vec4(acc*bright*(1.-ha)+hc*ha*fg,ha);
 }`;
 const B = new T.Vector3(.95, 1.32, .66);
 const auraOn = Array(6).fill(1);
 const vm = new T.ShaderMaterial({
-  uniforms:{B:{value:B}, off:{value:new T.Vector3()}, brf:{value:0}, time:{value:0}, cutc:{value:2}, bright:{value:1}, fig:{value:.97}, dens:{value:1.15}, fmode:{value:1}, figOn:{value:1},
+  uniforms:{B:{value:B}, off:{value:new T.Vector3()}, brf:{value:0}, time:{value:0}, cutc:{value:2}, bright:{value:1}, fg:{value:1}, fig:{value:.97}, dens:{value:1.15}, fmode:{value:1}, figOn:{value:1},
     on:{value:auraOn.slice()}, cl:{value:AURA.slice(0,6).map(a=>new T.Color(a.col))}, of:{value:AURA.slice(0,6).map(a=>a.off)}},
   vertexShader:VVS, fragmentShader:VFS, transparent:true, depthWrite:false, depthTest:false, side:T.BackSide,
   blending:T.CustomBlending, blendSrc:T.OneFactor, blendDst:T.OneMinusSrcAlphaFactor});
@@ -1609,12 +1612,12 @@ function fitR(a, wide=1){ const tn = Math.tan(20*Math.PI/180), v = visRect(), as
 const crY = () => tierOuter(OUTER)*EGGY*1.22;          // the height of the Creator's two lights, just beyond the outermost envelope
 // the whole model; with the Creator shown, its two lights are in the frame as well
 function fitAll(){ const d = fitR(tierOuter(OUTER), 1.35); if(!S.creator) return d;
-  const tn = Math.tan(20*Math.PI/180), v = visRect(), top = 8 + 14*S.lab + (sheetMode ? 46 : side ? 44 : 0), m = Math.max(.5, 1 - 2*top/v.h);
-  return Math.max(d, crY()*1.1/(tn*.9), crY()*1.04/(tn*m)); }        // the top light's centre at least `top` px below the picture's top edge
+  const v = visRect(), top = 20 + 12*S.lab + (sheetMode ? 46 : 0), m = Math.min(1, Math.max(.5, 1 - 2*top/v.h)/.82);
+  return Math.max(d, crY()*1.1/(Math.tan(20*Math.PI/180)*.9*m)); }   // zoom out only when the top name would not fit above the light
 const fitD = id => id===OUTER ? fitAll() : fitR(tierOuter(id), 1);
 // the Creator from afar: both lights and the whole ring around the model
 function fitCreator(){ const tn = Math.tan(20*Math.PI/180), v = visRect(), asp = v.w/Math.max(1,v.h);
-  return Math.max(crY()*1.28/(tn*.9), tierOuter(OUTER)*2.05/(tn*.92*asp)); }
+  return Math.max(crY()*1.55/(tn*.9), tierOuter(OUTER)*2.05/(tn*.92*asp)); }
 const bodyD = () => { const vr = visRect(), asp = vr.w/Math.max(1,vr.h); return Math.max(2.55, 1.0/(Math.tan(20*Math.PI/180)*Math.min(1,asp*1.8))); };
 const farD = () => S.creator ? fitCreator() : fitD(OUTER)*1.05;
 function view(v){
@@ -1629,9 +1632,10 @@ function view(v){
   else if(v==='side'){ fly(Math.PI/2, Math.PI/2, null, O.tty); S.auto = false; }
   else if(v==='back'){ fly(Math.PI, Math.PI/2, null, O.tty); S.auto = false; }
   else if(v==='top'){ fly(null, .12, null, 0); S.auto = false; }
-  else if(v==='below'){ fly(null, Math.PI-.14, null, 0); S.auto = false; }
-  else if(v==='body'){ fly(.3, 1.48, bodyD(), .02); S.auto = false; }
-  else if(v==='hila'){ fly(.4, 1.45, fitD('hila')); }
+  else if(v==='below'){ fly(null, Math.PI-.9, null, 0); S.auto = false; }     // low under the model: the Creator below in front, lit and named
+  else if(v==='all' && S.explode){ exCam = userCam; fly(0, Math.PI/2, exFit(), 0); S.auto = false; }   // exploded: the whole row of eggs
+  else if(v==='body'){ if(S.explode) setExplode(false); fly(.3, 1.48, bodyD(), .02); S.auto = false; }
+  else if(v==='hila'){ if(S.explode) setExplode(false); fly(.4, 1.45, fitD('hila')); }
   else if(v==='creator'){ if(S.explode) setExplode(false); if(S.iso && !(S.sel && S.sel.t==='creator')) S.iso = false;
     S.creator = true; fly(.55, 1.4, fitCreator()); S.auto = true; }
   else { fly(.55, 1.36, fitD(OUTER)); S.auto = true; }
@@ -1694,7 +1698,7 @@ const vxLab = mkLab('ורטקס', '#fff3c4');
 const vxParts = [['הוורטקס העליון · מעל הגוף', 1.5], ['הוורטקס המרכזי · בתוך הגוף', .3], ['הוורטקס התחתון · מתחת לגוף', -1.5]].map(([n,y]) => Object.assign(mkLab(n, '#fff3c4'), {y}));
 const crownLabs = [['הכתר העליון', CY+.06], ['הכתר התחתון', -CY-.05]].map(([n,y]) => Object.assign(mkLab(n, '#7fd8ff'), {y}));
 const earthLab = mkLab('כדור הארץ', '#6fb6ff');
-const creatorLabs = [1, -1].map(sg => Object.assign(mkLab(CREATOR.name, CREATOR.col), {sg}));
+const creatorLabs = [1, -1].map(sg => { const L = Object.assign(mkLab(CREATOR.name, CREATOR.col), {sg}); L.el.classList.add('cr'); return L; });
 // what a tap on each label selects
 const TAPLABS = [...creatorLabs.map(L => [L, {t:'creator'}]), ...crownLabs.map(L => [L, {t:'crowns'}]), ...auraLabs.map(L => [L, {t:'hila', b:L.i}]), ...vxParts.map(L => [L, {t:'vortex'}]),
   [vxLab, {t:'vortex'}], ...markerLabs.map(L => [L, {t:L.o.mk.id}]), ...tierLabs.map(L => [L, {t:L.t.id}])];
@@ -1739,33 +1743,40 @@ function placeLabels(){
   const c0 = scr(o2.set(0,0,0));
   const fits = (x,y,w,h) => { for(const r of placed){ if(x<r[0]+r[2]&&x+w>r[0]&&y<r[1]+r[3]&&y+h>r[1]) return false; } placed.push([x,y,w,h]); return true; };
   if(!sheetMode && QZ.on && !quizEl.hidden){ const ir = quizEl.getBoundingClientRect(), cr = cv.getBoundingClientRect(); placed.push([ir.left-cr.left-6, ir.top-cr.top-6, ir.width+12, ir.height+12]); }
+  if(!sheetMode){ const ir = ovTopEl.getBoundingClientRect(), cr = cv.getBoundingClientRect(); if(ir.width > 0) placed.push([ir.left-cr.left-6, ir.top-cr.top-6, ir.width+12, ir.height+12]); }   // the round buttons at the top
+  let zr = null;                                    // the zoom buttons
+  { const ir = ovZoomEl.getBoundingClientRect(), cr = cv.getBoundingClientRect(); if(ir.width > 0){ zr = [ir.left-cr.left-4, ir.top-cr.top-4, ir.width+8, ir.height+8]; placed.push(zr); } }
   if(!legendEl.hidden){ const ir = legendEl.getBoundingClientRect(), cr = cv.getBoundingClientRect(); if(ir.width > 0) placed.push([ir.left-cr.left-6, ir.top-cr.top-6, ir.width+12, ir.height+12]); }
   if(!sheetMode && !infoEl.hidden && S.sel){ const ir = infoEl.getBoundingClientRect(), cr = cv.getBoundingClientRect();
     if(ir.width > 0 && ir.left < cr.right && ir.right > cr.left) placed.push([ir.left-cr.left-6, ir.top-cr.top-6, ir.width+12, ir.height+12]); }
   const put = (L, ok, x, y) => {
     if(ok && !L.w) L.w = L.el.offsetWidth || 90;
     const w = L.w, h = 24*S.lab;
-    if(ok && x>VV.l-10 && x+w<W-VV.r+4 && y>VV.t+8+(sheetMode ? 46 : side ? 44 : 0) && y<Hh-8 && fits(x, y-h/2, w, h)){ L.el.style.transform = `translate(${x.toFixed(1)}px,${(y-h/2).toFixed(1)}px)`; L.el.style.opacity = 1; L.on = true; L.x0 = x; L.y0 = y-h/2; }
+    if(ok && x>VV.l-10 && x+w<W-VV.r+4 && y>VV.t+8+(sheetMode ? 46 : 0) && y<Hh-8 && fits(x, y-h/2, w, h)){ L.el.style.transform = `translate(${x.toFixed(1)}px,${(y-h/2).toFixed(1)}px)`; L.el.style.opacity = 1; L.on = true; L.x0 = x; L.y0 = y-h/2; }
     else { L.el.style.opacity = 0; L.on = false; }
   };
   const close = O.d < 7.5;
   // close-range labels first so they win over the big tier labels
-  if(S.crowns) crownLabs.forEach(L => { const s = scr(o2.set(0,L.y,0).addScaledVector(cR, CR*1.4)); put(L, show && close && s[2]<1, s[0]+4, s[1]); });
+  if(S.crowns) crownLabs.forEach(L => { const s = scr(o2.set(0,L.y,0).addScaledVector(cR, CR*1.4)), ok = show && close; put(L, ok && s[2]<1, s[0]+4, s[1]);
+    let lft = false;
+    if(ok && !L.on){ const t = scr(o2.set(0,L.y,0).addScaledVector(cR, -CR*1.4)); if(!L.w) L.w = L.el.offsetWidth || 90; put(L, t[2]<1, t[0]-4-L.w, t[1]); lft = L.on; }
+    L.el.classList.toggle('flip', lft); });
   else crownLabs.forEach(L => put(L, false));
   { const s = scr(o2.set(0,EARTH_Y,0).addScaledVector(cR, EARTH_R*1.4)); put(earthLab, show && S.earth && close && s[2]<1, s[0]+4, s[1]); }
   const vsel = S.sel && S.sel.t==='vortex';
   vxParts.forEach(L => { const s = scr(o2.set(0,L.y,0).addScaledVector(cR, .06)); put(L, show && S.vortex && (vsel || O.d<4.2) && s[2]<1, s[0]+4, s[1]); });
   markerLabs.forEach(L => { L.o.g.getWorldPosition(o2); const s = scr(o2); const ok = show && !S.hide[L.o.mk.id][0] && s[2]<1; if(ok && !L.w) L.w = L.el.offsetWidth || 90; put(L, ok, L.o.mk.side>0 ? s[0]-L.w+4 : s[0]-4, s[1]); });
-  // the Creator: a name beside each of the two lights (beside the right side, or else the left side)
+  // the Creator: a name beside each of the two lights, on the left (the layer names stand on the right), or else on the right
   { const on = show && crSrc[0].visible && CRE.on > .5 && Math.sin(O.ph) > .72 && introRev(OUTER_I) > .6;   // from above or below the lights sit over the model
     creatorLabs.forEach(L => {
       if(!on){ put(L, false); return; }
       const s = scr(o2.set(0, L.sg*CRE.y, 0)); if(s[2] >= 1){ put(L, false); return; }
       const rp = Math.abs(scr(o2.set(0, L.sg*CRE.y, 0).addScaledVector(cR, CRE.sz*.18))[0] - s[0]);
       if(!L.w) L.w = L.el.offsetWidth || 60;
-      put(L, true, s[0] + rp + 4, s[1]); if(!L.on) put(L, true, s[0] - rp - 4 - L.w, s[1]);
+      put(L, true, s[0] - rp - 4 - L.w, s[1]); const lft = L.on;
+      if(!lft) put(L, true, s[0] + rp + 4, s[1]); L.el.classList.toggle('flip', lft);
     }); }
-  const top = VV.t + 8 + (sheetMode ? 46 : side ? 44 : 0), bottom = Hh - 8;
+  const top = VV.t + 8 + (sheetMode ? 46 : 0), bottom = Hh - 8;
   // the 7 hila bodies: a ladder on the left, each pointing at its own body at its own height
   const aura = [];
   if(show && close) auraLabs.forEach(L => {
@@ -1777,7 +1788,7 @@ function placeLabels(){
     const s = scr(o2.set(0, y, 0).addScaledVector(cR, -r));
     if(s[2] < 1 && s[0] > -40 && s[0] < W+40 && s[1] > top-40 && s[1] < bottom+40) aura.push({L, ax:s[0], ay:s[1]});
   });
-  ladder(aura, -1, W, top, bottom, fits);
+  ladder(aura, -1, W, top, bottom, fits, zr);
   // the layers: a ladder on the right, each pointing at its outer envelope
   const tiers = [];
   if(show) tierLabs.forEach((L, k) => {
@@ -1789,14 +1800,14 @@ function placeLabels(){
     const px = Math.hypot(s[0]-c0[0], s[1]-c0[1]);
     if(s[2] < 1 && px > 3 && s[0] > -20 && s[0] < W+20 && s[1] > top-20 && s[1] < bottom+20) tiers.push({L, ax:Math.min(W-4, s[0]), ay:s[1], rk:-A});
   });
-  ladder(tiers, 1, W, top, bottom, fits);
+  ladder(tiers, 1, W, top, bottom, fits, zr);
   [...auraLabs, ...tierLabs].forEach(L => { if(!L.lad){ L.el.style.opacity = 0; L.on = false; L.ln.setAttribute('opacity', 0); L.dot.setAttribute('opacity', 0); } L.lad = false; });
   const vb = Math.min(HC*.6, O.d*.42);
   const sv = scr(o2.set(0, vb, 0));
   put(vxLab, show && S.vortex && !close && sv[2]<1, sv[0]-4, sv[1]);
 }
 // stack labels in a column without overlaps; each keeps a leader line to its anchor
-function ladder(items, side, W, top, bottom, fits){
+function ladder(items, side, W, top, bottom, fits, zr){
   if(!items.length) return;
   for(const it of items){ if(!it.L.w) it.L.w = it.L.el.offsetWidth || 90; }
   items.sort((a,b) => (a.rk ?? a.ay) - (b.rk ?? b.ay));      // layer names: by nesting, outermost first; the rest: by height
@@ -1806,10 +1817,12 @@ function ladder(items, side, W, top, bottom, fits){
   if(over > 0){ let yy = bottom - 12 + gap; for(let i=items.length-1;i>=0;i--){ items[i].ly = Math.min(items[i].ly - over, yy - gap); yy = items[i].ly; } }
   for(const it of items){
     const L = it.L, w = L.w, h = 24*S.lab;
-    let lx = side > 0 ? it.ax + 18 : it.ax - 18 - w;
-    lx = Math.max(6, Math.min(W - w - 6, lx));
+    let lx0 = side > 0 ? it.ax + 18 : it.ax - 18 - w, lx = 0;
+    lx0 = Math.max(6, Math.min(W - w - 6, lx0));
     let ok = false;
-    for(let tries=0; tries<40 && it.ly <= bottom; tries++){ if(it.ly >= top && fits(lx, it.ly-h/2, w, h)){ ok = true; break; } it.ly += 7; }
+    for(let tries=0; tries<40 && it.ly <= bottom; tries++){
+      lx = side > 0 && zr && it.ly + h/2 > zr[1] && it.ly - h/2 < zr[1] + zr[3] ? Math.max(6, Math.min(lx0, zr[0] - 2 - w)) : lx0;   // beside the zoom buttons, not under them
+      if(it.ly >= top && fits(lx, it.ly-h/2, w, h)){ ok = true; break; } it.ly += 7; }
     if(!ok) continue;
     const nx = items[items.indexOf(it)+1]; if(nx && nx.ly < it.ly + gap) nx.ly = it.ly + gap;
     L.el.style.transform = `translate(${lx.toFixed(1)}px,${(it.ly-h/2).toFixed(1)}px)`; L.el.style.opacity = 1;
@@ -1988,7 +2001,7 @@ $('capSkip').addEventListener('click', () => { if(tourI>=0) tourStep(1); else en
 // any touch, click or key during the opening completes it at once
 addEventListener('pointerdown', e => { if(INTRO.on && !INTRO.tour && !e.target.closest('#cap')) endIntro(); }, true);
 addEventListener('keydown', () => { if(INTRO.on && !INTRO.tour) endIntro(); }, true);
-const legendEl = $('legend');
+const legendEl = $('legend'), ovTopEl = $('ovTop'), ovZoomEl = $('ovZoom');
 legendEl.innerHTML = TIERS.map(t => `<button data-lg="${t.id}" style="--c:${t.col}"><i></i><span>${t.name}</span><b>${t.cntTxt ?? t.count}</b></button>`).join('')
   + `<button data-lg="creator" style="--c:${CREATOR.col}"><i></i><span>${CREATOR.name}</span><b>✦</b></button>`;
 legendEl.addEventListener('click', e => { const b = e.target.closest('[data-lg]'); if(!b) return; stopTour(); const id = b.dataset.lg;
@@ -2031,7 +2044,7 @@ const srch = $('search'), srchIn = $('srchIn'), srchRes = $('srchRes');
 let srchFrom = null;
 function searchRun(){
   const q = NORM(srchIn.value), terms = q ? q.split(' ') : [];
-  const rk = x => { const t = NORM(x.title); return t===q ? 0 : t.startsWith(q) ? 1 : t.includes(q) ? 2 : 3; };   // names that match come before texts that mention them
+  const rk = x => { const t = NORM(x.title); return t===q || t==='ה'+q ? 0 : terms.every(w => t.includes(w)) ? 1 : 2; };   // names that match come before texts that mention them
   const hits = terms.length ? SIDX.filter(x => terms.every(w => x.key.includes(w))).sort((a, b) => rk(a) - rk(b)).slice(0, 40) : SIDX.filter(x => !x.sel.b && !x.sel.p).slice(0, 12);
   srchRes.innerHTML = hits.length ? hits.map(x => `<li><button data-si="${SIDX.indexOf(x)}" style="--c:${x.col}"><b>${esc(x.title)}</b><small>${esc(String(x.sub).slice(0, 110))}</small></button></li>`).join('')
     : '<li class="none">לא נמצא. נסו מילה אחרת, למשל "רגשי", "שפע" או "כתר".</li>';
@@ -2765,7 +2778,7 @@ function frame(now){
     // C) a layer that surrounds the camera covers the whole screen at almost no visible strength: skip it (unless selected)
     const inside = O.d < a*.92 && !(S.sel && S.sel.t===sh.t.id);
     if(sh.t.id==='hila') u.op.value = sh.t.op*(.5 + .5*hilaNear);   // seen from outside, the hila stays gold instead of white
-    u.hi.value = inside ? 0 : sh.hi*w*br*shellMul*S.shellOp*rv*(sh.far ? (1-ef)*(1 - .93*CRE.on*sstep(145, 190, sh.a)) : 1);
+    u.hi.value = inside ? 0 : sh.hi*w*br*shellMul*S.shellOp*rv*(sh.far ? (1-ef)*(1 - .5*CRE.on*sstep(145, 190, sh.a)) : 1);
     u.cf.value = .05 + .95*Math.min(1, Math.max(0, (O.d/a-1.05)/1.3));
     sh.mesh.visible = u.hi.value > .002;
     if(sh.env){
@@ -2786,7 +2799,7 @@ function frame(now){
   vol.position.set(hx, hy, 0); vu.off.value.set(hx, hy, 0);
   for(const o of [chak, meridians, fountain, spokes, crowns, spiral]) o.position.set(hx, hy, 0);
   earth.position.set(hx, EARTH_Y + hy, 0);
-  vu.fig.value = S.fmode===2 ? 1 : .97;
+  vu.fig.value = S.fmode===2 ? 1 : .97; vu.fg.value = S.hc ? 1.15 : 1;
   vol.visible = S.fig || auraOn.some(x=>x>0);
   const isoF = !!(S.iso && S.sel), isoT = isoF ? S.sel.t : null;
   const eggOn = !S.hide.hila[6] && shellMul;
@@ -2884,7 +2897,7 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 
-if(/dbg/.test(location.hash)) window.__soul = {CRE, crSrc, crHalo, crSrcMat, crHaloMat, vxm, CAMA, camStart, camStop, fitAll, fitCreator, creatorLabs, tierLabs, QL, setQ, get dpr(){ return dpr; }, R, labScale, O, S, sync, shells, vm, scene, cam, scr, markerLabs, markerObjs, U, ctlSheet, infoSheet, VV, get mode(){ return {compact, sheetMode, side}; }, get tour(){ return {tourI, tourPaused}; }, INTRO, EX, QZ, CFX, modeA, setExplode, exFit, quizStart, protObjs, fibMat, TOR, torObjs, setTorus, select, view, EXl:() => exLayout(), qMake, tourStep, TOUR};
+if(/dbg/.test(location.hash)) window.__soul = {CRE, crSrc, crHalo, crSrcMat, crHaloMat, vxm, CAMA, camStart, camStop, fitAll, fitCreator, creatorLabs, tierLabs, QL, setQ, get dpr(){ return dpr; }, R, labScale, O, S, sync, shells, vm, scene, cam, scr, markerLabs, markerObjs, U, ctlSheet, infoSheet, VV, get mode(){ return {compact, sheetMode, side}; }, get tour(){ return {tourI, tourPaused}; }, INTRO, EX, QZ, CFX, modeA, setExplode, exFit, crY, fitR, tierOuter, OUTER, quizStart, protObjs, fibMat, TOR, torObjs, setTorus, select, view, EXl:() => exLayout(), qMake, tourStep, TOUR};
 function start(d){
   restore(d);
   dpr = qStart(S.q); labScale();

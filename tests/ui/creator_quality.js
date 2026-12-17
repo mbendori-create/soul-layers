@@ -77,7 +77,7 @@ const check = (ok, what, extra='') => { if(!ok) failed++; console.log((ok ? 'PAS
   check(JSON.stringify(rs)===JSON.stringify([1, 0, 1, 1, 1, 1, 1, 1]), 'tuning: reset returns every slider to its default', rs.join(','));
 
   // 7. camera views and journeys
-  for(const [v, ph] of [['back', Math.PI/2], ['below', Math.PI-.14]]){
+  for(const [v, ph] of [['back', Math.PI/2], ['below', Math.PI-.9]]){
     await click(`[data-view="${v}"]`); await settle(2);
     const o = await p.evaluate(() => window.__soul.O.ph);
     check(Math.abs(o - ph) < .02, `camera: the "${v}" view`, o.toFixed(2));
