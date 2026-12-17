@@ -593,17 +593,17 @@ const TOUCHPTR = matchMedia('(pointer: coarse)').matches;
 const DPR0 = devicePixelRatio || 1;
 // picture quality: pixel ratio range per level, and the smoothed frame time (ms) that counts as slow / as room to sharpen
 const QL = [
-  {max:Math.min(DPR0, 2),          min:Math.min(DPR0, TOUCHPTR ? 1.35 : 1), slow:TOUCHPTR ? 40 : 34, up:22},   // normal: sharp, steps down only on a really slow device
-  {max:Math.min(DPR0, 3),          min:Math.min(DPR0, 1.75),               slow:50, up:24},                    // high: the screen's full resolution
-  {max:Math.min(DPR0*1.75, 3.5),   min:Math.min(DPR0*1.25, 3),             slow:60, up:30},                    // extra high: drawn above the screen's resolution
+  {max:Math.min(DPR0, 2),          min:Math.min(DPR0, TOUCHPTR ? 1.35 : 1), slow:TOUCHPTR ? 40 : 34, up:TOUCHPTR ? 25 : 22},   // normal: sharp, steps down only on a really slow device
+  {max:TOUCHPTR ? Math.min(DPR0, 3) : Math.min(DPR0*1.3, 3), min:Math.min(DPR0, 1.75), slow:50, up:24},   // high: the phone's full resolution; a little above the screen's on a computer
+  {max:Math.min(DPR0*1.75, 3.5),   min:Math.min(DPR0*1.25, 3),             slow:60, up:30},                    // extra high: drawn well above the screen's resolution
 ];
-const QPIX = TOUCHPTR ? 5e6 : 12e6;                          // never more pixels than this in the drawing buffer
+const QPIX = TOUCHPTR ? [5e6, 6e6, 7e6] : [12e6, 12e6, 12e6];  // never more pixels than this in the drawing buffer, per level
 const QDIM = (() => { try{ const g = R.getContext(), v = g.getParameter(g.MAX_VIEWPORT_DIMS); return Math.min(g.getParameter(g.MAX_RENDERBUFFER_SIZE), v[0], v[1], 8192); }catch(e){ return 4096; } })();
 const qStart = q => HQ || q || !TOUCHPTR ? QL[q].max : Math.min(QL[0].max, 1.75);
 let dpr = qStart(0);
 function applyDpr(){                                          // the pixel ratio in use: dpr, kept inside the pixel and size limits
   const w = Math.max(1, stage.clientWidth), h = Math.max(1, stage.clientHeight);
-  const d = Math.max(.5, Math.min(dpr, Math.sqrt(QPIX/(w*h)), QDIM/Math.max(w, h)));
+  const d = Math.max(.5, Math.min(dpr, Math.sqrt(QPIX[S.q]/(w*h)), QDIM/Math.max(w, h)));
   if(Math.abs(d - R.getPixelRatio()) > .001) R.setPixelRatio(d);
 }
 R.setPixelRatio(Math.min(dpr, 2));
@@ -1651,7 +1651,7 @@ function view(v){
    Any camera action of the user (drag, wheel, keys, a view button, a selection, the tour) ends them. */
 const CAMA = {on:null, t:0, uc:0, sel:null, th0:0, auto0:true};
 function camSync(){ document.querySelectorAll('[data-cam]').forEach(b => b.setAttribute('aria-pressed', String(CAMA.on===b.dataset.view))); }
-function camStop(){ if(!CAMA.on) return; CAMA.on = null; S.auto = CAMA.auto0; camSync(); sync(); }     // the rotation comes back as it was
+function camStop(keep){ if(!CAMA.on) return; CAMA.on = null; if(!keep) S.auto = CAMA.auto0; camSync(); sync(); }     // the rotation comes back as it was, unless what stopped the journey sets it itself
 function camStart(m){
   if(S.explode) setExplode(false);
   endIntro();
@@ -1724,17 +1724,23 @@ function placeLabels(){
   if(EX.f > .3){
     const off = L => { L.el.style.opacity = 0; L.on = false; if(L.ln){ L.ln.setAttribute('opacity', 0); L.dot.setAttribute('opacity', 0); } };
     [...crownLabs, earthLab, ...auraLabs, ...vxParts, vxLab, ...markerLabs, ...creatorLabs].forEach(off);
-    const ef = EX.f*EX.f*(3-2*EX.f), exL = exLayout();
+    const ef = EX.f*EX.f*(3-2*EX.f), exL = exLayout(), rowP = [[], []];   // names already placed below / above the row of eggs
     tierLabs.forEach((L, k) => {
       off(L); if(!show || S.hide[L.t.id].every(Boolean)) return;
       const up = exL[k].one && k%2===1;           // in a single row, every second name goes above its egg so names never collide
       const q = scr(o2.set(exL[k].x*ef, exL[k].y*ef + (up ? 1.1*EGGY + .2 : -1.1*EGGY - .2), 0)); if(q[2] >= 1) return;
       if(!L.w) L.w = L.el.offsetWidth || 90;
-      let x = q[0] - L.w/2; const y = q[1];
+      let x = q[0] - L.w/2, y = q[1];
       if(exL[k].col != null){ const cx = scr(o2.set(0, exL[k].y*ef, 0))[0];   // two columns: each name stays in its own half
         x = exL[k].col===0 ? Math.max(cx + 3, x) : Math.min(cx - 3 - L.w, x); }
       x = Math.max(4, Math.min(W - L.w - 4, x));
-      if(q[0] > -30 && q[0] < W + 30 && y > 8 && y < Hh - 8){ L.el.style.transform = `translate(${x.toFixed(1)}px,${(y-12).toFixed(1)}px)`; L.el.style.opacity = 1; L.on = true; L.x0 = x; L.y0 = y-12; }
+      if(exL[k].one){                              // large names on a narrower screen: step away from the eggs until clear of the names on that side
+        const row = rowP[up ? 1 : 0], h = 24*S.lab + 3;
+        for(let n = 0; n < 3 && row.some(r => x < r[0] + r[1] + 6 && x + L.w + 6 > r[0] && Math.abs(r[2] - y) < h - 1); n++) y += up ? -h : h;
+        row.push([x, L.w, y]);
+      }
+      const t = y - 12*S.lab;                       // the name is centred on its anchor at any name size
+      if(q[0] > -30 && q[0] < W + 30 && y > 8 && y < Hh - 8){ L.el.style.transform = `translate(${x.toFixed(1)}px,${t.toFixed(1)}px)`; L.el.style.opacity = 1; L.on = true; L.x0 = x; L.y0 = t; }
     });
     return;
   }
@@ -1880,7 +1886,9 @@ $('info').addEventListener('click', e => {
   if(e.target.closest('[data-iso]')){ S.iso = !S.iso; sync(); }
 });
 document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => view(b.dataset.view)));
-document.querySelectorAll('[data-tg]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.tg; S[k] = !S[k]; sync(); save(); }));
+document.querySelectorAll('[data-tg]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.tg;
+  if(k==='auto' && CAMA.on) camStop(true);                  // the 360 button during a journey: the journey stops and the button decides the rotation
+  S[k] = !S[k]; sync(); save(); }));
 document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { S.mode = b.dataset.mode; sync(); save(); }));
 document.querySelectorAll('[data-fm]').forEach(b => b.addEventListener('click', () => { S.fmode = +b.dataset.fm; S.fig = true; sync(); save(); }));
 // tuning sliders: [state key, slider, readout]
@@ -1890,7 +1898,7 @@ function labScale(){ labRoot.style.setProperty('--ls', S.lab); [...tierLabs, ...
 SLD.forEach(([k, id]) => $(id).addEventListener('input', e => {
   S[k] = +e.target.value; syncOut(); save();
   if(k==='lab') labScale();
-  if(k==='rot' && !S.auto && !reduce){ S.auto = true; sync(); }          // moving the rotation speed turns the rotation on
+  if(k==='rot' && !S.auto && !reduce && !CAMA.on){ S.auto = true; sync(); }          // moving the rotation speed turns the rotation on (a journey turns by itself)
 }));
 $('tReset').addEventListener('click', () => { Object.assign(S, SLD0); labScale(); sync(); save(); toast('הכוונון חזר לברירת המחדל'); });
 $('crownName').addEventListener('input', e => { S.name = e.target.value; setCrownName(S.name); if(S.name && !S.crowns){ S.crowns = true; sync(); } if(S.name && !reduce && (CFX.t < 0 || CFX.t > 2.3)) CFX.t = 2.0; save(); });
@@ -1904,7 +1912,7 @@ function setTorus(on){
 ['bTorus','oTorus','vTorus'].forEach(id => $(id).addEventListener('click', () => setTorus(!S.torus)));
 function setExplode(on){
   if(on === !!S.explode) return;
-  if(on){ stopTour(); endIntro(); if(QZ.on) quizEnd(true); S.iso = false; S.sel = null; U.info = false; S.auto = false; }
+  if(on){ camStop(true); stopTour(); endIntro(); if(QZ.on) quizEnd(true); S.iso = false; S.sel = null; U.info = false; S.auto = false; }
   S.explode = on; sync(); save(); uiAfterSel();
   $('tExplode').setAttribute('aria-pressed', String(on));
   if(on){ userCam++; fly(0, Math.PI/2, exFit(), 0); if(sheetMode) ctlSheet.set('peek'); toast('מבט מפורק: כל רובד לחוד, מבפנים החוצה. נגיעה בשם בוחרת אותו.', 4500); }
@@ -1955,7 +1963,7 @@ function qNext(){
   const h = $('qzQ'); if(h && kbNav){ h.tabIndex = -1; h.focus({preventScroll:true}); }
 }
 function quizStart(){
-  stopTour(); endIntro(); if(S.explode) setExplode(false);
+  camStop(true); stopTour(); endIntro(); if(S.explode) setExplode(false);
   Object.assign(QZ, {on:true, n:0, score:0, cur:null}); QZ.seen.clear();
   S.iso = false; S.sel = null; U.info = false; sync(); uiAfterSel(); infoEl.hidden = true;
   fly(.55, 1.36, fitD(OUTER));
@@ -2002,9 +2010,9 @@ $('tContrast').addEventListener('click', () => { S.hc = !S.hc; sync(); save(); t
 $('tIso').addEventListener('click', () => {
   if(!S.sel){ toast('בחרו קודם גוף, רובד או הגנה, ואז "בידוד" ישאיר רק אותו.'); return; }
   S.iso = !S.iso; sync(); if(sheetMode) ctlSheet.set(U.info ? 'hidden' : 'peek'); });
-function setQ(q){ S.q = q; dpr = qStart(q); good = 0; ft = 16.7; resize(); }
+function setQ(q){ S.q = q; dpr = qStart(q); good = bad = 0; ft = 16.7; resize(); }
 const QTOAST = ['איכות רגילה: תמונה חדה, שמותאמת אוטומטית לקצב המכשיר.',
-  'איכות גבוהה: החדות המלאה של המסך. בטלפון זה עלול לחמם ולהאט.',
+  TOUCHPTR ? 'איכות גבוהה: החדות המלאה של המסך. בטלפון זה עלול לחמם ולהאט.' : 'איכות גבוהה: התמונה מחושבת מעט מעל רזולוציית המסך, לקווים חלקים יותר.',
   TOUCHPTR ? 'איכות גבוהה במיוחד מיועדת למחשב. בטלפון היא עלולה להאט ולחמם.' : 'איכות גבוהה במיוחד: התמונה מחושבת ברזולוציה גבוהה מהמסך, לקווים דקים וחלקים במיוחד.'];
 document.querySelectorAll('[data-ql]').forEach(b => b.addEventListener('click', () => { const q = +b.dataset.ql; if(q===S.q) return; setQ(q); sync(); save(); toast(QTOAST[q]); }));
 // search over every layer, body, field and protection
@@ -2053,7 +2061,7 @@ $('zOut').addEventListener('click', () => { camStop(); zoom(1/.72); stopTour(); 
 $('zReset').addEventListener('click', () => view('all'));
 
 function allTogether(){
-  stopTour();
+  stopTour(); camStop(true);
   TIERS_AND_MARKERS.forEach(id => S.hide[id] = S.hide[id].map(() => false));
   Object.assign(S, {mode:'both', vortex:true, mer:true, crowns:true, earth:true, fig:true, creator:true, labels:true, flow:true, breath:true, auto:true, cut:0, sep:1, bright:1, shellOp:1, bodyOp:1});
   S.sel = null; U.info = false;
@@ -2307,11 +2315,22 @@ function closeInfo(fromPop){
   if(!fromPop) histPop('info');
 }
 const TOPWIN = (() => { try{ return window.top === window; }catch(e){ return false; } })();
-let popSkip = 0;
-function histPush(kind){ if(!TOPWIN || !compact) return; if(history.state && history.state.soul===kind) return; try{ history.pushState({soul:kind}, ''); }catch(e){} }
-function histPop(kind){ if(!TOPWIN) return; if(history.state && history.state.soul===kind){ popSkip++; try{ history.back(); }catch(e){ popSkip--; } } }
+// history.back() lands later (async): until it does, history.state still shows the entry being left.
+// popKind marks that one back is on its way, so a second call in the same moment cannot step back again and leave the site.
+let popSkip = 0, popKind = null;
+function histPush(kind){ if(!TOPWIN || !compact || popKind) return; if(history.state && history.state.soul===kind) return; try{ history.pushState({soul:kind}, ''); }catch(e){} }
+function histPop(kind){ if(!TOPWIN || popKind) return; if(history.state && history.state.soul===kind){ popSkip++; popKind = kind; try{ history.back(); }catch(e){ popSkip--; popKind = null; } } }
+// after our own back() lands: make the history match what is open now (something may have opened or closed meanwhile)
+function histFix(){
+  const st = history.state && history.state.soul, infoOpen = compact && U.info && S.sel && !infoEl.hidden;
+  if(st==='pres' && !isPres()) histPop('pres');
+  else if(st==='info' && !infoOpen) histPop('info');
+  else if(!st && isPres()) histPush('pres');
+  else if(!st && infoOpen) histPush('info');
+}
 addEventListener('popstate', () => {
-  if(popSkip > 0){ popSkip--; return; }
+  popKind = null;
+  if(popSkip > 0){ popSkip--; histFix(); return; }
   if(isPres()) setPres(false, true);
   else if(compact && U.info && S.sel) closeInfo(true);
 });
@@ -2605,7 +2624,7 @@ function stopTour(){ if(tourI>=0){ tourI = -1; tourPaused = false; tourSync(); i
 function tourStep(dir){ const n = tourI+dir; if(n>=TOUR.length || (n>=0 && TOUR[n]===null)){ if(n<TOUR.length) go(null); stopTour(); return; } tourI = Math.max(0, n); tourT = 0; go(TOUR[tourI]); if(tourI>=0 && S.sel) info(); tourCalc(); }
 $('vTour').addEventListener('click', () => {
   if(tourI>=0){ stopTour(); return; }
-  tourI = 0; tourT = 0; tourPaused = false; S.auto = true; tourSync(); go(TOUR[0]); tourCalc();
+  camStop(true); tourI = 0; tourT = 0; tourPaused = false; S.auto = true; tourSync(); go(TOUR[0]); tourCalc();
   if(sheetMode && !S.sel) ctlSheet.set('peek');
 });
 function go(step){
@@ -2653,7 +2672,7 @@ const WAVE_MAX = Math.log(Math.max(...TIERS.map(t => t.r[t.r.length-1]))*1.08); 
 const INTRO = {on:false, t:0};                      // the opening: layers inflate from the body outward
 const INTRO_T0 = .8, INTRO_STEP = .58, INTRO_RISE = .85, INTRO_END = INTRO_T0 + (TIERS.length-1)*INTRO_STEP + INTRO_RISE + .4;
 function introRev(ti){ if(!INTRO.on) return 1; const x = (INTRO.t - (INTRO_T0 + ti*INTRO_STEP))/INTRO_RISE; return x <= 0 ? 0 : x >= 1 ? 1 : x*x*(3-2*x); }
-function startIntro(){ if(reduce) return false; INTRO.on = true; INTRO.t = 0; if(O.d > 4) O.d = 4; O.td = 2.8; S.auto = true; return true; }
+function startIntro(){ if(reduce) return false; camStop(true); INTRO.on = true; INTRO.t = 0; if(O.d > 4) O.d = 4; O.td = 2.8; S.auto = true; return true; }
 function endIntro(){ if(!INTRO.on) return; INTRO.on = false; capHide(); if(!S.sel && !S.explode) O.td = fitD(OUTER); }
 function exLayout(){
   const portrait = cv.clientHeight > cv.clientWidth*1.05;
@@ -2665,23 +2684,28 @@ function exLayout(){
   });
 }
 let skipN = 0;
-let adaptHold = 0, drew = true;
+let adaptHold = 0, drew = true, bad = 0;
 function adapt(dt){
   if(HQ || !drew) return;                                  // only frames that were really drawn count
   if(performance.now() - adaptHold < 600){ dprT = 0; return; }   // let a resize or a sheet move settle first
   ft = ft*.9 + dt*1000*.1; dprT += dt;
   if(dprT < 1) return;
   dprT = 0;
-  const L = QL[S.q];
-  if(ft > L.slow && dpr > L.min){ dpr = Math.max(L.min, dpr - .15); good = 0; resize(); }
-  else if(ft*((dpr+.15)/dpr)**2 < L.up && dpr < L.max){ if(++good >= 3){ dpr = Math.min(L.max, dpr + .15); good = 0; resize(); } }
+  const L = QL[S.q], q0 = qStart(S.q);
+  // slow on two checks in a row: one step down (a single stalled frame does not count)
+  if(ft > L.slow && dpr > L.min){ good = 0; if(++bad >= 2){ bad = 0; dpr = Math.max(L.min, dpr - .15); resize(); } return; }
+  bad = 0;
+  // room on three checks in a row: one step up. Back up to the level's start needs only a fair frame rate
+  // (after a heavy moment, such as the body close-up), above the start a fast one
+  const below = dpr < q0 - 1e-3, tgt = Math.min(below ? q0 : L.max, dpr + .15);
+  if(tgt > dpr + 1e-3 && ft*(tgt/dpr)**2 < (below ? .8*L.slow : L.up)){ if(++good >= 3){ dpr = tgt; good = 0; resize(); } }
   else good = 0;
 }
 function frame(now){
-  const dt = Math.min(.05, (now-last)/1000); last = now; clock += dt; animT += dt*S.speed;
-  adapt(dt);
+  const raw = (now-last)/1000, dt = Math.min(.05, raw); last = now; clock += dt; animT += dt*S.speed;
+  adapt(Math.min(.1, raw));                                 // the real frame time: the animation step is capped, the slow thresholds of 50-60 ms are not
   if(S.auto && !ptrs.size && !reduce && clock-lastInteract>1.5) O.tth += dt*.16*S.rot;
-  if(CAMA.on && (userCam!==CAMA.uc || S.sel!==CAMA.sel || tourI>=0 || S.explode || INTRO.on || QZ.on)) camStop();
+  if(CAMA.on && (userCam!==CAMA.uc || S.sel!==CAMA.sel || tourI>=0 || S.explode || INTRO.on || QZ.on)) camStop(tourI>=0 || S.explode || INTRO.on || QZ.on);
   if(CAMA.on && !reduce) camRun(dt);
   const k = reduce ? 1 : 1-Math.exp(-dt*3.2);
   O.th += (O.tth-O.th)*k; O.ph += (O.tph-O.ph)*k; O.d *= Math.exp((Math.log(O.td)-Math.log(O.d))*k); O.ty += (O.tty-O.ty)*k;
@@ -2760,7 +2784,7 @@ function frame(now){
   });
   const wIn = S.breath ? 1 + .35*Math.exp(-((Math.log(.5)-wave)**2)/.15) : 1;
   const vu = vm.uniforms;
-  vu.time.value = tm; vu.cutc.value = cutc; vu.bright.value = br*wIn*(.3+.7*near)*(S.hc ? .8 : 1)*(.3+.7*Math.min(1, Math.max(0, (O.d-.6)/1.5)));
+  vu.time.value = tm; vu.cutc.value = cutc; vu.bright.value = br*wIn*(.3+.7*near)*(S.hc ? .62 : 1)*(.3+.7*Math.min(1, Math.max(0, (O.d-.6)/1.5)));
   vu.on.value = auraOn; vu.fmode.value = S.fmode; vu.figOn.value = S.fig ? 1 : 0;
   vu.brf.value = S.breath && !reduce ? Math.sin(tm*2*Math.PI/5.5) : 0;
   const hx = exL ? exL[0].x*ef : 0, hy = exL ? exL[0].y*ef : 0;
