@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="/*__ICON180__*/" data-own>
 <link rel="manifest" id="mf" href="/*__MANIFEST__*/" data-own>
 <title data-own>רבדי הנשמה · מודל תלת-ממדי 360</title>
-<meta name="claude:search" data-own content="מודל תלת-ממדי אינטראקטיבי של כל רבדי הנשמה: הילה ושבעת גופי הנפש, רוח (שדות 8–12), נשמה, חיה ויחידה עם 12 רבדים כל אחת, 7 שדות הגורל, 12 שדות הנשמה האלוהית, והאלוהות הנשמתית שנמשכת עד אין-סוף ובתוכה 12 שדות העתיד ו-7 שדות הברכה, סביב דמות אדם מפורטת עם ורטקס, צ׳קרות, מרידיאנים, כתרי הנשמה וכדור הארץ. כל רובד בנוי כגוף עם מעטפת שדה משלו (שדות הגורל, העתיד והברכה הם מעטפות בלבד), עם כפתור הכל ביחד, שדה טורוס נושם של אור, חתך עומק, מרווח בין שכבות, הגנות (מגן אברהם, מרכבת אליהו ועוד), מצב מציג נקי והורדת המודל כקובץ אחד. בטלפון המודל ממלא את המסך: ההסבר נפתח בגיליון תחתון שלא מסתיר את הגוף, עם מעבר בין גופים, סיור מודרך, נגיעה בתווית לבחירה ושמירת תמונה.">
+<meta name="claude:search" data-own content="מודל תלת-ממדי אינטראקטיבי של כל רבדי הנשמה: הילה ושבעת גופי הנפש, רוח (שדות 8–12), נשמה, חיה ויחידה עם 12 רבדים כל אחת, 7 שדות הגורל, 12 שדות הנשמה האלוהית, והאלוהות הנשמתית שנמשכת עד אין-סוף ובתוכה 12 שדות העתיד ו-7 שדות הברכה, סביב דמות אדם מפורטת עם ורטקס, צ׳קרות, מרידיאנים, כתרי הנשמה וכדור הארץ. כל רובד בנוי כגוף עם מעטפת שדה משלו (שדות הגורל, העתיד והברכה הם מעטפות בלבד), עם כפתור הכל ביחד, שדה טורוס נושם של אור (עולה בציר הוורטקס, או משני הקצוות יחד), חתך עומק, מרווח בין שכבות, הגנות (מגן אברהם, מרכבת אליהו ועוד), מצב מציג נקי והורדת המודל כקובץ אחד. בטלפון המודל ממלא את המסך: ההסבר נפתח בגיליון תחתון שלא מסתיר את הגוף, עם מעבר בין גופים, סיור מודרך, נגיעה בתווית לבחירה ושמירת תמונה.">
 <style data-own>
 /*__FONTS__*/
 :root{color-scheme:dark;--bg:#060a22;--panel:#0c1236;--panel2:#121a48;--ink:#f4efdd;--mute:#aab2dc;--gold:#f5c542;--line:#262f6a}
@@ -196,6 +196,17 @@ body.pres #presExit{display:grid}
 .hero2.tor{border-color:#8fd0ff;color:#cfeaff}
 .hero2.tor[aria-pressed=true]{background:linear-gradient(135deg,#d9f1ff,#8fd0ff 55%,#ffd98c);color:#08142a}
 .hero2.tor[aria-pressed=true] small{color:#102a44}
+.torset{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.torh{grid-column:1/-1;font:700 15px/1.2 Assistant,sans-serif;color:#cfeaff;text-align:center}
+.torh small{display:block;font-weight:400;font-size:12.5px;color:var(--mute);margin-top:2px}
+.torset .hero2{margin-top:0;min-height:96px;padding:8px 6px 9px;font-size:16px;line-height:1.15;text-align:center}
+.torset .hero2 small{font-size:12px;line-height:1.3}
+.tico{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tico .dot{fill:currentColor;stroke:none}
+.ib.tq svg{width:24px;height:24px;stroke-width:1.7}
+#oTorus svg{display:none}
+#oTorus[data-way=off] .t0,#oTorus[data-way=up] .t1,#oTorus[data-way=both] .t2{display:block}
+html.hc .torh{color:#fff}
 .ib[aria-pressed=true]{background:#8fd0ff;color:#08142a;border-color:#cfeaff}
 @media (display-mode:standalone){.inst{display:none!important}}
 #sab{position:absolute;width:0;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none}
@@ -245,14 +256,14 @@ body.pres #presExit{display:grid}
  h1{font-size:28px}
  .sub{font-size:14.5px}
  #cmpTitle{display:block;position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:14px;font:700 22px/1 "Frank Ruhl Libre",serif;color:var(--gold);text-shadow:0 2px 10px #000c;pointer-events:none;z-index:2}
- #ovTop{top:calc(8px + env(safe-area-inset-top,0px));left:8px;right:auto}
+ #ovTop{top:calc(8px + env(safe-area-inset-top,0px));left:8px;right:auto;flex-direction:column}
  #ovZoom{right:8px;bottom:calc(var(--vb,94px) + 10px)}
  .ib.wide span{display:none}
  #toast{bottom:calc(var(--vb,94px) + 14px)}
  #selChip{bottom:calc(var(--sb,94px) + 10px)}
  #quiz{top:auto;bottom:0;left:0;right:0;width:auto;max-height:62%;border-radius:20px 20px 0 0;padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px));z-index:7}
  #cap{bottom:calc(var(--vb,94px) + 12px)}
- #legend{left:8px;bottom:auto;top:calc(62px + env(safe-area-inset-top,0px));padding:3px;background:#060a22b8}
+ #legend{left:8px;bottom:auto;top:calc(166px + env(safe-area-inset-top,0px));padding:3px;background:#060a22b8}
  #legend button{min-height:28px;font-size:12px;padding:1px 6px;gap:6px}
  #legend b{display:none}
  #info{top:auto;bottom:0;left:0;right:0;width:auto;max-height:none;height:calc(100% - 48px - env(safe-area-inset-top,0px));display:flex;flex-direction:column;overflow:hidden;padding:0;
@@ -274,7 +285,7 @@ body.pres #presExit{display:grid}
  h1{font-size:24px;margin-bottom:4px}
  .sub{display:none}
  .total strong{font-size:30px}
- #ovTop{top:8px;right:8px}
+ #ovTop{top:8px;right:8px;flex-direction:column}
  #ovZoom{bottom:8px;right:8px}
  .ib.wide span{display:none}
  #selChip{bottom:10px;left:8px;right:auto;margin:0;max-width:calc(100% - 80px)}
@@ -309,7 +320,11 @@ body.pres #presExit{display:grid}
 
  <button class="hero" id="bAll">✦ הכל ביחד ✦<small>כל הרבדים · גופים ומעטפות · ציר, כתרים ודמות</small></button>
  <button class="hero2" id="bTour" aria-pressed="false">▶ סיור מודרך<small>שלב אחרי שלב, עם הסבר לכל רובד</small></button>
- <button class="hero2 tor" id="bTorus" aria-pressed="false">◎ שדה טורוס נושם<small>אור שיורד בציר, יוצא למטה, עולה סביב הרבדים ונכנס מלמעלה</small></button>
+ <div class="torset" role="group" aria-labelledby="torH">
+  <div class="torh" id="torH">◎ שדה טורוס נושם<small>גל אור בכל נשימה, בשתי דרכים</small></div>
+  <button class="hero2 tor" id="bTorUp" data-tor="up" aria-pressed="false"><svg class="tico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.6C9 5.1 3.6 5.7 3.6 12.3S9 20.4 12 17.9M12 7.6c3-2.5 8.4-1.9 8.4 4.7S15 20.4 12 17.9M12 4.5v17"/><path class="dot" d="M12 1.2l3.8 5H8.2zM12 10.4l2.6 3.4H9.4z"/></svg>עולה בציר הוורטקס<small>מהבורא שלמטה, ויורד סביב הרבדים</small></button>
+  <button class="hero2 tor" id="bTorBoth" data-tor="both" aria-pressed="false"><svg class="tico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.6C9 5.1 3.6 5.7 3.6 12.3S9 20.4 12 17.9M12 7.6c3-2.5 8.4-1.9 8.4 4.7S15 20.4 12 17.9M12 5.5v13"/><path class="dot" d="M8.4 1.6h7.2L12 6.4zM8.4 22.4h7.2L12 17.6z"/><circle class="dot" cx="12" cy="12.4" r="1.9"/></svg>שני הקצוות יחד<small>נפגש בלב ושוב כטבעת סביב האמצע</small></button>
+ </div>
  <div class="two">
   <button class="btn" id="bPres">מצב מציג נקי</button>
   <button class="btn" id="bDl" hidden>הורדת המודל כקובץ</button>
@@ -368,7 +383,8 @@ body.pres #presExit{display:grid}
  <div class="row">
   <button class="btn" data-tg="auto" aria-pressed="true">סיבוב 360°</button>
   <button class="btn" data-tg="breath" aria-pressed="true">נשימה</button>
-  <button class="btn" id="vTorus" aria-pressed="false">טורוס נושם</button>
+  <button class="btn" id="vTorUp" data-tor="up" aria-pressed="false">טורוס: עולה בציר הוורטקס</button>
+  <button class="btn" id="vTorBoth" data-tor="both" aria-pressed="false">טורוס: שני הקצוות יחד</button>
   <button class="btn" data-tg="flow" aria-pressed="true">זרימת אור</button>
   <button class="btn" data-tg="labels" aria-pressed="true">תוויות</button>
   <button class="btn" data-tg="creator" aria-pressed="true">הבורא</button>
@@ -418,7 +434,7 @@ body.pres #presExit{display:grid}
  <div id="labels" aria-hidden="true"></div>
  <div id="info" role="region" aria-labelledby="infoTitle" hidden></div>
  <div id="cmpTitle">רבדי הנשמה</div>
- <div class="ov" id="ovTop"><button class="ib" id="oTorus" aria-label="שדה טורוס נושם" aria-pressed="false"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9.5" ry="6.2"/><path d="M7.2 11.4c2.8 2.3 6.8 2.3 9.6 0M8.9 12.8c1.9-1.5 4.3-1.5 6.2 0"/></svg></button><button class="ib wide" id="oPres" aria-label="מצב מציג נקי"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>מצב מציג</span></button><button class="ib" id="oShot" aria-label="שמירת תמונה של המודל"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div>
+ <div class="ov" id="ovTop"><button class="ib tq" id="oTorus" data-way="off" aria-pressed="false" aria-label="שדה טורוס נושם. לחיצה: עולה בציר הוורטקס" title="שדה טורוס נושם. לחיצה: עולה בציר הוורטקס"><svg class="tico t0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.6C9 5.1 3.6 5.7 3.6 12.3S9 20.4 12 17.9M12 7.6c3-2.5 8.4-1.9 8.4 4.7S15 20.4 12 17.9M12 3.5v17"/><circle class="dot" cx="12" cy="12.4" r="1.5"/></svg><svg class="tico t1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.6C9 5.1 3.6 5.7 3.6 12.3S9 20.4 12 17.9M12 7.6c3-2.5 8.4-1.9 8.4 4.7S15 20.4 12 17.9M12 4.5v17"/><path class="dot" d="M12 1.2l3.8 5H8.2zM12 10.4l2.6 3.4H9.4z"/></svg><svg class="tico t2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.6C9 5.1 3.6 5.7 3.6 12.3S9 20.4 12 17.9M12 7.6c3-2.5 8.4-1.9 8.4 4.7S15 20.4 12 17.9M12 5.5v13"/><path class="dot" d="M8.4 1.6h7.2L12 6.4zM8.4 22.4h7.2L12 17.6z"/><circle class="dot" cx="12" cy="12.4" r="1.9"/></svg></button><button class="ib wide" id="oPres" aria-label="מצב מציג נקי"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>מצב מציג</span></button><button class="ib" id="oShot" aria-label="שמירת תמונה של המודל"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div>
  <div id="legend" role="group" aria-label="מקרא הרבדים" hidden></div>
  <div id="quiz" role="dialog" aria-labelledby="qzQ" hidden></div>
  <div id="cap" role="status" hidden><span></span><button class="btn" id="capSkip">דילוג</button></div>
@@ -569,7 +585,7 @@ function subName(t,i){
    STATE
    ===================================================================== */
 const S = {auto:true, breath:true, flow:true, labels:true, vortex:true, mer:true, crowns:true, earth:true, fig:true, creator:true,
-  mode:'both', fmode:1, sep:1, cut:0, bright:1, shellOp:1, bodyOp:1, speed:1, rot:1, lab:1, hide:{}, sel:null, prot:{}, name:'', open:{}, legend:false, hc:false, q:0, iso:false, torus:false};
+  mode:'both', fmode:1, sep:1, cut:0, bright:1, shellOp:1, bodyOp:1, speed:1, rot:1, lab:1, hide:{}, sel:null, prot:{}, name:'', open:{}, legend:false, hc:false, q:0, iso:false, torus:false, tdir:'up'};
 TIERS.forEach(t => S.hide[t.id] = Array(t.count).fill(false));
 MARKERS.forEach(m => S.hide[m.id] = [false]);
 PROT.forEach(p => S.prot[p.id] = false);
@@ -1049,17 +1065,17 @@ function billboard(){ const g = new T.Group(); BBS.push(g); return g; }
    ===================================================================== */
 const H = tierR(TIERS.find(t => t.id===OUTER))*EGGY*1.35;
 let HC = H;                                   // the column's half-length now: with the Creator shown it ends in the Creator's lights
-const VXV = `uniform float H,F; varying float vy; varying vec3 vN; varying vec3 vW;
-float rad(float y){ return .016+.0036*abs(y)+F*H*pow(smoothstep(.72,1.,abs(y)/H),2.2); }
-void main(){ vec3 p=position; float y=p.y*H; vy=y; p.xz*=rad(y); p.y=y;
+const VXV = `uniform float H,F,X; varying float vy; varying vec3 vN; varying vec3 vW;
+float rad(float y, float L){ return .016+.0036*abs(y)+F*L*pow(smoothstep(.72,1.,abs(y)/L),2.2); }
+void main(){ float L=H*(1.+X); vec3 p=position; float y=p.y*L; vy=y; p.xz*=rad(y,L); p.y=y;
  vN=normalize(vec3(normal.x,0.,normal.z)); vec4 w=modelMatrix*vec4(p,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`;
-const VXF = `uniform float time,flow,H,hi,F; varying float vy; varying vec3 vN; varying vec3 vW;
+const VXF = `uniform float time,flow,H,hi,F,X; varying float vy; varying vec3 vN; varying vec3 vW;
 void main(){ vec3 V=normalize(cameraPosition-vW); float nv=abs(dot(vN,V));
  float s=sign(vy)*log(1.+abs(vy)*3.);
  float f=.55+.6*flow*pow(.5+.5*sin(s*9.+time*2.4),6.);
- float e=abs(vy)/H, G=F*20., end=(1.-smoothstep(.82+.12*G,1.,e))*(1.+1.3*G*smoothstep(.7,1.,e));
+ float e=abs(vy)/(H*(1.+X)), G=F*20., end=(1.-smoothstep(.82+.12*G,1.,e))*(1.+1.3*G*smoothstep(.7,1.,e));
  gl_FragColor=vec4(vec3(1.,.93,.66),pow(nv,1.4)*f*end*.85*hi); }`;
-const vxm = new T.ShaderMaterial({uniforms:{H:{value:H}, F:{value:0}, time:{value:0}, flow:{value:1}, hi:{value:1}},
+const vxm = new T.ShaderMaterial({uniforms:{H:{value:H}, F:{value:0}, X:{value:0}, time:{value:0}, flow:{value:1}, hi:{value:1}},
   vertexShader:VXV, fragmentShader:VXF, transparent:true, depthWrite:false, depthTest:false, blending:T.AdditiveBlending});
 const vcol = new T.Mesh(new T.CylinderGeometry(1,1,2,28,600,true), vxm);
 vcol.renderOrder = 8; vcol.frustumCulled = false; scene.add(vcol);
@@ -1197,68 +1213,88 @@ const spm = new T.LineBasicMaterial({vertexColors:true, transparent:true, opacit
 const spokes = new T.LineSegments(spg, spm); spokes.renderOrder = 1; scene.add(spokes);
 
 /* =====================================================================
-   TORUS FIELD (button) — a breathing torus of light. The light runs down the vortex axis, fountains out below,
-   rises round the outside and pours back in at the top. One torus wraps each group of layers, from the body
-   out to the blessing fields; the camera distance picks the ones that show, so there is a torus at every zoom.
+   TORUS FIELD (two buttons) — a breathing torus of light. Once every breath a pulse of light runs round the torus.
+   "Up the vortex" (S.tdir 'up'): up the vortex axis from the Creator below as a jet, out over the head, down round all
+   the layers and in again at the feet. "Both ends together" ('both'): a second pulse comes down the axis from the Creator
+   above at the same time; the two meet in the heart, go on to both ends and meet again as a ring round the middle.
+   The shaders take the weight of each pulse in the uniform dir: x = down the axis, y = up the axis. One torus wraps each group of layers, from
+   the body out to the blessing fields; the camera distance picks the ones that show, so there is a torus at every zoom.
    ===================================================================== */
 const TOR_A = ['hila','ruach','neshama','chaya','yechida','elohit',OUTER].map(id => tierR(TIERS.find(x => x.id===id)));
-const TOR = {on:0, ph:0};
+const TOR = {on:0, ph:0, pulse:0, dn:0};   // dn: the weight of the pulse down from the Creator above (1 with 'both ends')
 let torObjs = [];
 {
-  const NAZ = 26, SEG = 150, SHAPES = [{L:1.1, tw:.17}, {L:1.34, tw:.29}], EY = 1.22, C = .92;
-  // one loop in the meridian plane (rho, y), unit size, resampled to equal steps of arc length
-  const loop = L => {
+  const NAZ = 10, SEG = 150, PSEG = 480, SHAPES = [{L:1.1, tw:.17}, {L:1.34, tw:.29}], EY = 1.22, C = .92, TA = .16;
+  // one loop in the meridian plane (rho, y), unit size, resampled to equal steps of arc length. It starts under the feet,
+  // climbs round the outside to the top and comes back down the axis. Every point carries the moment of the breath (0..1)
+  // at which a pulse passes it: going down the axis (a jet, the first 16% of the breath, then up round the outside),
+  // and going up the axis (then down round the outside).
+  const loop = (L, seg) => {
     const raw = [], N = 500, yp = EY*C;
     for(let j=0;j<=N;j++){ const th = Math.PI*(1-j/N), sn = Math.sin(th), s2 = sn*sn; raw.push([L*sn*s2, EY*Math.cos(th)*(L*s2 + C), 1]); }
     for(let j=1;j<N;j++){ const y = yp*(1-2*j/N); raw.push([.035*(1-(y/yp)**2), y, 0]); }   // down the axis: a thin spindle
     raw.push(raw[0]);
     const cum = [0]; for(let i=1;i<raw.length;i++) cum.push(cum[i-1] + Math.hypot(raw[i][0]-raw[i-1][0], raw[i][1]-raw[i-1][1]));
-    const tot = cum[cum.length-1], out = []; let k = 0;
-    for(let i=0;i<=SEG;i++){ const d = i/SEG*tot; while(k < cum.length-2 && cum[k+1] < d) k++;
-      const f = (d-cum[k])/Math.max(1e-9, cum[k+1]-cum[k]), a = raw[k], b = raw[k+1];
-      out.push([a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f, a[2]+(b[2]-a[2])*f, i/SEG]); }
-    return out;
+    const tot = cum[cum.length-1], so = cum[N]/tot, res = []; let k = 0;
+    for(let i=0;i<=seg;i++){ const d = i/seg*tot; while(k < cum.length-2 && cum[k+1] < d) k++;
+      const f = (d-cum[k])/Math.max(1e-9, cum[k+1]-cum[k]), a = raw[k], b = raw[k+1], s = i/seg;
+      const dn = s <= so ? TA + s/so*(1-TA) : (s-so)/(1-so)*TA;          // down the axis, up round the outside
+      const up = s >= so ? (1-s)/(1-so)*TA : TA + (so-s)/so*(1-TA);      // up the axis, down round the outside
+      res.push([a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f, a[2]+(b[2]-a[2])*f, s, dn, up]); }
+    return res;
   };
-  const LP = [], LS = [], LL = [], LW = [], PP = [], PS = [], PL = [], PW = [];
+  const unwrap = (a, b) => b - a > .5 ? b - 1 : a - b > .5 ? b + 1 : b;   // a segment across the turning point keeps a continuous time
+  const LP = [], LD = [], LU = [], LL = [], LW = [], PP = [], PD = [], PU = [], PL = [], PW = [];
   let ln = 0;
   SHAPES.forEach((sh, n) => {
-    const pts = loop(sh.L);
+    const lo = loop(sh.L, SEG), hd = loop(sh.L, PSEG);
     for(let m=0;m<NAZ;m++, ln++){
       const p0 = (m + n*.5)/NAZ*Math.PI*2;
-      const P = pts.map(([r, y, out, s]) => { const ph = p0 + sh.tw*Math.PI*2*s; return [r*Math.cos(ph), y, r*Math.sin(ph), s, .3 + .7*out]; });
+      const at = pts => pts.map(([r, y, out, s, dn, up]) => { const ph = p0 + sh.tw*Math.PI*2*s; return [r*Math.cos(ph), y, r*Math.sin(ph), dn, up, out]; });
+      const P = at(lo), Q = at(hd);
       for(let i=0;i<P.length-1;i++){ const a = P[i], b = P[i+1];
-        LP.push(a[0],a[1],a[2], b[0],b[1],b[2]); LS.push(a[3], b[3]); LL.push(ln, ln); LW.push(a[4], b[4]); }
-      for(let i=0;i<P.length-1;i++){ const a = P[i]; PP.push(a[0],a[1],a[2]); PS.push(a[3]); PL.push(ln); PW.push(a[4]); }
+        LP.push(a[0],a[1],a[2], b[0],b[1],b[2]); LD.push(a[3], unwrap(a[3], b[3])); LU.push(a[4], unwrap(a[4], b[4])); LL.push(ln, ln); LW.push(.35+.65*a[5], .35+.65*b[5]); }
+      // the pulse's light: many points along the line; on the axis, where all the lines meet, only a few of them shine
+      for(let i=0;i<Q.length-1;i++){ const a = Q[i]; PP.push(a[0],a[1],a[2]); PD.push(a[3]); PU.push(a[4]); PL.push(ln); PW.push(a[5] ? 1 : .1); }
     }
   });
-  const attrs = (g, P, Sv, Lv, Wv) => { g.setAttribute('position', new T.Float32BufferAttribute(P,3)); g.setAttribute('s', new T.Float32BufferAttribute(Sv,1));
-    g.setAttribute('ln', new T.Float32BufferAttribute(Lv,1)); g.setAttribute('w', new T.Float32BufferAttribute(Wv,1)); return g; };
-  const lg = attrs(new T.BufferGeometry(), LP, LS, LL, LW), pg = attrs(new T.BufferGeometry(), PP, PS, PL, PW);
-  // a comet of light runs along every line: a bright head and a tail behind it; gold by the axis, blue-white round the outside
-  const HEAD = `float d=fract(ph - s*3. + ln*.382 + off);`;
+  const attrs = (g, P, Dv, Uv, Lv, Wv) => { g.setAttribute('position', new T.Float32BufferAttribute(P,3)); g.setAttribute('td', new T.Float32BufferAttribute(Dv,1));
+    g.setAttribute('tu', new T.Float32BufferAttribute(Uv,1)); g.setAttribute('ln', new T.Float32BufferAttribute(Lv,1)); g.setAttribute('w', new T.Float32BufferAttribute(Wv,1)); return g; };
+  const lg = attrs(new T.BufferGeometry(), LP, LD, LU, LL, LW), pg = attrs(new T.BufferGeometry(), PP, PD, PU, PL, PW);
+  // the age of a pulse at a point, in breaths: 0 as its head passes, growing behind it, a little below 0 just ahead of it.
+  // Fresh light is white and settles to the vortex's cream; between pulses the field rests as a faint cream cage.
+  const AGE = `float ag(float t){ float d=fract(ph+off-t); return d>.92 ? d-1. : d; }`;
+  const COL = `vec3 heat(float x){ return mix(vec3(1.),vec3(1.,.93,.66),smoothstep(0.,.07,max(x,0.))); }`;
+  const U0 = () => ({ph:{value:0}, hi:{value:0}, off:{value:TA}, pulse:{value:0}, dir:{value:new T.Vector2(1, 0)}});
   const lm = new T.ShaderMaterial({
-    uniforms:{ph:{value:0}, hi:{value:0}, off:{value:0}, c1:{value:new T.Color('#ffd98c')}, c2:{value:new T.Color('#a8dcff')}},
-    vertexShader:`attribute float s; attribute float ln; attribute float w; uniform float ph,off; varying float vd; varying float vw; varying float vr;
-     void main(){ ${HEAD} vd=d; vw=w; vr=length(position.xz); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-    fragmentShader:`uniform vec3 c1,c2; uniform float hi; varying float vd; varying float vw; varying float vr;
-     void main(){ float head=exp(-vd*7.)+.6*exp(-(1.-vd)*45.); vec3 c=mix(c1,c2,smoothstep(.15,1.1,vr));
-      gl_FragColor=vec4(mix(c,vec3(1.),head*.45),hi*vw*(.13+.87*head)); }`,
+    uniforms:U0(),
+    vertexShader:`attribute float td; attribute float tu; attribute float ln; attribute float w; varying float vd; varying float vu; varying float vw;
+     void main(){ float j=fract(ln*.618)*.015; vd=td+j; vu=tu+j; vw=w; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+    fragmentShader:`uniform float ph,off,hi,pulse; uniform vec2 dir; varying float vd; varying float vu; varying float vw; ${AGE} ${COL}
+     float glow(float x){ return x>=0. ? exp(-x*7.) : exp(x*60.); }
+     void main(){ float xd=ag(vd), xu=ag(vu), gd=dir.x*glow(xd), gu=dir.y*glow(xu);
+      vec3 c=mix(vec3(1.,.93,.66),heat(gd>=gu ? xd : xu),pulse);
+      gl_FragColor=vec4(c,hi*vw*(.22+.78*pulse*min(gd+gu,1.4))); }`,
     transparent:true, depthWrite:false, depthTest:false, blending:T.AdditiveBlending});
   const pm = new T.ShaderMaterial({
-    uniforms:{ph:{value:0}, hi:{value:0}, off:{value:0}, pr:{value:1}, c1:{value:new T.Color('#fff0c8')}, c2:{value:new T.Color('#cfeeff')}},
-    vertexShader:`attribute float s; attribute float ln; attribute float w; uniform float ph,off,pr,hi; varying float va; varying float vr;
-     void main(){ ${HEAD} float head=exp(-d*16.); va=head*w*hi; vr=length(position.xz);
-      vec4 mv=modelViewMatrix*vec4(position,1.); gl_PointSize=va>.01 ? (1.2+4.6*head)*pr : 0.; gl_Position=projectionMatrix*mv; }`,
-    fragmentShader:`uniform vec3 c1,c2; varying float va; varying float vr;
-     void main(){ float r=length(gl_PointCoord-.5); if(r>.5) discard; gl_FragColor=vec4(mix(c1,c2,smoothstep(.15,1.1,vr)),va*exp(-r*r*14.)); }`,
+    uniforms:Object.assign(U0(), {pr:{value:1}}),
+    vertexShader:`attribute float td; attribute float tu; attribute float ln; attribute float w; uniform float ph,off,pr,hi,pulse; uniform vec2 dir;
+     varying float va; varying float vx; varying float vk; ${AGE}
+     float pearls(float x){ return x>0. ? exp(-x*6.)*pow(.5+.5*cos(6.2832*x/.028),8.)*smoothstep(.004,.02,x) : 0.; }
+     void main(){ float j=fract(ln*.618)*.015, xd=ag(td+j), xu=ag(tu+j);
+      float hd=dir.x*exp(-xd*xd*16000.), hu=dir.y*exp(-xu*xu*16000.), pd=dir.x*pearls(xd), pu=dir.y*pearls(xu);
+      float head=hd+hu, pe=pd+pu;                   // the head of each pulse, and a string of pearls sliding along behind it
+      va=pulse*(head+.7*pe)*w*hi; vx=hd+pd>=hu+pu ? xd : xu; vk=head/(head+pe+1e-4);
+      vec4 mv=modelViewMatrix*vec4(position,1.); gl_PointSize=va>.006 ? mix(1.4+2.6*min(pe,1.),2.+11.*min(head,1.),vk)*pr : 0.; gl_Position=projectionMatrix*mv; }`,
+    fragmentShader:`varying float va; varying float vx; varying float vk; ${COL}
+     void main(){ float r=length(gl_PointCoord-.5); if(r>.5) discard; gl_FragColor=vec4(heat(vx),va*mix(exp(-r*r*16.),exp(-r*r*7.)*(1.-r*2.),vk)); }`,
     transparent:true, depthWrite:false, depthTest:false, blending:T.AdditiveBlending});
   torObjs = TOR_A.map((a0, k) => {
     const g = new T.Group(), l = lm.clone(), p = pm.clone();
-    l.uniforms.off.value = p.uniforms.off.value = k*.29;
     const ls = new T.LineSegments(lg, l), ps = new T.Points(pg, p);
     ls.renderOrder = 7; ps.renderOrder = 7; ls.frustumCulled = ps.frustumCulled = false;
     g.add(ls, ps); g.rotation.y = k*.61; g.visible = false; scene.add(g);
-    return {a0, g, l, p};
+    return {a0, a:a0, g, l, p};
   });
 }
 
@@ -1578,7 +1614,7 @@ cv.addEventListener('keydown', e => {
   if(k==='ArrowLeft') O.tth += .2; else if(k==='ArrowRight') O.tth -= .2;
   else if(k==='ArrowUp') O.tph = Math.max(.09, O.tph-.12); else if(k==='ArrowDown') O.tph = Math.min(3.05, O.tph+.12);
   else if(k==='+' || k==='=') zoom(.8); else if(k==='-' || k==='_') zoom(1.25);
-  else if(k==='Home') view('all');
+  else if(k==='Home'){ e.preventDefault(); view('all'); lastInteract = clock; return; }
   else if(k==='PageDown' && S.sel) stepSel(1); else if(k==='PageUp' && S.sel) stepSel(-1);
   else if(k==='Enter' && S.sel && compact && !U.info) openInfo('half');
   else used = false;
@@ -1588,7 +1624,7 @@ cv.addEventListener('keydown', e => {
 function describe(){
   const d = $('cvDesc'); if(!d) return;
   const shown = TIERS.filter(t => !S.hide[t.id].every(Boolean)).map(t => t.name).join(', ');
-  d.textContent = (S.sel ? 'נבחר: ' + selLabel(S.sel)[0] + '. ' : '') + 'מוצגים: ' + shown + '.' + (S.creator ? ' הבורא: אור בקצה העליון ובקצה התחתון של הוורטקס, וטבעת אור סביב כל המודל.' : '') + (S.torus ? ' שדה טורוס של אור זורם סביב המודל ונושם.' : '') + ' מקשי החיצים מסובבים את המודל, פלוס ומינוס מקרבים ומרחיקים, ומקשי Page Up ו-Page Down עוברים בין גופים.';
+  d.textContent = (S.sel ? 'נבחר: ' + selLabel(S.sel)[0] + '. ' : '') + 'מוצגים: ' + shown + '.' + (S.creator ? ' הבורא: אור בקצה העליון ובקצה התחתון של הוורטקס, וטבעת אור סביב כל המודל.' : '') + (S.torus ? (S.tdir==='both' ? ' שדה טורוס, שני הקצוות יחד: בכל נשימה אור יוצא מהבורא למעלה ולמטה, נפגש בלב ושוב כטבעת סביב האמצע.' : ' שדה טורוס, עולה בציר הוורטקס: בכל נשימה גל אור עולה מהבורא שלמטה אל הבורא שלמעלה ויורד סביב כל הרבדים.') : '') + ' מקשי החיצים מסובבים את המודל, פלוס ומינוס מקרבים ומרחיקים, ומקשי Page Up ו-Page Down עוברים בין גופים.';
 }
 const buzz = () => { try{ if(navigator.vibrate) navigator.vibrate(8); }catch(e){} };
 // a touch tap: a label chip selects its layer; two quick taps reset the view (mouse clicks keep the desktop behaviour)
@@ -1720,7 +1756,11 @@ function placeLabels(){
     const off = L => { L.el.style.opacity = 0; L.on = false; if(L.ln){ L.ln.setAttribute('opacity', 0); L.dot.setAttribute('opacity', 0); } };
     [...crownLabs, earthLab, ...auraLabs, ...vxParts, vxLab, ...markerLabs, ...creatorLabs].forEach(off);
     const ef = EX.f*EX.f*(3-2*EX.f), exL = exLayout(), rowP = [[], []];   // names already placed below / above the row of eggs
+    const ob = [], cb = cv.getBoundingClientRect(), hh = 24*S.lab;           // the round buttons (top and zoom): no name under them
+    for(const el of [ovTopEl, ovZoomEl]){ const r = el.getBoundingClientRect(); if(r.width > 0) ob.push([r.left-cb.left-4, r.top-cb.top-4, r.width+8, r.height+8]); }
+    let rowR = null;                                // two columns: where this row's right-hand name starts
     tierLabs.forEach((L, k) => {
+      if(exL[k].col===0) rowR = null;
       off(L); if(!show || S.hide[L.t.id].every(Boolean)) return;
       const up = exL[k].one && k%2===1;           // in a single row, every second name goes above its egg so names never collide
       const q = scr(o2.set(exL[k].x*ef, exL[k].y*ef + (up ? 1.1*EGGY + .2 : -1.1*EGGY - .2), 0)); if(q[2] >= 1) return;
@@ -1734,16 +1774,28 @@ function placeLabels(){
         for(let n = 0; n < 3 && row.some(r => x < r[0] + r[1] + 6 && x + L.w + 6 > r[0] && Math.abs(r[2] - y) < h - 1); n++) y += up ? -h : h;
         row.push([x, L.w, y]);
       }
-      const t = y - 12*S.lab;                       // the name is centred on its anchor at any name size
+      let t = y - 12*S.lab;                         // the name is centred on its anchor at any name size
+      const hitB = (x, t) => ob.find(r => x < r[0]+r[2] && x+L.w > r[0] && t < r[1]+r[3] && t+hh > r[1]), r = hitB(x, t);
+      if(r){ let lo = 4, hi = W - 4;                // two columns: leave room for this row's other name
+        if(exL[k].col===0){ const Ln = tierLabs[k+1]; if(Ln && exL[k+1] && exL[k+1].col===1 && !S.hide[Ln.t.id].every(Boolean)){ if(!Ln.w) Ln.w = Ln.el.offsetWidth || 90; lo = 4 + Ln.w + 6; } }
+        else if(exL[k].col===1 && rowR != null) hi = rowR - 6;
+        const c = [[x, r[1]+r[3]+1], [x, r[1]-hh-1], [r[0]-L.w-1, t], [r[0]+r[2]+1, t]]   // the nearest place beside the buttons: below, above, left or right of them
+          .filter(([a, b]) => a >= lo && a + L.w <= hi && b >= 4 && b + hh <= Hh - 4 && !hitB(a, b)).sort((a, b) => Math.hypot(a[0]-x, a[1]-t) - Math.hypot(b[0]-x, b[1]-t))[0];
+        if(c){ x = c[0]; t = c[1]; y = t + 12*S.lab; if(exL[k].one) rowP[up ? 1 : 0].at(-1).splice(0, 3, x, L.w, y); } }
+      if(exL[k].col===0) rowR = x; else if(exL[k].col===1 && rowR != null) x = Math.max(4, Math.min(x, rowR - 6 - L.w));   // the left-hand name ends before the right-hand one
       if(q[0] > -30 && q[0] < W + 30 && y > 8 && y < Hh - 8){ L.el.style.transform = `translate(${x.toFixed(1)}px,${t.toFixed(1)}px)`; L.el.style.opacity = 1; L.on = true; L.x0 = x; L.y0 = t; }
     });
     return;
   }
   cR.setFromMatrixColumn(cam.matrixWorld, 0);
   const c0 = scr(o2.set(0,0,0));
-  const fits = (x,y,w,h) => { for(const r of placed){ if(x<r[0]+r[2]&&x+w>r[0]&&y<r[1]+r[3]&&y+h>r[1]) return false; } placed.push([x,y,w,h]); return true; };
+  const fits = (x,y,w,h,test) => { for(const r of placed){ if(x<r[0]+r[2]&&x+w>r[0]&&y<r[1]+r[3]&&y+h>r[1]) return false; } if(!test) placed.push([x,y,w,h]); return true; };   // test: only ask
   if(!sheetMode && QZ.on && !quizEl.hidden){ const ir = quizEl.getBoundingClientRect(), cr = cv.getBoundingClientRect(); placed.push([ir.left-cr.left-6, ir.top-cr.top-6, ir.width+12, ir.height+12]); }
-  if(!sheetMode){ const ir = ovTopEl.getBoundingClientRect(), cr = cv.getBoundingClientRect(); if(ir.width > 0) placed.push([ir.left-cr.left-6, ir.top-cr.top-6, ir.width+12, ir.height+12]); }   // the round buttons at the top
+  let tr = null;                                    // the round buttons at the top (a column on a phone)
+  { const ir = ovTopEl.getBoundingClientRect(), cr = cv.getBoundingClientRect(); if(ir.width > 0){ tr = [ir.left-cr.left-6, ir.top-cr.top-6, ir.width+12, ir.height+12]; placed.push(tr); } }
+  let tb = 0;                                       // phone sheet layout: a band at the top for the title (and the status bar of an installed app)
+  if(sheetMode){ tb = 46; const ir = $('cmpTitle').getBoundingClientRect(), cr = cv.getBoundingClientRect(); if(ir.width > 0) tb = Math.max(46, ir.bottom - cr.top + 10); }
+  if(!sheetMode){ const sc = $('selChip'); if(!sc.hidden){ const ir = sc.getBoundingClientRect(), cr = cv.getBoundingClientRect(); if(ir.width > 0) placed.push([ir.left-cr.left-6, ir.top-cr.top-6, ir.width+12, ir.height+12]); } }   // the selection chip (phone in landscape)
   let zr = null;                                    // the zoom buttons
   { const ir = ovZoomEl.getBoundingClientRect(), cr = cv.getBoundingClientRect(); if(ir.width > 0){ zr = [ir.left-cr.left-4, ir.top-cr.top-4, ir.width+8, ir.height+8]; placed.push(zr); } }
   if(!legendEl.hidden){ const ir = legendEl.getBoundingClientRect(), cr = cv.getBoundingClientRect(); if(ir.width > 0) placed.push([ir.left-cr.left-6, ir.top-cr.top-6, ir.width+12, ir.height+12]); }
@@ -1752,14 +1804,14 @@ function placeLabels(){
   const put = (L, ok, x, y) => {
     if(ok && !L.w) L.w = L.el.offsetWidth || 90;
     const w = L.w, h = 24*S.lab;
-    if(ok && x>VV.l-10 && x+w<W-VV.r+4 && y>VV.t+8+(sheetMode ? 46 : 0) && y<Hh-8 && fits(x, y-h/2, w, h)){ L.el.style.transform = `translate(${x.toFixed(1)}px,${(y-h/2).toFixed(1)}px)`; L.el.style.opacity = 1; L.on = true; L.x0 = x; L.y0 = y-h/2; }
+    if(ok && x>VV.l-10 && x+w<W-VV.r+4 && y>VV.t+8+tb && y-h/2>VV.t+4 && y<Hh-8 && fits(x, y-h/2, w, h)){ L.el.style.transform = `translate(${x.toFixed(1)}px,${(y-h/2).toFixed(1)}px)`; L.el.style.opacity = 1; L.on = true; L.x0 = x; L.y0 = y-h/2; }
     else { L.el.style.opacity = 0; L.on = false; }
   };
   const close = O.d < 7.5;
   // close-range labels first so they win over the big tier labels
   if(S.crowns) crownLabs.forEach(L => { const s = scr(o2.set(0,L.y,0).addScaledVector(cR, CR*1.4)), ok = show && close; put(L, ok && s[2]<1, s[0]+4, s[1]);
     let lft = false;
-    if(ok && !L.on){ const t = scr(o2.set(0,L.y,0).addScaledVector(cR, -CR*1.4)); if(!L.w) L.w = L.el.offsetWidth || 90; put(L, t[2]<1, t[0]-4-L.w, t[1]); lft = L.on; }
+    if(ok && !L.on){ const t = scr(o2.set(0,L.y,0).addScaledVector(cR, -CR*1.4)); if(!L.w) L.w = L.el.offsetWidth || 90; put(L, t[2]<1, Math.max(6, t[0]-4-L.w), t[1]); lft = L.on; }
     L.el.classList.toggle('flip', lft); });
   else crownLabs.forEach(L => put(L, false));
   { const s = scr(o2.set(0,EARTH_Y,0).addScaledVector(cR, EARTH_R*1.4)); put(earthLab, show && S.earth && close && s[2]<1, s[0]+4, s[1]); }
@@ -1767,6 +1819,7 @@ function placeLabels(){
   vxParts.forEach(L => { const s = scr(o2.set(0,L.y,0).addScaledVector(cR, .06)); put(L, show && S.vortex && (vsel || O.d<4.2) && s[2]<1, s[0]+4, s[1]); });
   markerLabs.forEach(L => { L.o.g.getWorldPosition(o2); const s = scr(o2); const ok = show && !S.hide[L.o.mk.id][0] && s[2]<1; if(ok && !L.w) L.w = L.el.offsetWidth || 90; put(L, ok, L.o.mk.side>0 ? s[0]-L.w+4 : s[0]-4, s[1]); });
   // the Creator: a name beside each of the two lights, on the left (the layer names stand on the right), or else on the right
+  const crl = [];                                  // the Creator's lights on screen: [height, right edge]; no layer name stands right beside one
   { const on = show && crSrc[0].visible && CRE.on > .5 && Math.sin(O.ph) > .72 && introRev(OUTER_I) > .6;   // from above or below the lights sit over the model
     creatorLabs.forEach(L => {
       if(!on){ put(L, false); return; }
@@ -1775,8 +1828,9 @@ function placeLabels(){
       if(!L.w) L.w = L.el.offsetWidth || 60;
       put(L, true, s[0] - rp - 4 - L.w, s[1]); const lft = L.on;
       if(!lft) put(L, true, s[0] + rp + 4, s[1]); L.el.classList.toggle('flip', lft);
+      crl.push([s[1], s[0] + rp]);
     }); }
-  const top = VV.t + 8 + (sheetMode ? 46 : 0), bottom = Hh - 8;
+  const top = VV.t + 8 + tb, bottom = Hh - 8;
   // the 7 hila bodies: a ladder on the left, each pointing at its own body at its own height
   const aura = [];
   if(show && close) auraLabs.forEach(L => {
@@ -1788,7 +1842,8 @@ function placeLabels(){
     const s = scr(o2.set(0, y, 0).addScaledVector(cR, -r));
     if(s[2] < 1 && s[0] > -40 && s[0] < W+40 && s[1] > top-40 && s[1] < bottom+40) aura.push({L, ax:s[0], ay:s[1]});
   });
-  ladder(aura, -1, W, top, bottom, fits, zr);
+  const btn = [zr, tr].filter(Boolean);            // the ladders stand beside the button columns, not under them
+  ladder(aura, -1, W, top, bottom, fits, btn);
   // the layers: a ladder on the right, each pointing at its outer envelope
   const tiers = [];
   if(show) tierLabs.forEach((L, k) => {
@@ -1800,14 +1855,15 @@ function placeLabels(){
     const px = Math.hypot(s[0]-c0[0], s[1]-c0[1]);
     if(s[2] < 1 && px > 3 && s[0] > -20 && s[0] < W+20 && s[1] > top-20 && s[1] < bottom+20) tiers.push({L, ax:Math.min(W-4, s[0]), ay:s[1], rk:-A});
   });
-  ladder(tiers, 1, W, top, bottom, fits, zr);
+  const sv = scr(o2.set(0, Math.min(HC*.6, O.d*.42), 0)), vxOk = show && S.vortex && !close && sv[2]<1;
+  if(vxOk && !vxLab.w) vxLab.w = vxLab.el.offsetWidth || 90;
+  const vr = [sv[0]-4, sv[1]-12*S.lab, vxLab.w || 90, 24*S.lab];   // the vortex name's place: a lifted ladder leaves it free
+  ladder(tiers, 1, W, top, bottom, fits, btn, crl, vxOk && fits(...vr, true) ? [vr] : []);
   [...auraLabs, ...tierLabs].forEach(L => { if(!L.lad){ L.el.style.opacity = 0; L.on = false; L.ln.setAttribute('opacity', 0); L.dot.setAttribute('opacity', 0); } L.lad = false; });
-  const vb = Math.min(HC*.6, O.d*.42);
-  const sv = scr(o2.set(0, vb, 0));
-  put(vxLab, show && S.vortex && !close && sv[2]<1, sv[0]-4, sv[1]);
+  put(vxLab, vxOk, sv[0]-4, sv[1]);
 }
 // stack labels in a column without overlaps; each keeps a leader line to its anchor
-function ladder(items, side, W, top, bottom, fits, zr){
+function ladder(items, side, W, top, bottom, fits, btn, crl, keep){
   if(!items.length) return;
   for(const it of items){ if(!it.L.w) it.L.w = it.L.el.offsetWidth || 90; }
   items.sort((a,b) => (a.rk ?? a.ay) - (b.rk ?? b.ay));      // layer names: by nesting, outermost first; the rest: by height
@@ -1815,13 +1871,31 @@ function ladder(items, side, W, top, bottom, fits, zr){
   for(const it of items){ it.ly = Math.max(it.ay, y + gap); y = it.ly; }
   const over = items[items.length-1].ly - (bottom - 12);
   if(over > 0){ let yy = bottom - 12 + gap; for(let i=items.length-1;i>=0;i--){ items[i].ly = Math.min(items[i].ly - over, yy - gap); yy = items[i].ly; } }
+  const h = 24*S.lab, cl = side > 0 && crl ? crl : [], band = 12*S.lab + 10;      // a name within `band` of a light's height stands in its row
+  // where a name stands at a height: beside its anchor, well clear of a light of the Creator at that height, and beside the
+  // button columns (zoom, and the round buttons at the top), not under them
+  const xAt = (it, ly) => { const w = it.L.w; let x = Math.max(6, Math.min(W - w - 6, side > 0 ? it.ax + 18 : it.ax - 18 - w));
+    for(const c of cl) if(Math.abs(ly - c[0]) < band) x = Math.max(x, Math.min(W - w - 6, c[1] + 52));
+    for(const r of btn || []) if(ly + h/2 > r[1] && ly - h/2 < r[1] + r[3]){
+      if(side > 0 && r[0] > W/2) x = Math.max(6, Math.min(x, r[0] - 2 - w));
+      else if(side < 0 && r[0] + r[2] < W/2) x = Math.min(W - w - 6, Math.max(x, r[0] + r[2] + 2)); }
+    return x; };
+  // the buttons leave no room beside the light: lift that name (and the names above it) over the light's row, or else lower it
+  // (and the names below it) under the row, but only when every moved name finds a free place there
+  const hit = (it, y, r) => { const x = xAt(it, y); return x < r[0]+r[2] && x+it.L.w > r[0] && y-h/2 < r[1]+r[3] && y+h/2 > r[1]; };
+  keep = (keep || []).filter(r => !items.some(it => hit(it, it.ly, r)));      // only a place the ladder leaves free now
+  const near = (it, y) => cl.some(c => Math.abs(y - c[0]) < band && xAt(it, y) < c[1] + 50);   // right beside a light
+  const free = (it, y) => !near(it, y) && fits(xAt(it, y), y-h/2, it.L.w, h, true) && !keep.some(r => hit(it, y, r));
+  const good = ys => ys[0] >= top + 12 && ys[ys.length-1] <= bottom - 12 && items.every((it, j) => ys[j] === it.ly || free(it, ys[j]));
+  for(let n = 0; n < 3; n++) for(const c of cl){ const i = items.findIndex(it => Math.abs(it.ly - c[0]) < band && xAt(it, it.ly) < c[1] + 50); if(i < 0) continue;
+    const up = items.map(it => it.ly), dn = up.slice(); up[i] = c[0] - band - 1; dn[i] = c[0] + band + 1;
+    for(let j = i-1; j >= 0; j--) up[j] = Math.min(up[j], up[j+1] - gap);
+    for(let j = i+1; j < items.length; j++) dn[j] = Math.max(dn[j], dn[j-1] + gap);
+    const ys = good(up) ? up : good(dn) ? dn : null; if(ys) items.forEach((it, j) => { it.ly = ys[j]; }); }
   for(const it of items){
-    const L = it.L, w = L.w, h = 24*S.lab;
-    let lx0 = side > 0 ? it.ax + 18 : it.ax - 18 - w, lx = 0;
-    lx0 = Math.max(6, Math.min(W - w - 6, lx0));
-    let ok = false;
-    for(let tries=0; tries<40 && it.ly <= bottom; tries++){
-      lx = side > 0 && zr && it.ly + h/2 > zr[1] && it.ly - h/2 < zr[1] + zr[3] ? Math.max(6, Math.min(lx0, zr[0] - 2 - w)) : lx0;   // beside the zoom buttons, not under them
+    const L = it.L, w = L.w;
+    let lx = 0, ok = false;
+    for(let tries=0; tries<40 && it.ly <= bottom; tries++){ lx = xAt(it, it.ly);
       if(it.ly >= top && fits(lx, it.ly-h/2, w, h)){ ok = true; break; } it.ly += 7; }
     if(!ok) continue;
     const nx = items[items.indexOf(it)+1]; if(nx && nx.ly < it.ly + gap) nx.ly = it.ly + gap;
@@ -1907,13 +1981,24 @@ SLD.forEach(([k, id]) => $(id).addEventListener('input', e => {
 $('tReset').addEventListener('click', () => { Object.assign(S, SLD0); labScale(); sync(); save(); toast('הכוונון חזר לברירת המחדל'); });
 $('crownName').addEventListener('input', e => { S.name = e.target.value; setCrownName(S.name); if(S.name && !S.crowns){ S.crowns = true; sync(); } if(S.name && !reduce && (CFX.t < 0 || CFX.t > 2.3)) CFX.t = 2.0; save(); });
 $('bAll').addEventListener('click', allTogether);
-function setTorus(on){
-  S.torus = on;
+// the torus field, in two ways: 'up' rises up the vortex from the Creator below; 'both' comes from both ends at once
+const TOR_WAYS = ['up', 'both'];
+function setTorus(on, way, cyc){
+  if(TOR_WAYS.includes(way)) S.tdir = way;
+  S.torus = !!on;
   if(on){ if(S.explode) setExplode(false); S.iso = false; }
   sync(); save();
-  toast(on ? 'שדה טורוס: האור יורד בציר הוורטקס, יוצא למטה, עולה סביב כל הרבדים ונכנס שוב מלמעלה. השדה נושם יחד עם האלוהות הנשמתית.' : 'שדה הטורוס כבוי', on ? 5200 : 0);
+  toast(on ? (S.tdir==='both'
+      ? 'שדה טורוס, שני הקצוות יחד: בכל נשימה יוצא אור מהבורא למעלה ולמטה, נפגש בלב, ממשיך לשני הקצוות ונפגש שוב כטבעת סביב האמצע.'
+      : 'שדה טורוס, עולה בציר הוורטקס: בכל נשימה עולה גל אור מהבורא שלמטה בציר אל הבורא שלמעלה, נפתח מעל הראש ויורד סביב כל הרבדים.')
+    + (reduce ? ' התנועות כבויות במכשיר, לכן רואים רק את צורת השדה.' : !S.flow ? ' "זרימת אור" כבויה, לכן רואים רק את צורת השדה.' : '')
+    + (cyc ? (S.tdir==='both' ? ' לחיצה נוספת מכבה.' : ' לחיצה נוספת: שני הקצוות יחד.') : '') : 'שדה הטורוס כבוי', on ? 5200 : 0);
 }
-['bTorus','oTorus','vTorus'].forEach(id => $(id).addEventListener('click', () => setTorus(!S.torus)));
+// each button turns its own way on; pressed again, it turns the field off
+document.querySelectorAll('[data-tor]').forEach(b => b.addEventListener('click', () => { const w = b.dataset.tor; setTorus(!(S.torus && S.tdir===w), w); }));
+// the one round button over the model goes round the states: off, up the vortex, both ends together, off
+$('oTorus').addEventListener('click', () => { if(!S.torus) setTorus(true, 'up', 1); else if(S.tdir==='up') setTorus(true, 'both', 1); else setTorus(false); });
+const TOR_TIP = {off:'שדה טורוס נושם. לחיצה: עולה בציר הוורטקס', up:'שדה טורוס: עולה בציר הוורטקס. לחיצה נוספת: שני הקצוות יחד', both:'שדה טורוס: שני הקצוות יחד. לחיצה נוספת מכבה'};
 let exCam = -1;                                     // the camera state the exploded view was framed for
 function setExplode(on){
   if(on === !!S.explode) return;
@@ -2067,7 +2152,7 @@ $('zOut').addEventListener('click', () => { camStop(); zoom(1/.72); stopTour(); 
 $('zReset').addEventListener('click', () => view('all'));
 
 function allTogether(){
-  stopTour(); camStop(true);
+  stopTour(); camStop(true); if(S.explode) setExplode(false);
   TIERS_AND_MARKERS.forEach(id => S.hide[id] = S.hide[id].map(() => false));
   Object.assign(S, {mode:'both', vortex:true, mer:true, crowns:true, earth:true, fig:true, creator:true, labels:true, flow:true, breath:true, auto:true, cut:0, sep:1, bright:1, shellOp:1, bodyOp:1});
   S.sel = null; U.info = false;
@@ -2598,7 +2683,8 @@ function sync(){
   document.documentElement.classList.toggle('hc', !!S.hc);
   $('tLegend').setAttribute('aria-pressed', String(!!S.legend)); $('tContrast').setAttribute('aria-pressed', String(!!S.hc));
   document.querySelectorAll('[data-ql]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.ql===S.q))); $('tIso').setAttribute('aria-pressed', String(iso));
-  ['bTorus','oTorus','vTorus'].forEach(id => $(id).setAttribute('aria-pressed', String(!!S.torus)));
+  document.querySelectorAll('[data-tor]').forEach(b => b.setAttribute('aria-pressed', String(!!S.torus && S.tdir===b.dataset.tor)));
+  { const b = $('oTorus'), w = S.torus ? S.tdir : 'off'; if(b.dataset.way !== w){ b.dataset.way = w; b.setAttribute('aria-label', TOR_TIP[w]); b.title = TOR_TIP[w]; } b.setAttribute('aria-pressed', String(!!S.torus)); }
   legendSync();
   document.querySelectorAll('[data-tg]').forEach(b => b.setAttribute('aria-pressed', String(!!S[b.dataset.tg] && !(b.dataset.tg==='auto' && reduce))));
   document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode===S.mode)));
@@ -2646,6 +2732,7 @@ function save(){ try{ window.claude?.hot?.snapshot?.(() => JSON.parse(JSON.strin
 function restore(d){
   if(!d || typeof d!=='object') return;
   for(const k of ['auto','breath','flow','labels','vortex','mer','crowns','earth','fig','creator','legend','hc','torus']) if(typeof d[k]==='boolean') S[k] = d[k];
+  if(['up','both'].includes(d.tdir)) S.tdir = d.tdir;
   if([0,1,2].includes(d.q)) S.q = d.q; else if(d.hq===true) S.q = 1;          // older saves had one "high quality" switch
   SLD.forEach(([k, id]) => { const el = $(id); if(typeof d[k]==='number' && isFinite(d[k])) S[k] = Math.min(+el.max, Math.max(+el.min, d[k])); });
   if(['both','bodies','shells'].includes(d.mode)) S.mode = d.mode;
@@ -2821,6 +2908,7 @@ function frame(now){
     const Rt = tierOuter(OUTER), Yc = Rt*EGGY*1.22, G = CRE.on, tbr = Math.sin(tm*2*Math.PI/cyc);
     HC = H + (Yc - H)*G; CRE.y = Yc; CRE.sz = Rt*EGGY*.2;
     vxm.uniforms.H.value = HC; vxm.uniforms.F.value = .05*G; tubes.scale.y = HC/H;
+    vxm.uniforms.X.value = .05*G*Math.abs(Math.cos(O.ph));   // from below or above, the flared end reaches a little into the light
     const vis = G > .003 && O.d > Rt*1.1;
     crHalo.visible = crSrc[0].visible = crSrc[1].visible = vis;
     if(vis){
@@ -2851,19 +2939,26 @@ function frame(now){
   crowns.visible = S.crowns && (!isoF || isoT==='crowns');
   crownRingMat.uniforms.op.value = (S.sel && S.sel.t==='crowns' ? 1.4 : .9);
   earth.visible = S.earth && !isoF;
-  // torus field: fades in and out, breathes in the rhythm of the soul-divinity, and shows the tori that suit the camera distance
+  // torus field: fades in and out, and one pulse of light runs round it every breath of the soul-divinity. The pulse bursts
+  // out at the envelopes' smallest size, so the field opens as they swell. Without motion or light flow only the resting
+  // field shows; with a layer selected it is quieter; and at most three tori pulse at once.
   const torT = S.torus && ef < .02 && !isoF ? 1 : 0;
   TOR.on += (torT - TOR.on)*(reduce ? 1 : 1-Math.exp(-dt*2.4)); if(!torT && TOR.on < .003) TOR.on = 0;
   const tb = Math.sin(tm*2*Math.PI/cyc);
-  if(!reduce) TOR.ph += dt*.1*(1 + .45*tb)*S.speed;
-  torObjs.forEach(o => {
-    if(!TOR.on){ o.g.visible = false; return; }
-    const a = sepR(o.a0)*(1 + .055*tb), q = a*1.34/O.d;
-    const hi = TOR.on*sstep(.045, .12, q)*(1 - sstep(.62, 1.05, q))*br*(.68 + .32*(.5 + .5*tb));
-    o.g.visible = hi > .004; if(!o.g.visible) return;
-    o.g.scale.setScalar(a);
-    o.l.uniforms.hi.value = hi*.6; o.l.uniforms.ph.value = TOR.ph;
-    o.p.uniforms.hi.value = hi; o.p.uniforms.ph.value = TOR.ph; o.p.uniforms.pr.value = pr;
+  TOR.ph = ((tm/cyc - .75) % 1 + 1) % 1;
+  TOR.pulse += ((reduce || !S.flow ? 0 : 1) - TOR.pulse)*(reduce ? 1 : 1-Math.exp(-dt*3));
+  const dnT = S.tdir==='both' ? 1 : 0;              // switching between the two ways fades the downward pulse in or out
+  TOR.dn = reduce || TOR.on < .01 ? dnT : TOR.dn + (dnT - TOR.dn)*(1-Math.exp(-dt*2));
+  const tsel = S.sel && !S.iso ? .5 : 1, tbr = .75 + .25*Math.cos(TOR.ph*2*Math.PI);
+  const his = torObjs.map(o => { o.a = sepR(o.a0)*(1 + .055*tb); const q = o.a*1.34/O.d;
+    return TOR.on*sstep(.045, .12, q)*(1 - sstep(.62, 1.05, q))*br*tsel*tbr; });
+  const third = [...his].sort((x, y) => y - x)[2] || 0;
+  torObjs.forEach((o, k) => {
+    const hi = his[k]; o.g.visible = TOR.on > 0 && hi > .004; if(!o.g.visible) return;
+    const pz = TOR.pulse*(hi < third - 1e-6 ? .3 : 1);
+    o.g.scale.setScalar(o.a);
+    for(const m of [o.l, o.p]){ const u = m.uniforms; u.ph.value = TOR.ph; u.pulse.value = pz; u.dir.value.set(TOR.dn, 1); }
+    o.l.uniforms.hi.value = hi*.6; o.p.uniforms.hi.value = hi; o.p.uniforms.pr.value = pr;
   });
   // markers beside the outermost envelope
   const eA = shells.find(s => s.t.id===OUTER && s.i===TIERS.find(t => t.id===OUTER).lab).mesh.scale.x;

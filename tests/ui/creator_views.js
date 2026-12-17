@@ -35,14 +35,14 @@ const check = (ok, what, extra='') => { if(!ok) failed++; console.log((ok ? 'PAS
   const crLabs = () => p.evaluate(() => window.__soul.creatorLabs.map(L => L.on ? Math.round(L.y0) : null));
 
   if(!MOBILE){
-    // 1. search: the Creator's name, then Enter
+    // 1. search: the Creator's name, then Enter (real key presses: with software rendering they can wait for a slow frame)
     await click('#tSearch'); await p.waitForTimeout(300);
-    await p.fill('#srchIn', 'הבורא'); await p.press('#srchIn', 'Enter'); await settle(2);
+    await p.fill('#srchIn', 'הבורא', {timeout:180000}); await p.press('#srchIn', 'Enter', {timeout:180000}); await settle(2);
     const sel = await p.evaluate(() => window.__soul.S.sel);
     check(sel && sel.t==='creator', 'search: "הבורא" + Enter opens the Creator', JSON.stringify(sel));
     await p.evaluate(() => window.__soul.select(null)); await settle(1);
     await p.evaluate(() => { if(!document.getElementById('srchIn').offsetParent) document.getElementById('tSearch').click(); }); await p.waitForTimeout(300);
-    await p.fill('#srchIn', 'בורא'); await p.press('#srchIn', 'Enter'); await settle(2);
+    await p.fill('#srchIn', 'בורא', {timeout:180000}); await p.press('#srchIn', 'Enter', {timeout:180000}); await settle(2);
     const sel2 = await p.evaluate(() => window.__soul.S.sel);
     check(sel2 && sel2.t==='creator', 'search: "בורא" (without ה) + Enter opens the Creator', JSON.stringify(sel2));
     await p.evaluate(() => window.__soul.select(null)); await settle(1);

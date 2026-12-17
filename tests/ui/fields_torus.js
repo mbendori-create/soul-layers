@@ -22,17 +22,83 @@ const check = (ok, what, extra='') => { if(!ok) failed++; console.log((ok ? 'PAS
   const settle = () => p.evaluate(() => new Promise(r => { const s = window.__soul, O = s.O; let k = 0;
     const f = () => { Object.assign(O, {d:O.td, th:O.tth, ph:O.tph, ty:O.tty}); if(s.S.torus) s.TOR.on = 1; if(s.S.explode) s.EX.f = 1; ++k >= 3 ? r() : requestAnimationFrame(f); }; f(); }));
 
-  // 1. torus button
+  // 1. torus buttons: two ways (up the vortex, both ends together), a card for each in the panel and a button for each in
+  // the view row; each turns its own way on, and pressed again turns the field off. Over the model there is one round
+  // button that goes round the states: off, up the vortex, both ends together, off.
   // a DOM click: with software rendering, real input events can wait longer than Playwright's timeout
-  await p.evaluate(id => document.getElementById(id).click(), MOBILE ? 'oTorus' : 'bTorus');
-  const pressed = await p.evaluate(() => ['bTorus','oTorus','vTorus'].map(id => document.getElementById(id).getAttribute('aria-pressed')));
-  check(pressed.every(v => v==='true'), 'torus: all three torus buttons pressed', pressed.join(','));
+  const tclick = id => p.evaluate(id => document.getElementById(id).click(), id);
+  const torState = () => p.evaluate(() => { const c = document.getElementById('oTorus');
+    return {on:window.__soul.S.torus, way:window.__soul.S.tdir, toast:document.getElementById('toast').textContent,
+    up:[...document.querySelectorAll('[data-tor="up"]')].map(b => b.getAttribute('aria-pressed')),
+    both:[...document.querySelectorAll('[data-tor="both"]')].map(b => b.getAttribute('aria-pressed')),
+    cyc:{way:c.dataset.way, pressed:c.getAttribute('aria-pressed'), label:c.getAttribute('aria-label'),
+      icon:[...c.querySelectorAll('svg')].filter(v => getComputedStyle(v).display !== 'none').map(v => v.getAttribute('class').split(' ').pop()).join()}}; });
+  let ts = await torState();
+  check(ts.up.length === 2 && ts.both.length === 2 && !ts.on, 'torus: a button for each way in the panel and in the view row, all off at the start', ts.up.length + '+' + ts.both.length);
+  check(ts.cyc.way === 'off' && ts.cyc.pressed === 'false' && ts.cyc.icon === 't0' && ts.cyc.label.includes('לחיצה'),
+    'torus: one round button over the model, off, with the plain torus icon', JSON.stringify(ts.cyc));
+  const gone = await p.evaluate(() => ['oTorUp', 'oTorBoth'].filter(id => document.getElementById(id)).length);
+  check(gone === 0, 'torus: the two old round buttons are gone');
+  // the round buttons at the top: on the phone a column at the side, like + and -, clear of the vortex in the middle
+  const ov = await p.evaluate(() => { const r = document.getElementById('ovTop').getBoundingClientRect(), n = [...document.querySelectorAll('#ovTop .ib')].filter(b => getComputedStyle(b).display !== 'none').length;
+    return {l:Math.round(r.left), r:Math.round(r.right), t:Math.round(r.top), b:Math.round(r.bottom), w:innerWidth, n}; });
+  if(MOBILE) check(ov.n === 3 && ov.r < ov.w*.2 && ov.b - ov.t > (ov.r - ov.l)*2.5, 'phone: the round buttons at the top stand in a column at the side, clear of the vortex', JSON.stringify(ov));
+  else check(ov.n === 2 && ov.r - ov.l > ov.b - ov.t, 'desktop: the round buttons at the top stay in a row', JSON.stringify(ov));
+  // the legend, when shown, keeps clear of them and of the sheet at the bottom
+  await tclick('tLegend');
+  const lg = await p.evaluate(() => { const L = document.getElementById('legend'), a = L.getBoundingClientRect(), b = document.getElementById('ovTop').getBoundingClientRect();
+    return {hidden:L.hidden, n:L.querySelectorAll('[data-lg]').length, top:Math.round(a.top), bottom:Math.round(a.bottom), h:innerHeight,
+      clear:a.top >= b.bottom || a.bottom <= b.top || a.left >= b.right || a.right <= b.left}; });
+  check(!lg.hidden && lg.clear && (!MOBILE || lg.bottom < lg.h - 100), 'the legend keeps clear of the round buttons' + (MOBILE ? ' and of the sheet' : ''), JSON.stringify(lg));
+  await tclick('tLegend');
+  // the round button: off -> up -> both -> off
+  await tclick('oTorus'); ts = await torState();
+  check(ts.on && ts.way === 'up' && ts.cyc.way === 'up' && ts.cyc.pressed === 'true' && ts.cyc.icon === 't1' && ts.up.every(v => v==='true') && ts.both.every(v => v==='false')
+    && ts.toast.includes('עולה בציר הוורטקס') && ts.toast.includes('לחיצה נוספת'), 'torus: round button, first press: up the vortex', JSON.stringify(ts.cyc));
+  await tclick('oTorus'); ts = await torState();
+  check(ts.on && ts.way === 'both' && ts.cyc.way === 'both' && ts.cyc.pressed === 'true' && ts.cyc.icon === 't2' && ts.both.every(v => v==='true') && ts.up.every(v => v==='false')
+    && ts.toast.includes('שני הקצוות') && ts.toast.includes('מכבה'), 'torus: round button, second press: both ends together', JSON.stringify(ts.cyc));
+  await tclick('oTorus'); ts = await torState();
+  check(!ts.on && ts.cyc.way === 'off' && ts.cyc.pressed === 'false' && ts.cyc.icon === 't0' && [...ts.up, ...ts.both].every(v => v==='false') && ts.toast.includes('כבוי'),
+    'torus: round button, third press: off', JSON.stringify(ts.cyc));
+  // the named buttons
+  await tclick(MOBILE ? 'vTorBoth' : 'bTorBoth'); ts = await torState();
+  check(ts.on && ts.way==='both' && ts.both.every(v => v==='true') && ts.up.every(v => v==='false') && ts.cyc.way === 'both' && ts.toast.includes('שני הקצוות') && !ts.toast.includes('לחיצה נוספת'),
+    'torus: "both ends together" turns on and lights only its buttons', ts.way + ' ' + ts.both + ' / ' + ts.up);
+  await tclick(MOBILE ? 'bTorUp' : 'vTorUp'); ts = await torState();
+  check(ts.on && ts.way==='up' && ts.up.every(v => v==='true') && ts.both.every(v => v==='false') && ts.cyc.way === 'up' && ts.toast.includes('עולה בציר הוורטקס'),
+    'torus: "up the vortex" switches the way and stays on', ts.way + ' ' + ts.up + ' / ' + ts.both);
+  await tclick('bTorUp'); ts = await torState();
+  check(!ts.on && [...ts.up, ...ts.both].every(v => v==='false') && ts.cyc.way === 'off' && ts.toast.includes('כבוי'), 'torus: the lit button pressed again turns the field off');
+  await tclick(MOBILE ? 'oTorus' : 'bTorUp');
   for(const v of ['body', 'all']){
     await p.evaluate(v => window.__soul.view(v), v); await settle();
     const vis = await p.evaluate(() => window.__soul.torObjs.filter(o => o.g.visible).length);
     check(vis >= 1, `torus: visible in the "${v}" view`, vis + ' tori');
   }
   await p.screenshot({path:path.join(OUT, TAG + '_torus_all.png')});
+
+  // 1b. the pulse: a wave of light every breath while "light flow" is on, only the field's shape while it is off
+  const flowBtn = () => p.evaluate(() => document.querySelector('[data-tg="flow"]').click());
+  const pulseIs = (cmp, v) => p.waitForFunction(([cmp, v]) => { const t = window.__soul.TOR.pulse; return cmp==='>' ? t > v : t < v; }, [cmp, v], {timeout:180000}).then(() => true, () => false);
+  check(await pulseIs('>', .9), 'torus: the pulse runs while light flow is on');
+  const ph0 = await p.evaluate(() => window.__soul.TOR.ph);
+  await p.evaluate(() => new Promise(r => { let k = 0; const f = () => (++k >= 3 ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }));
+  const tor = await p.evaluate(() => { const s = window.__soul, on = s.torObjs.filter(o => o.g.visible);
+    return {ph:s.TOR.ph, dn:s.TOR.dn, fed:on.length > 0 && on.every(o => [o.l, o.p].every(m => m.uniforms.ph.value===s.TOR.ph && m.uniforms.dir.value.x===s.TOR.dn && m.uniforms.dir.value.y===1))}; });
+  check(tor.ph >= 0 && tor.ph < 1 && tor.ph !== ph0, 'torus: the pulse moves with the breath', ph0.toFixed(3) + ' -> ' + tor.ph.toFixed(3));
+  check(tor.fed, 'torus: every shown torus gets the breath and the weight of each pulse', 'down ' + tor.dn.toFixed(3));
+  // "up the vortex" has no pulse from above; "both ends together" fades it in, and back to "up" fades it out again
+  const dnIs = (cmp, v) => p.waitForFunction(([cmp, v]) => { const d = window.__soul.TOR.dn; return cmp==='>' ? d > v : d < v; }, [cmp, v], {timeout:180000}).then(() => true, () => false);
+  check(await dnIs('<', .05), 'torus: "up the vortex" has no pulse down from above');
+  await tclick('bTorBoth');
+  check(await dnIs('>', .95), 'torus: "both ends together" adds the pulse down from the Creator above');
+  await tclick('bTorUp');
+  check(await dnIs('<', .05), 'torus: back to "up the vortex", the pulse from above fades out');
+  await flowBtn();
+  check(await pulseIs('<', .1), 'torus: light flow off leaves only the shape of the field');
+  await flowBtn();
+  check(await pulseIs('>', .5), 'torus: light flow on again brings the pulse back');
 
   // 2. counts in the layer list and the legend
   const lists = await p.evaluate(() => ({
