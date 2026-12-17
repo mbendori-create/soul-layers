@@ -1,0 +1,38 @@
+# רבדי הנשמה · קבצי המקור
+
+הענף הזה שומר את קבצי המקור של המודל. האתר עצמו מוגש מהענף `main`, והענף הזה לא משפיע עליו.
+
+## מה יש כאן
+
+| תיקייה | מה יש בה |
+|---|---|
+| `src/app.html` | קוד המודל: התוכן, העיצוב והתלת-ממד |
+| `src/build.py` | בונה מ-`app.html` את הקבצים הסופיים |
+| `app/` | קובצי האפליקציה לאתר: `sw.js` לעבודה בלי אינטרנט, `manifest.webmanifest` והאייקונים |
+| `vendor/` | three.js r147 והגופנים Assistant ו-Frank Ruhl Libre, עם הרישיונות שלהם |
+| `tools/make_icon.py` | יוצר את האייקונים (צריך Pillow) |
+| `tests/` | בדיקות אוטומטיות בדפדפן (Playwright), ראו `tests/README.md` |
+| `docs/` | דוח הדירוג המעמיק, ואפיון התצוגה בטלפון |
+
+## בנייה
+
+```bash
+python3 src/build.py vendor
+```
+
+הפקודה יוצרת שני קבצים:
+- `soul_architecture_360_pro.html`: קובץ אחד שלם עם הכול בפנים. זה הקובץ לארטיפקט ולהורדה.
+- `app/index.html`: אותו מודל לאתר. הוא מוסיף קישורים לקבצים שליד הדף: `manifest.webmanifest` ו-`apple-touch-icon.png`.
+
+## עדכון האתר
+
+1. בונים כמו למעלה.
+2. מעתיקים את `app/index.html` לענף `main`. אם השתנו גם `sw.js`, `manifest.webmanifest` או אייקונים, מעתיקים גם אותם.
+3. עושים commit ו-push ל-`main`.
+
+מי שהתקין את האפליקציה מקבל את הגרסה החדשה מהפתיחה השנייה אחרי העדכון. כשמשנים את הלוגיקה של `sw.js`, מעלים את מספר הגרסה ב-`CACHE` (למשל `soul-layers-v5`).
+
+## רישיונות של רכיבים חיצוניים
+
+- three.js: רישיון MIT, `vendor/three/package/LICENSE`.
+- הגופנים Assistant ו-Frank Ruhl Libre: רישיון SIL Open Font License, `vendor/fonts/*/LICENSE`.

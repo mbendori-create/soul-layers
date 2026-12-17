@@ -1,0 +1,8 @@
+# build outputs (made by src/build.py)
+/index.html
+/soul_architecture_360_pro.html
+/app/index.html
+# test outputs
+/tests/**/out/
+/tests/**/prof_*/
+node_modules/

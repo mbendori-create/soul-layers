@@ -1,0 +1,2588 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" data-own>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" data-own>
+<meta name="theme-color" content="#060a22" data-own>
+<meta name="mobile-web-app-capable" content="yes" data-own>
+<meta name="apple-mobile-web-app-capable" content="yes" data-own>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" data-own>
+<meta name="apple-mobile-web-app-title" content="רבדי הנשמה" data-own>
+<meta name="application-name" content="רבדי הנשמה" data-own>
+<!--__HOSTED__-->
+<link rel="icon" type="image/png" href="/*__ICON64__*/" data-own>
+<link rel="apple-touch-icon" href="/*__ICON180__*/" data-own>
+<link rel="manifest" id="mf" href="/*__MANIFEST__*/" data-own>
+<title data-own>רבדי הנשמה · מודל תלת-ממדי 360</title>
+<meta name="claude:search" data-own content="מודל תלת-ממדי אינטראקטיבי של כל רבדי הנשמה: הילה ושבעת גופי הנפש, רוח (שדות 8–12), נשמה, חיה ויחידה עם 12 רבדים כל אחת, 7 שדות הגורל, 12 שדות הנשמה האלוהית ואלוהות נשמתית, סביב דמות אדם מפורטת עם ורטקס, צ׳קרות, מרידיאנים, כתרי הנשמה וכדור הארץ. כל רובד בנוי כגוף עם מעטפת שדה משלו, עם כפתור הכל ביחד, חתך עומק, מרווח בין שכבות, הגנות (מגן אברהם, מרכבת אליהו ועוד), מצב מציג נקי והורדת המודל כקובץ אחד. בטלפון המודל ממלא את המסך: ההסבר נפתח בגיליון תחתון שלא מסתיר את הגוף, עם מעבר בין גופים, סיור מודרך, נגיעה בתווית לבחירה ושמירת תמונה.">
+<style data-own>
+/*__FONTS__*/
+:root{color-scheme:dark;--bg:#060a22;--panel:#0c1236;--panel2:#121a48;--ink:#f4efdd;--mute:#aab2dc;--gold:#f5c542;--line:#262f6a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Assistant,"Segoe UI",system-ui,sans-serif;overflow:hidden;display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr)}
+#stage{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#1b2470 0%,#0b1140 45%,#050820 100%)}
+#cv{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#cv:active{cursor:grabbing}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+#cv:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+#legend{position:absolute;left:12px;bottom:12px;z-index:2;display:flex;flex-direction:column;gap:1px;padding:5px;border-radius:12px;background:#060a22d9;border:1px solid var(--line)}
+#legend[hidden]{display:none}
+#legend button{display:flex;align-items:center;gap:8px;min-height:30px;padding:2px 8px;border:0;border-radius:8px;background:none;font-size:13.5px;font-weight:700;text-align:start;color:var(--ink)}
+#legend button:hover,#legend button[aria-current=true]{background:#ffffff18}
+#legend i{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);flex:none}
+#legend b{margin-inline-start:auto;color:var(--mute);font-weight:400;font-size:12.5px;padding-inline-start:12px}
+#search{position:absolute;inset:0;z-index:9;background:#020515b8;display:flex;align-items:flex-start;justify-content:center;padding:calc(12px + env(safe-area-inset-top,0px)) 12px 12px}
+#search[hidden]{display:none}
+#search .sbox{width:min(520px,100%);max-height:100%;display:flex;flex-direction:column;gap:8px;background:#101848;border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 16px 50px #000b}
+#search .srow{display:flex;gap:6px}
+#search input{flex:1;font:600 17px Assistant,sans-serif;background:#0a1036;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:46px}
+#search .sx{width:46px;min-height:46px;border-radius:10px;border:1px solid var(--line);background:#0c1236;font-size:18px}
+#search ul{list-style:none;margin:0;padding:0;overflow-y:auto;display:grid;gap:4px}
+#search li button{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:start;background:#0c1236;border:1px solid var(--line);border-inline-start:4px solid var(--c,#f5c542);border-radius:10px;padding:7px 10px;min-height:46px}
+#search li b{font-size:15.5px}
+#search li small{color:var(--mute);font-size:13px;line-height:1.35}
+#search .none{color:var(--mute);padding:8px 4px}
+body.pres #legend,body.pres #search,body.pres #quiz,body.pres #cap{display:none!important}
+#quiz{position:absolute;top:12px;left:12px;width:min(380px,calc(100% - 24px));max-height:calc(100% - 92px);overflow-y:auto;background:linear-gradient(160deg,#18215af7,#0f1640f7);border:1px solid var(--line);border-top:3px solid #f5c542;border-radius:14px;padding:12px 14px;box-shadow:0 12px 40px #0009;z-index:6}
+#quiz[hidden]{display:none}
+#quiz .qzh{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13.5px}
+#quiz .qzh .sc{margin-inline-start:auto;color:#ffe08a;font-weight:700}
+#quiz .qx{width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:#0c1236;font-size:18px;flex:none}
+#quiz h2{font:700 21px/1.3 "Frank Ruhl Libre",serif;margin:8px 0 10px;color:#ffe08a}
+#quiz .qzo{display:grid;gap:6px}
+#quiz .qzo .btn{text-align:start;min-height:46px;font-weight:600}
+#quiz .qzo .btn.ok{background:#1d6a3a;border-color:#3ddc6a;color:#fff}
+#quiz .qzo .btn.no{background:#6b1f2a;border-color:#ff6b7a;color:#fff}
+#quiz .qzf{min-height:1.4em;margin:10px 0 6px;font-weight:700}
+#quiz .qza{display:flex;gap:6px;flex-wrap:wrap}
+#cap{position:absolute;left:0;right:0;margin-inline:auto;width:fit-content;max-width:calc(100% - 24px);bottom:56px;z-index:4;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;border-radius:24px;background:#0c1236ee;border:1px solid #f5c54280;box-shadow:0 8px 26px #0009;font-weight:700;color:#ffe08a}
+#cap[hidden]{display:none}
+#cap .btn{min-height:38px;padding:4px 12px;font-size:14px}
+/* high contrast */
+html.hc{--mute:#e4e8ff;--line:#7e8ae0;--ink:#ffffff}
+html.hc aside,html.hc #info,html.hc #search .sbox,html.hc #legend{background:#070b26}
+html.hc .btn,html.hc .seg,html.hc .tier,html.hc .pb,html.hc .ib,html.hc .qbar button,html.hc #info .nv{border-width:2px;border-color:#8e9aea}
+html.hc .lab span{background:#000;border-color:#fff;color:#fff}
+html.hc #hint,html.hc #toast{background:#000;color:#fff;border:1px solid #fff}
+html.hc .bd.off,html.hc .sb.off{opacity:.85}
+#leaders{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.lab.ld em{display:none}
+.lab{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;direction:ltr;white-space:nowrap;will-change:transform;opacity:0}
+.lab i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);flex:none}
+.lab em{width:18px;height:1px;background:var(--c);opacity:.7;flex:none}
+.lab span{direction:rtl;font-size:14px;font-weight:700;color:#fff;text-shadow:0 1px 4px #000c;background:#060a22b8;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);padding:1px 8px;border-radius:20px}
+.lab.flip{flex-direction:row-reverse}
+.lab.chip span{font-size:13px;padding:0 6px;min-width:22px;text-align:center}
+#hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--mute);background:#060a22b8;padding:4px 12px;border-radius:20px;white-space:nowrap;pointer-events:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font:700 18px Assistant,sans-serif;color:var(--gold);z-index:8}
+#load.err{color:#ffe2d6;font-weight:400;line-height:1.7;background:#060a22}
+#load.err b{display:block;font-size:22px;color:var(--gold);margin-bottom:6px}
+aside{background:var(--panel);border-inline-end:1px solid var(--line);overflow-y:auto;padding:22px 18px 32px;scrollbar-color:#2c3778 transparent}
+h1{font:700 clamp(32px,4vw,44px)/1.05 "Frank Ruhl Libre",Georgia,serif;margin:0 0 8px;color:var(--gold)}
+.sub{margin:0 0 14px;color:var(--mute);font-size:15.5px}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;margin:0 0 6px}
+.bar b{background:var(--c)}
+.barl{display:flex;gap:2px;font-size:13px;color:var(--mute);margin-bottom:16px}
+.barl span{text-align:center}
+.total{display:flex;align-items:baseline;gap:8px;margin:-2px 0 12px}
+.total strong{font:700 40px/1 "Frank Ruhl Libre",serif;color:#fff}
+.total small{color:var(--mute);font-size:14px}
+h3{font-size:14px;font-weight:700;color:var(--mute);margin:20px 0 8px}
+.note{font-size:13.5px;color:var(--mute);margin:-2px 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;font-size:15px;font-weight:600}
+.btn:hover{border-color:#3d4996}
+.btn[aria-pressed=true]{background:var(--gold);color:#16110a;border-color:var(--gold)}
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.hero{width:100%;min-height:58px;border-radius:14px;border:1px solid #ffe08a;background:linear-gradient(135deg,#ffe9a8,#f5c542 45%,#e3981c);color:#1a1205;font:700 21px/1.1 Assistant,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 8px 28px #f5c54230,inset 0 1px 0 #fff9}
+.hero:hover{filter:brightness(1.07)}
+.hero small{font-weight:600;font-size:12.5px;opacity:.78}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel2)}
+.seg button{flex:1;min-height:46px;background:none;border:0;border-inline-start:1px solid var(--line);font-size:14.5px;font-weight:700;padding:6px 4px;line-height:1.15}
+.seg button:first-child{border-inline-start:0}
+.seg button[aria-pressed=true]{background:var(--gold);color:#16110a}
+.sl{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3.2em;align-items:center;gap:8px;margin:6px 0;font-size:15px}
+.sl output{font-size:13px;color:var(--mute);text-align:end;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--gold);height:30px}
+#tiers{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tier{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:6px;border-inline-start:4px solid var(--c)}
+.tier.sel{border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset}
+.th{display:flex;align-items:center;gap:6px}
+.nm{flex:1;display:flex;flex-direction:column;align-items:flex-start;background:none;border:0;padding:4px 6px;min-height:44px;text-align:start}
+.nm b{font-size:17px;line-height:1.2}
+.nm small{color:var(--mute);font-size:13px}
+.ct{font:700 20px/1 "Frank Ruhl Libre",serif;color:var(--c);min-width:1.6em;text-align:center}
+.eye,.exp{width:44px;height:44px;border-radius:10px;background:none;border:1px solid var(--line);display:grid;place-items:center}
+.eye svg,.mini svg{width:22px;height:22px;stroke:var(--c);fill:none;stroke-width:1.8}
+.eye[aria-pressed=false] svg,.mini[aria-pressed=false] svg{stroke:#7b84bd}
+.eye[aria-pressed=false] .pu,.mini[aria-pressed=false] .pu{display:none}
+.exp{width:38px;color:var(--mute);font-size:15px}
+.exp svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .2s}
+.exp[aria-expanded=true]{color:var(--c);border-color:var(--c)}
+.exp[aria-expanded=true] svg{transform:rotate(180deg)}
+.bodies{display:flex;flex-wrap:wrap;gap:4px;padding:4px 6px 2px}
+.bd{width:34px;height:34px;border-radius:8px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 14%,transparent);font-size:14px;font-weight:700}
+.bd.off{opacity:.62;text-decoration:line-through;border-style:dashed}
+.bd.on{background:var(--c);color:#111}
+.subs{list-style:none;margin:6px 0 2px;padding:0 4px;display:grid;gap:3px}
+.subs[hidden]{display:none}
+.subs li{display:flex;gap:4px;align-items:center}
+.sb{flex:1;display:flex;gap:8px;align-items:center;text-align:start;background:none;border:1px solid transparent;border-radius:8px;padding:4px 6px;min-height:40px;font-size:14.5px;line-height:1.25}
+.sb:hover{border-color:var(--line)}
+.sb i{font-style:normal;font-weight:700;color:var(--c);min-width:1.7em;text-align:center;flex:none}
+.sb.on{background:color-mix(in srgb,var(--c) 22%,transparent);border-color:var(--c)}
+.sb.off{opacity:.62;text-decoration:line-through}
+.mini{width:40px;height:40px;border-radius:8px;background:none;border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.mini svg{width:18px;height:18px}
+.plist{display:grid;gap:6px}
+.pb{display:flex;align-items:center;gap:10px;text-align:start;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-height:50px;font-size:15.5px;font-weight:700;line-height:1.25}
+.pb i{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);flex:none;opacity:.3}
+.pb small{display:block;font-weight:400;color:var(--mute);font-size:12.5px;margin-top:2px}
+.pb[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--panel2))}
+.pb[aria-pressed=true] i{opacity:1}
+.namein{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.namein input{font:700 19px Assistant,sans-serif;background:var(--panel2);color:#dff6ff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:46px;width:100%}
+#info{position:absolute;top:12px;left:12px;width:min(380px,calc(100% - 24px));max-height:calc(100% - 92px);overflow-y:auto;background:linear-gradient(160deg,#18215af2,#0f1640f2);border:1px solid var(--line);border-top:3px solid var(--ic,#f5c542);border-radius:14px;padding:14px 16px 12px;box-shadow:0 12px 40px #0009;z-index:3;scrollbar-color:#2c3778 transparent}
+#info[hidden]{display:none}
+#info h2{font:700 25px/1.12 "Frank Ruhl Libre",serif;margin:0 0 4px;color:var(--ic,#fff);padding-inline-end:44px;overflow-wrap:anywhere}
+#info h4{font-size:14px;color:var(--mute);margin:12px 0 4px}
+#info .meta{color:var(--mute);font-size:14px;margin:0 0 10px}
+#info p{margin:0 0 8px}
+#info ul,#info ol{margin:4px 0 8px;padding-inline-start:20px}
+#info li{margin:2px 0}
+#info .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+#info .x{position:absolute;top:8px;left:8px;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#0c1236;font-size:20px;line-height:1;display:grid;place-items:center}
+.ov{position:absolute;display:flex;gap:6px;z-index:2}
+#ovTop{top:12px;right:12px}
+#ovZoom{bottom:12px;right:12px;flex-direction:column}
+.ib{min-width:46px;height:46px;border-radius:12px;background:#0c1236d8;border:1px solid var(--line);font-size:22px;font-weight:700;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:6px}
+.ib:hover{border-color:#4b58b0}
+.ib.wide{font-size:15px}
+.ib svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2}
+#presExit{display:none;position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px));width:46px;height:46px;border-radius:50%;border:1px solid #ffffff26;background:#00000066;color:#fff;font-size:20px;opacity:.3;z-index:9;place-items:center;transition:opacity .25s}
+#presExit:hover,#presExit:focus-visible{opacity:1}
+#toast{position:absolute;bottom:62px;left:50%;transform:translateX(-50%);background:#0c1236f0;border:1px solid var(--line);padding:8px 14px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:4;white-space:nowrap}
+#toast.on{opacity:1}
+.src{font-size:13px;color:var(--mute);margin-top:20px;line-height:1.45}
+body.pres{grid-template-columns:minmax(0,1fr);grid-template-rows:100%}
+body.pres aside,body.pres #labels,body.pres #hint,body.pres .ov,body.pres #info,body.pres #toast,body.pres #selChip,body.pres #cmpTitle{display:none!important}
+body.pres #stage{grid-row:1}
+body.pres #presExit{display:grid}
+/* phone and tablet pieces: hidden on desktop */
+.grab,.qbar,.cmp-only,#cmpTitle,#oShot,#selChip,#info .ihandle{display:none}
+#info .inav{display:flex;align-items:center;gap:6px;margin-top:6px}
+#info .nv{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#0c1236;display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;font-weight:700;padding:0 8px}
+#info .nv svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;flex:none}
+#info .nv.tp{flex:0 0 auto;min-width:48px;font-size:16px}
+#info .cnt{flex:none;min-width:3.6em;text-align:center;color:var(--mute);font-size:13.5px;font-variant-numeric:tabular-nums;line-height:1.2}
+#info .tbar{display:block;height:3px;border-radius:2px;background:#ffffff1f;margin-top:8px;overflow:hidden}
+#info .tbar b{display:block;height:100%;width:0;background:var(--ic,#f5c542)}
+.mo{display:none}
+.nw{white-space:nowrap}
+.hero2{width:100%;min-height:52px;margin-top:8px;border-radius:14px;border:1px solid #f5c542;background:linear-gradient(135deg,#1b2357,#121a48);color:#ffe08a;font:700 18px/1.1 Assistant,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.hero2 small{font-weight:400;font-size:12.5px;color:var(--mute)}
+.hero2[aria-pressed=true]{background:#f5c542;color:#16110a}
+.hero2[aria-pressed=true] small{color:#3a2a06}
+@media (display-mode:standalone){.inst{display:none!important}}
+#sab{position:absolute;width:0;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none}
+#presExit.show{opacity:.9}
+/* ---------- phones and tablets (both orientations) ---------- */
+@media (max-width:760px) and (orientation:portrait),(max-width:760px) and (min-height:521px),(orientation:portrait) and (max-width:1100px) and (pointer:coarse),(orientation:landscape) and (max-height:520px) and (pointer:coarse),(orientation:landscape) and (max-height:520px) and (max-width:760px){
+ #hint{display:none}
+ .cmp-only{display:grid}
+ #oShot{display:flex}
+ .lab span{font-size:12.5px;padding:0 7px}
+ #toast{z-index:7;white-space:normal;max-width:calc(100% - 24px);text-align:center;line-height:1.35}
+ #info .ibd p,#info .ibd li{font-size:16px;line-height:1.6}
+ html,body{overscroll-behavior:none}
+ #stage{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+ button{touch-action:manipulation}
+ .bd{width:44px;height:44px;font-size:15px}
+ .sb{min-height:46px}
+ .mini,.exp{width:44px;height:44px}
+ input[type=range]{height:44px}
+ #info .mo{display:inline-block}
+ #selChip{display:flex;position:absolute;z-index:4;left:0;right:0;margin-inline:auto;width:fit-content;gap:6px;align-items:stretch;max-width:calc(100% - 16px)}
+ #selChip[hidden]{display:none}
+ #selChip button{min-height:46px;border-radius:23px;border:1px solid var(--line);background:#0c1236ee;box-shadow:0 6px 22px #0009;font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:8px;padding:0 14px}
+ #selChip .sc-open{min-width:0;border-color:var(--c,#f5c542)}
+ #selChip .sc-open i{width:10px;height:10px;border-radius:50%;background:var(--c,#f5c542);box-shadow:0 0 10px var(--c,#f5c542);flex:none}
+ #selChip .sc-open span{overflow:hidden;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;line-height:1.2;padding:3px 0}
+ #selChip .sc-open em{font-style:normal;color:var(--c,#f5c542);font-size:13px;flex:none}
+ #selChip .sc-exit{flex:none;color:var(--mute)}
+}
+/* ---------- phone portrait, small windows, tablets in portrait: full-screen model + bottom sheets ---------- */
+@media (max-width:760px) and (orientation:portrait),(max-width:760px) and (min-height:521px),(orientation:portrait) and (max-width:1100px) and (pointer:coarse){
+ body{display:block;position:relative;height:100vh;height:100dvh}
+ #stage{position:absolute;inset:0}
+ aside{position:absolute;left:0;right:0;bottom:0;z-index:5;height:calc(100% - 48px - env(safe-area-inset-top,0px));display:flex;flex-direction:column;overflow:hidden;padding:0;
+  border:0;border-top:1px solid #3a4590;border-radius:20px 20px 0 0;background:linear-gradient(180deg,#141c4ef8,#0c1236fc);box-shadow:0 -10px 36px #000b;
+  transform:translateY(calc(100% - 94px - env(safe-area-inset-bottom,0px)));transition:transform .32s cubic-bezier(.2,.8,.2,1);will-change:transform}
+ aside.dragging,#info.dragging{transition:none}
+ .grab{display:flex;align-items:center;justify-content:center;height:28px;flex:none;touch-action:none;cursor:grab}
+ .grab::before{content:'';width:44px;height:5px;border-radius:3px;background:#5d67a6}
+ .qbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:0 8px 10px;flex:none;touch-action:none}
+ .qbar button{min-height:56px;border-radius:13px;border:1px solid var(--line);background:#0f1640;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:700;line-height:1.1;padding:4px 2px;touch-action:manipulation}
+ .qbar button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linejoin:round}
+ .qbar .qa{background:linear-gradient(135deg,#ffe9a8,#f5c542 50%,#e3981c);color:#1a1205;border-color:#ffe08a}
+ .qbar .qa svg{fill:#1a1205;stroke:none}
+ .qbar button[aria-pressed=true]{background:#f5c542;color:#16110a;border-color:#f5c542}
+ .shb{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 14px calc(var(--hid,0px) + 30px + env(safe-area-inset-bottom,0px))}
+ h1{font-size:28px}
+ .sub{font-size:14.5px}
+ #cmpTitle{display:block;position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:14px;font:700 22px/1 "Frank Ruhl Libre",serif;color:var(--gold);text-shadow:0 2px 10px #000c;pointer-events:none;z-index:2}
+ #ovTop{top:calc(8px + env(safe-area-inset-top,0px));left:8px;right:auto}
+ #ovZoom{right:8px;bottom:calc(var(--vb,94px) + 10px)}
+ .ib.wide span{display:none}
+ #toast{bottom:calc(var(--vb,94px) + 14px)}
+ #selChip{bottom:calc(var(--sb,94px) + 10px)}
+ #quiz{top:auto;bottom:0;left:0;right:0;width:auto;max-height:62%;border-radius:20px 20px 0 0;padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px));z-index:7}
+ #cap{bottom:calc(var(--vb,94px) + 12px)}
+ #legend{left:8px;bottom:auto;top:calc(62px + env(safe-area-inset-top,0px));padding:3px;background:#060a22b8}
+ #legend button{min-height:28px;font-size:12px;padding:1px 6px;gap:6px}
+ #legend b{display:none}
+ #info{top:auto;bottom:0;left:0;right:0;width:auto;max-height:none;height:calc(100% - 48px - env(safe-area-inset-top,0px));display:flex;flex-direction:column;overflow:hidden;padding:0;
+  border:0;border-top:3px solid var(--ic,#f5c542);border-radius:20px 20px 0 0;background:linear-gradient(180deg,#18215af8,#0f1640fc);box-shadow:0 -12px 40px #000c;z-index:6;
+  transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);will-change:transform}
+ #info .ihandle{display:flex;justify-content:center;align-items:center;height:24px;flex:none;touch-action:none;cursor:grab}
+ #info .ihandle::before{content:'';width:44px;height:5px;border-radius:3px;background:#5d67a6}
+ #info .ihd{flex:none;padding:0 14px 10px;touch-action:none}
+ #info h2{font-size:22px;padding-inline-end:52px}
+ #info .meta{font-size:13.5px;margin:0 0 4px}
+ #info .ihd .meta{padding-inline-end:52px}
+ #info .x{top:20px;left:10px;width:46px;height:46px}
+ #info .ibd{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:6px 16px calc(var(--hid,0px) + 26px + env(safe-area-inset-bottom,0px));border-top:1px solid #ffffff12}
+}
+/* ---------- phone in landscape: panel beside the model, explanation over the panel ---------- */
+@media (orientation:landscape) and (max-height:520px) and (pointer:coarse),(orientation:landscape) and (max-height:520px) and (max-width:760px){
+ body{grid-template-columns:minmax(240px,40vw) minmax(0,1fr);height:100vh;height:100dvh}
+ aside{padding:10px 12px calc(18px + env(safe-area-inset-bottom,0px));padding-right:calc(12px + env(safe-area-inset-right,0px))}
+ h1{font-size:24px;margin-bottom:4px}
+ .sub{display:none}
+ .total strong{font-size:30px}
+ #ovTop{top:8px;right:8px}
+ #ovZoom{bottom:8px;right:8px}
+ .ib.wide span{display:none}
+ #selChip{bottom:10px;left:8px;right:auto;margin:0;max-width:calc(100% - 80px)}
+ #quiz{position:fixed;top:0;bottom:0;right:0;left:auto;width:max(240px,40vw);max-height:none;border-radius:0;border-top:0;border-left:3px solid #f5c542}
+ #info{position:fixed;top:0;bottom:0;right:0;left:auto;width:max(240px,40vw);max-height:none;display:flex;flex-direction:column;overflow:hidden;padding:0;border-radius:0;background:linear-gradient(160deg,#18215a,#0f1640);
+  border:0;border-left:3px solid var(--ic,#f5c542);padding-right:env(safe-area-inset-right,0px);z-index:6}
+ #info .ihd{flex:none;padding:12px 14px 8px}
+ #info h2{font-size:21px;padding-inline-end:50px}
+ #info .x{top:8px;left:8px;width:44px;height:44px}
+ #info .ibd{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 14px calc(16px + env(safe-area-inset-bottom,0px))}
+}
+@media(prefers-reduced-motion:reduce){.exp svg,#toast,#presExit,aside,#info{transition:none}}
+</style>
+</head>
+<body>
+<aside id="panel" data-own>
+ <div class="grab" aria-hidden="true"></div>
+ <nav class="qbar" aria-label="קיצורים">
+  <button class="qa" data-q="all"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 6.3L20.5 11l-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-1.7z"/></svg>הכל ביחד</button>
+  <button data-q="tiers"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/></svg>רבדים</button>
+  <button data-q="tour"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z" style="fill:currentColor"/></svg>סיור</button>
+  <button data-q="disp"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>תצוגה</button>
+  <button data-q="prot"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>הגנות</button>
+  <button data-q="tools"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>כלים</button>
+ </nav>
+ <div class="shb">
+ <h1>רבדי הנשמה</h1>
+ <p class="sub">כל גופי הנשמה במודל אחד, וכל גוף עם מעטפת השדה שלו: הילה ושבעת גופי הנפש, הרוח, הנשמה, החיה והיחידה, שדות הגורל, הנשמה האלוהית והאלוהות הנשמתית. כולם סביב ציר הוורטקס, עם כתר עליון מעל הראש וכתר תחתון מתחת לכפות הרגליים.</p>
+ <div class="total"><strong>60</strong><small>גופים · 7 הילה · 5 רוח · 12 נשמה · 12 חיה · 12 יחידה · 12 נשמה אלוהית</small></div>
+ <div class="bar" id="bar"></div>
+ <div class="barl" id="barl"></div>
+
+ <button class="hero" id="bAll">✦ הכל ביחד ✦<small>כל הרבדים · גופים ומעטפות · ציר, כתרים ודמות</small></button>
+ <button class="hero2" id="bTour" aria-pressed="false">▶ סיור מודרך<small>שלב אחרי שלב, עם הסבר לכל רובד</small></button>
+ <div class="two">
+  <button class="btn" id="bPres">מצב מציג נקי</button>
+  <button class="btn" id="bDl" hidden>הורדת המודל כקובץ</button>
+ </div>
+ <div class="two cmp-only">
+  <button class="btn" id="cShot">שמירת תמונה</button>
+  <button class="btn inst" id="cInstall">הוספה למסך הבית</button>
+ </div>
+
+ <h3 id="secTools">כלים</h3>
+ <div class="row tools">
+  <button class="btn" id="tLegend" aria-pressed="false">מקרא</button>
+  <button class="btn" id="tSearch">חיפוש גוף</button>
+  <button class="btn" id="tIso" aria-pressed="false">בידוד</button>
+  <button class="btn" id="tExplode" aria-pressed="false">מבט מפורק</button>
+  <button class="btn" id="tQuiz">מצא את הרובד</button>
+  <button class="btn" id="tContrast" aria-pressed="false">ניגודיות</button>
+  <button class="btn" id="tHQ" aria-pressed="false">איכות גבוהה</button>
+ </div>
+
+ <h3 id="secMode">מבנה כל רובד</h3>
+ <div class="seg" role="group" aria-label="מבנה כל רובד">
+  <button data-mode="both" aria-pressed="true">גופים + מעטפות</button>
+  <button data-mode="bodies" aria-pressed="false">גופים בלבד</button>
+  <button data-mode="shells" aria-pressed="false">מעטפות בלבד</button>
+ </div>
+
+ <h3 id="secView">מצלמה</h3>
+ <div class="row">
+  <button class="btn" data-view="front">חזית</button>
+  <button class="btn" data-view="q34">מבט אלכסוני</button>
+  <button class="btn" data-view="side">צד</button>
+  <button class="btn" data-view="top">מלמעלה</button>
+  <button class="btn" data-view="body">תקריב גוף</button>
+  <button class="btn" data-view="hila">הילה מקרוב</button>
+  <button class="btn" data-view="all">מבט כולל</button>
+  <button class="btn" id="vTour" aria-pressed="false">סיור מודרך</button>
+ </div>
+
+ <h3>תצוגה</h3>
+ <div class="row">
+  <button class="btn" data-tg="auto" aria-pressed="true">סיבוב 360°</button>
+  <button class="btn" data-tg="breath" aria-pressed="true">נשימה</button>
+  <button class="btn" data-tg="flow" aria-pressed="true">זרימת אור</button>
+  <button class="btn" data-tg="labels" aria-pressed="true">תוויות</button>
+  <button class="btn" data-tg="vortex" aria-pressed="true">ורטקס וצ׳קרות</button>
+  <button class="btn" data-tg="mer" aria-pressed="true">מרידיאנים</button>
+  <button class="btn" data-tg="crowns" aria-pressed="true">כתרים</button>
+  <button class="btn" data-tg="earth" aria-pressed="true">כדור הארץ</button>
+  <button class="btn" data-tg="fig" aria-pressed="true">דמות</button>
+ </div>
+ <h3>הדמות</h3>
+ <div class="seg" role="group" aria-label="מראה הדמות">
+  <button data-fm="1" aria-pressed="true">עור</button>
+  <button data-fm="0" aria-pressed="false">זהב</button>
+  <button data-fm="2" aria-pressed="false">שקופה</button>
+ </div>
+ <h3>כוונון</h3>
+ <label class="sl" for="sSep"><span>מרווח בין שכבות</span><input type="range" id="sSep" min="0.8" max="1.3" step="0.01" value="1"><output id="oSep"></output></label>
+ <label class="sl" for="sCut"><span>חתך עומק תלת-ממדי</span><input type="range" id="sCut" min="0" max="1" step="0.01" value="0"><output id="oCut"></output></label>
+ <label class="sl" for="sBright"><span>עוצמת בהירות</span><input type="range" id="sBright" min="0.3" max="2" step="0.05" value="1"><output id="oBright"></output></label>
+
+ <h3 id="secTiers">רבדים · לחיצה לבחירה, החץ פותח את הרבדים, העין מסתירה</h3>
+ <ul id="tiers"></ul>
+
+ <h3 id="secProt">הגנות</h3>
+ <p class="note">תוספת נפרדת למודל: כל הגנה נדלקת סביב הגוף והשדות. לחיצה נוספת מכבה אותה.</p>
+ <div class="plist" id="prots"></div>
+ <div class="row" style="margin-top:6px"><button class="btn" id="pOff">כיבוי כל ההגנות</button></div>
+
+ <h3>כתרי הנשמה</h3>
+ <label class="namein" for="crownName">אותיות השם על הכתר העליון, באש כחולה
+  <input id="crownName" maxlength="12" placeholder="כתבו שם" autocomplete="off"></label>
+
+ <p class="src">מבוסס על "המדריך השלם לרפואה רוחנית רב-תחומית" ועל טקסט הגופים והרבדים: השדה הראשון, גופי האור 1–7, שדות הרוח 8–12, 12 הרבדים של נשמה, חיה ויחידה, 7 שדות הגורל, 12 שדות הנשמה האלוהית, הוורטקס, כתרי הנשמה וכרטיסי ההגנות. המרחקים במודל אינם בקנה מידה: גופים 5–7 מצוירים קרוב יותר לגוף מהמרחקים שבטקסט, והרבדים העליונים מוקטנים בהדרגה (כל רובד רחוק יותר מוקטן יותר), כדי שכל הגופים ייראו יחד. התכנים מתארים את תפיסת השיטה כפי שהיא מופיעה במקורות, ואינם מידע רפואי.</p>
+ </div>
+</aside>
+
+<main id="stage" data-own>
+ <div id="load">טוען את המודל…</div>
+ <canvas id="cv" tabindex="0" role="application" aria-roledescription="מודל תלת-ממדי" aria-label="מודל תלת-ממדי של רבדי הנשמה" aria-describedby="cvDesc"></canvas>
+ <p id="cvDesc" class="vh"></p>
+ <div id="labels" aria-hidden="true"></div>
+ <div id="info" role="region" aria-labelledby="infoTitle" hidden></div>
+ <div id="cmpTitle">רבדי הנשמה</div>
+ <div class="ov" id="ovTop"><button class="ib wide" id="oPres" aria-label="מצב מציג נקי"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>מצב מציג</span></button><button class="ib" id="oShot" aria-label="שמירת תמונה של המודל"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div>
+ <div id="legend" role="group" aria-label="מקרא הרבדים" hidden></div>
+ <div id="quiz" role="dialog" aria-labelledby="qzQ" hidden></div>
+ <div id="cap" role="status" hidden><span></span><button class="btn" id="capSkip">דילוג</button></div>
+ <div id="search" role="dialog" aria-modal="true" aria-labelledby="srchT" hidden><div class="sbox">
+  <h2 id="srchT" class="vh">חיפוש גוף</h2>
+  <div class="srow"><input id="srchIn" type="search" placeholder="שם של גוף, רובד או תפקיד" autocomplete="off" aria-label="חיפוש גוף, רובד או תפקיד"><button class="sx" aria-label="סגירת החיפוש">✕</button></div>
+  <ul id="srchRes"></ul>
+ </div></div>
+ <div id="selChip" hidden><button class="sc-open" aria-controls="info" aria-expanded="false"><i></i><span></span><em>הסבר</em></button><button class="sc-exit" aria-label="יציאה מהבחירה">יציאה ✕</button></div>
+ <div id="sab" aria-hidden="true"></div>
+ <div class="ov" id="ovZoom">
+  <button class="ib" id="zIn" aria-label="התקרבות">+</button>
+  <button class="ib" id="zOut" aria-label="התרחקות">−</button>
+  <button class="ib" id="zReset" aria-label="איפוס מבט"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></svg></button>
+ </div>
+ <div id="hint">גררו לסיבוב · גלגלת או צביטה להגדלה · לחיצה כפולה לאיפוס</div>
+ <div id="toast" role="status"></div>
+ <button id="presExit" aria-label="יציאה ממצב מציג">✕</button>
+</main>
+
+<script id="lib" data-own>/*__THREE__*/</script>
+<script id="app" data-own>
+(function(){
+'use strict';
+const $ = id => document.getElementById(id);
+
+/* The page's own source, captured before anything changes the DOM: this is what the download button saves. */
+const SRC = (() => {
+  const own = sel => [...document.querySelectorAll(sel)].map(e => e.outerHTML).join('\n');
+  return '<!DOCTYPE html>\n<html lang="he" dir="rtl">\n<head>\n' + own('head > [data-own]') +
+    '\n</head>\n<body>\n' + own('body > [data-own]') + '\n</body>\n</html>\n';
+})();
+
+const stage = $('stage'), cv = $('cv'), labRoot = $('labels');
+const NOGL = '<div><b>התלת-ממד לא נטען בדפדפן הזה</b>המודל צריך דפדפן שמציג גרפיקה תלת-ממדית (WebGL). נסו Chrome, Edge, Safari או Firefox בגרסה עדכנית,<br>וודאו שהאצת החומרה מופעלת בהגדרות הדפדפן.</div>';
+function fail(html){ let l = $('load'); if(!l){ l = document.createElement('div'); l.id = 'load'; stage.appendChild(l); } l.innerHTML = html; l.classList.add('err'); }
+const T = window.THREE;
+if(!T){ fail(NOGL); return; }
+let R;
+try{
+  R = new T.WebGLRenderer({canvas:cv, antialias:true, alpha:true, powerPreference:'high-performance'});
+  if(!R.getContext()) throw new Error('no context');
+}catch(e){ fail(NOGL); return; }
+cv.addEventListener('webglcontextlost', e => { e.preventDefault(); fail('<div><b>הקשר הגרפי אבד</b>רעננו את הדף כדי לטעון את המודל מחדש.</div>'); });
+
+/* =====================================================================
+   DATA — texts from the book and from the bodies-and-layers text
+   ===================================================================== */
+const AURA = [
+ {name:'הגוף הפיזי', sub:'והשכבה הקרובה לו', dist:'2–5 ס״מ מהגוף', col:'#bfe0ff', off:.03,
+  txt:'נובע מהוורטקס ובנוי מרשת של סיבים דקיקים של אור. מכיל את תבנית האיברים הפנימיים של הגוף וגם את מערכת הצ׳קרות, ומפת המרידיאנים הסינית נמצאת עליו. צבעו כחול או לבן, ותנועת האנרגיה קיימת בכל הסיבים, בכל הגוף. מתפתח בשנה הראשונה לחיים.'},
+ {name:'הגוף הרגשי', dist:'5–7 ס״מ מהגוף', col:'#ff9d6b', off:.06,
+  txt:'נובע מהוורטקס המרכזי. סיביו רופפים יותר מאשר בגוף הראשון, ונראים כעננים בצבעים שונים, סביב הגוף הפיזי ובתוכו. פועל בעיקר לעיבוד ולניקוז של מטענים ונושאים רגשיים, ולהבעתם. צבעו משתנה לפי המטען הרגשי: שמחה בצהוב, כעס באדום, שנאה בשחור, אהבה בוורדרד. מתפתח בשנה השנייה לחיים.'},
+ {name:'הגוף המנטלי', dist:'כ-7–10 ס״מ מחוץ לגוף', col:'#ffe45c', off:.10,
+  txt:'בנוי מסיבים מוארים, לרוב בצבע צהוב, וממשיך מעבר לרובד הרגשי. מכיל את הידע והרעיונות, ויוצר תבניות חשיבה. מתפתח בשנה השלישית לחיים.'},
+ {name:'מערכות יחסים אישיות', dist:'15–30 ס״מ מהגוף', col:'#ff8fc0', off:.16,
+  txt:'סיבים מוארים וזהובים, אפופים בעננים צבעוניים. פעיל במערכות יחסים בין-אישיות, במיוחד בקשר זוגי עמוק וארוך טווח, וגם עם הורים, אחים וילדים. שולט במערכת התחושתית: מגע, ראייה, שמיעה, ריח וטעם אנרגטיים. מתפתח בשנה הרביעית לחיים.'},
+ {name:'כוח הרצון', sub:'תרשים הבסיס של מבנה הגוף הפיזי', dist:'45–60 ס״מ מהגוף', col:'#43b3ff', off:.25,
+  txt:'בנוי מסיבים בגוון כחול. קיימים בו כל המבנים של הגוף הפיזי, כמו בתרשים בסיס <span class="nw">(בספר: <span lang="en" dir="ltr">BLUE PRINT</span>)</span>, והוא משפיע מאוד על מבנה הגוף, על תחזוקתו ועל גדילתו. משמש גם כחיבור לרצון של הנשמה ולבחירה חופשית. פועל למימוש הרצון בטווח הקצר, עד חודש, וגם בטווח הארוך, כמו השכלה, בניית בית והקמת משפחה. מתפתח בשנה החמישית לחיים ("אני רוצה…", "אני לא רוצה…").'},
+ {name:'מתאם גופי הנפש', dist:'60–120 ס״מ מהגוף', col:'#d9b8ff', off:.36,
+  txt:'מתאם בין גופי הנפש: היגיון מעגלי וקווי, הבעה קולית, הגשמה ומימוש. מתפתח לאורך כ-4 שנים, מגיל 6 עד 9, ובנוי מ-4 רבדים; בכל שנה מתפתח רובד נוסף, והילד רוכש את המיומנויות של אותו רובד.',
+  list:['ארבעה רבדים, א׳ עד ד׳','במודל: ארבעה קווי מתאר צמודים סביב צורת הגוף']},
+ {name:'נפש · עולם העשייה', sub:'שדה 7', dist:'120–170 ס״מ מהגוף', col:'#f5c542', egg:1,
+  txt:'גוף 7 הוא הנפש, עולם העשייה (שדה 7): טלפתיה, תודעת העצמי וחיבור לתודעת הנשמה, בשלושה רבדים, עם נקודת העיגון במרכז. מתפתח לאורך כ-3 שנים, מגיל 10 עד 12; בכל שנה מתפתח רובד נוסף. במודל הוא הביצה המוזהבת עצמה.',
+  list:['רובד א׳ · טלפתיה, תקשורת לא מילולית · אור לבן כמעט שקוף · 120–135 ס״מ','רובד ב׳ · תודעת העצמי · 135–150 ס״מ','רובד ג׳ · חיבור לתודעת הנשמה · 150–170 ס״מ','נקודת העיגון · במרכז']}
+];
+const RUACH = [
+ {s:'הגוף הרגשי של הרוח', t:'מכיל את אהבת הבורא, השלמה וטוהר. הרגשות הם כוח ההנעה שבגוף, ועוצמתם וכיוונם קובעים אילו תשוקות וחלומות מופעלים.', ph:'אחראי על משק הנוזלים בגוף ועל ייצור תאי הדם, כולל תאי הדם הלבנים ואיזון מערכת החיסון.'},
+ {s:'הגוף המנטלי של הרוח', t:'ההכרה של התת-מודע. שם נשמר כל מה שרואים, שומעים, חושבים ומרגישים, והוא שער הכניסה לתת-מודע. לפי השיטה, מה שנקלט נחשב עובדה במערכת, גם אם קרה רק בדמיון.', ph:'אחראי על רקמות החיבור, כגון גידים, רצועות ושרירים, ועל יצירת החלבונים לתפקודי הגוף.'},
+ {s:'הגוף המשלב בין רוח לחומר', t:'שומר על הקשר בין הגוף הפיזי לתת-המודע, ומשמר את הטבע האלוהי שבאדם. הוא רגיש למחשבות וגם לרגשות, והם משפיעים עליו בכל רגע.', ph:'מקשר בין האיברים, הבלוטות, הכימיה והמערכות השונות בגוף, ושומר על תפקודם.'},
+ {s:'גוף השייכות', t:'חיבור למשפחה, לקהילה, לעם ולארץ הלידה. נותן תחושת שייכות וביטחון קיומי, ולפי השיטה הוא קשור לאדמה ולחלקים ממנה.', ph:'שולט במערכת העצבים האוטונומית המרגיעה.'},
+ {s:'חיבור לתודעה הלא-מודעת של האנושות', t:'מחבר את האדם לרשת השדות הרוחניים של כל בני האדם, כולל הידע המשותף של התת-מודע.', ph:'שולט במערכת העצבים הסימפתטית, שמנהלת את תגובות ההישרדות בגוף.'}
+];
+const ROLES = ['המבנה של כל מערכות הגוף הפיזי','הרגשות והאופן שבו מתנהלים איתם','החשיבה','קשרים ויחסים במשפחה','כוח הרצון והבחירה בדפוסי החיים','מצפן הנשמה וכיווני החיים','זכויות הנשמה: להכיר אותן, להבין ולהגשים','צלילות הנשמה כשמתמודדים עם מצבי חיים שונים','עבודה, קריירה ומשיכת שפע כלכלי','היכולת להגשים רצונות, בחירות והחלטות','שייכות: זוגיות, משפחה, קהילה ועם','החיבור לנשמה הגבוהה'];
+const ROLES_S = ['מבנה מערכות הגוף','הרגשות','החשיבה','קשרים במשפחה','כוח הרצון והבחירה','מצפן הנשמה','זכויות הנשמה','צלילות הנשמה','עבודה ושפע','הגשמת רצונות','שייכות','חיבור לנשמה הגבוהה'];
+const ELOHIT = ['קיום הגוף והחיים בו.','הרצון להתקיים ולפעול בעולמות הבריאה.','קליטת יש ואין, וכושר הקליטה.','היכולת לפעול, וקשרים חברתיים.','אחריות והתחייבויות.','ביקורת עצמית והנכונות לשינוי.','זוגיות ושותפויות ארוכות.','קשרים למשפחת המקור, והנטל שקשור בהם.','קשיי גורל ועומסי העבר.','זכויות הקליטה וההשפעות מהבורא.','קליטת נבואה ומידע רוחני גבוה.','החיבור הישיר של הנשמה לרצון הבורא.'];
+const ELOHIT_S = ['קיום הגוף','הרצון להתקיים','קליטת יש ואין','היכולת לפעול','אחריות','ביקורת עצמית','זוגיות ושותפויות','משפחת המקור','קשיי גורל','זכויות הקליטה','נבואה ומידע רוחני','רצון הבורא'];
+
+const TIERS = [
+ {id:'hila', name:'הילה', world:'השדה הראשון · 7 גופי הנפש', count:7, col:'#f5c542', r:[.98,1.04,1.10], op:.9, gw:.11, M:24,P:14,th:.04,hat:.35,
+  txt:'השדה הראשון, שנקרא גם ההילה, עוטף את הגוף הפיזי. בתוכו נמצאים שבעת גופי האור של הנפש, זה בתוך זה. במודל הוא מצויר כאליפסה מוזהבת עם רשת של קווי אורך, קווי רוחב ואלכסונים: גופים 1–6 עוטפים את צורת הגוף, וגוף 7 מוצג כביצה המוזהבת עצמה. בספר גוף 7 נמשך 120–170 ס״מ מהגוף; במודל המרחקים מוקטנים, כדי שהדמות תישאר גלויה.'},
+ {id:'ruach', name:'רוח', world:'עולם היצירה · שדות 8–12', count:5, col:'#3fdce4', r0:1.45, r1:3.4, op:.4, gw:.12, M:28,P:18,th:.02,hat:.3, nums:[8,9,10,11,12],
+  txt:'חמש מעטפות אליפטיות, שדות 8 עד 12, שמשולבות זו בזו ועוטפות את השדה הראשון. כל אחת מהן היא גוף עם תפקיד רוחני ותפקיד פיזי.'},
+ {id:'neshama', name:'נשמה', world:'עולם הבריאה · החלק הרגשי', count:12, col:'#6a95ff', r0:4.2, r1:8.4, op:.42, M:32,P:20,th:.016, roles:1,
+  txt:'החלק הרגשי של הנשמה. 12 רבדים: מעטפת הרגש הגבוה של הנשמה, שעוטפת את עולם היצירה. לכל רובד תפקיד משלו.'},
+ {id:'chaya', name:'חיה', world:'עולם האצילות · החלק המנטלי', count:12, col:'#ad82ff', r0:9.6, r1:17, op:.36, M:36,P:22,th:.013, roles:1,
+  txt:'החלק המנטלי של הנשמה. 12 רבדים: מעטפת חיצונית, רחבה וצלולה יותר. לכל רובד תפקיד משלו.'},
+ {id:'yechida', name:'יחידה', world:'עולם אדם קדמון · החלק הרוחני', count:12, col:'#ff80d2', r0:19.5, r1:33, op:.32, M:40,P:24,th:.011, roles:1,
+  txt:'החלק הרוחני של הנשמה. 12 רבדים: מעטפת גבוהה, מעל עולם האצילות. לכל רובד תפקיד משלו.'},
+ {id:'goral', name:'שדות הגורל', world:'עולמות אור אין-סוף · 7 שדות', count:7, col:'#e0a868', r0:35.5, r1:40.5, op:.3, M:48,P:28,th:.01,
+  txt:'מעטפת בעולמות אור אין-סוף, בין היחידה לנשמה האלוהית. בספר: "7 שדות הגורל".'},
+ {id:'elohit', name:'נשמה אלוהית', world:'עולמות אור אין-סוף · 12 שדות', count:12, col:'#ffe7a0', r0:44, r1:68, op:.28, M:48,P:28,th:.009,
+  txt:'מעטפת בעולמות אור אין-סוף, מעל שדות הגורל. 12 שדות, ולכל שדה תפקיד משלו.'},
+ {id:'elohut', name:'אלוהות נשמתית', world:'עולמות אור אין-סוף · המעטפת העליונה', count:1, col:'#ffffff', r:[77], op:.5, M:72,P:40,th:.006, breath:1,
+  txt:'המעטפת החיצונית והעליונה ביותר, בעולמות אור אין-סוף. לצידה נמצאים שדות העתיד ושדות הבחירה. במודל היא נושמת: המעטפת מתרחבת ומתכווצת, וגל אור יוצא מהגוף ועובר החוצה דרך כל הרבדים.'}
+];
+const MARKERS = [
+ {id:'atid', name:'שדות העתיד', col:'#9fd6ff', side:1, txt:'שדות העתיד נמצאים לצד האלוהות הנשמתית, בעולמות אור אין-סוף. במקור אין עליהם פירוט נוסף.'},
+ {id:'bechira', name:'שדות הבחירה', col:'#ffc4ec', side:-1, txt:'שדות הבחירה נמצאים לצד האלוהות הנשמתית, בעולמות אור אין-סוף. במקור אין עליהם פירוט נוסף.'}
+];
+const VORTEX = {name:'ציר הוורטקס · צינור האור המרכזי', col:'#fff3c4'};
+const CROWNS = {name:'כתרי הנשמה', col:'#7fd8ff'};
+const CHAKRAS = [['1 · בסיס האגן','#ff3b3b',-.02],['2','#ff8a1f',.12],['3','#ffd21f',.28],['4 · הלב','#3ddc6a',.44],['5 · הגרון','#36c6ff',.61],['6 · המצח','#6a6cff',.77],['7 · קודקוד הראש','#c06bff',.9]];
+
+const PROT = [
+ {id:'avot', name:'מגן אור האבות', col:'#ffffff', tag:'כדור אור לבן בטבעות קשת · 8 שמות',
+  txt:['בכרטיס: כדור לבן קורן בטבעות בצבעי הקשת סביב ביצת הזהב, שמונה שמות יהוה סביב המעגל, ועמוד אור אנכי לאורך הציר.']},
+ {id:'amud', name:'הגנת עמוד האור של הבורא', col:'#fff4d0', tag:'עמוד אור רחב לאורך הוורטקס',
+  txt:['בכרטיס: עמוד אור לבן ורחב לאורך הוורטקס, טבעות ספירליות לאורכו, וכדור צהוב סביב הדמות.']},
+ {id:'chotam', name:'חותם האחד המקודש', col:'#ffd45a', tag:'כוכב זהב בעל 12 קודקודים · 16 שמות',
+  txt:['בכרטיס: כוכב זהב בעל 12 קודקודים בקווים משולבים, 16 שמות יהוה סביבו במעגל, המילה "אחד" על החזה, כדור צהוב וציר אנכי.']},
+ {id:'ehye', name:'הגנת אהיה אשר אהיה', col:'#ffc94a', tag:'כדור עטוף בטבעות כיתוב ספירליות',
+  txt:['בכרטיס: כדור עטוף בטבעות ספירליות של הכיתוב "אהיה אשר אהיה" מעל ביצת הזהב, הכיתוב בגדול לאורך הגוף, וגם לאורך עמוד הוורטקס מעל ומתחת לגוף.']},
+ {id:'tachlit', name:'הגנת תכלית הבריאה של הנשמה', col:'#b08cff', tag:'טבעת קוסמית של גלקסיות',
+  txt:['בכרטיס: טבעת קוסמית של גלקסיות וערפיליות סביב ביצת הזהב. מעליה, על הציר, "הבריאה", וגבוה יותר "הבורא".']},
+ {id:'avraham', name:'מגן אברהם', col:'#ffcc33', tag:'שתי קוביות זהב משולבות · מרחב מתומן',
+  txt:['הגדרת ההגנה "מגן אברהם" מופיעה בתפילת שחרית, בחלק של תפילת 18, בפסוק: "מלך עוזר מושיע ומגן. ברוך אתה ה׳ מגן אברהם".','קריאת ברכה זו מפעילה על המערכת הרוחנית מרכבה, הבנויה משתי קוביות משולבות ביניהן, אשר יוצרות מרחב מתומן באור זהב אלוהי. על כל פיאה של כל אחת מהקוביות נמצאות אותיות השם "יהוה" עם ניקוד פתח מתחת לכל אות. לניקוד יש משמעות וכוח אנרגטי.']},
+ {id:'eliyahu', name:'מרכבת עץ החיים · מרכבת אליהו', col:'#ff8a3a', tag:'מרכבת אור ומרכבת אש · ברבדים הגבוהים',
+  txt:['מרכבת עץ החיים היא מבנה של גאומטריה קדושה, המוכל סביב המבנה הרוחני של עץ החיים האישי של הנשמה. בנויה משתי מרכבות, האחת עשויה אור אלוהי והשנייה אש אלוהית.','הגנה זו ייחודית, בהימצאה סביב מבנה המצוי ברבדים הגבוהים ביותר של הנשמה. היא מכונה "מרכבת אליהו", כיוון שהמחברת קיבלה אותה בתקשור ישיר ממנו, בפסח 2009.','במודל: שתי המרכבות סביב רובד היחידה, כדי להראות שהן ברבדים הגבוהים.']},
+ {id:'keter', name:'הגנת כתר הבורא', col:'#ffa53a', tag:'כדור כתום-זהוב וטבעות כדוריות',
+  txt:['בכרטיס: כדור כתום-זהוב עם טבעות מעגליות שיוצרות דוגמה כדורית סביב הדמות, אלומת אור זהובה ורחבה שיוצאת מהכתר כלפי מעלה, וקו דק שיוצא מכפות הרגליים כלפי מטה.']},
+ {id:'card', name:'מרכבה, אש ואבני חן', col:'#e8f2ff', tag:'שם ההגנה חסר במקור',
+  txt:['שם ההגנה לא נראה בתמונה של הכרטיס, ולכן היא מוצגת כאן לפי מה שמצויר בו.','בכרטיס: מרכבה לבנה (שני משולשים משולבים) מעל ביצת הזהב, אש בצד אחד ועשן אפור בצד השני, אותיות יהוה, וכשבע אבני חן צבעוניות מסביב.']}
+];
+
+TIERS.forEach(t => { if(t.gw==null) t.gw=.11; if(!t.r){ t.r=[]; for(let i=0;i<t.count;i++) t.r.push(t.r0*Math.pow(t.r1/t.r0, i/(t.count-1))); } });
+const EGGY = 1.38, EGG = .05;
+const subNum = (t,i) => t.nums ? t.nums[i] : i+1;
+function subName(t,i){
+  if(t.id==='hila') return AURA[i].name;
+  if(t.id==='ruach') return RUACH[i].s;
+  if(t.roles) return ROLES_S[i];
+  if(t.id==='elohit') return ELOHIT_S[i];
+  if(t.id==='goral') return 'שדה גורל '+(i+1);
+  return t.name;
+}
+
+/* =====================================================================
+   STATE
+   ===================================================================== */
+const S = {auto:true, breath:true, flow:true, labels:true, vortex:true, mer:true, crowns:true, earth:true, fig:true,
+  mode:'both', fmode:1, sep:1, cut:0, bright:1, hide:{}, sel:null, prot:{}, name:'', open:{}, legend:false, hc:false, hq:false, iso:false};
+TIERS.forEach(t => S.hide[t.id] = Array(t.count).fill(false));
+MARKERS.forEach(m => S.hide[m.id] = [false]);
+PROT.forEach(p => S.prot[p.id] = false);
+const TIERS_AND_MARKERS = [...TIERS.map(t=>t.id), ...MARKERS.map(m=>m.id)];
+
+/* =====================================================================
+   RENDERER + SHARED GLSL
+   ===================================================================== */
+const HQ = /(^|[#&])hq\b/.test(location.hash);
+const TOUCHPTR = matchMedia('(pointer: coarse)').matches;
+const MAXDPR = Math.min(devicePixelRatio || 1, TOUCHPTR && !HQ ? 1.5 : 2);
+let dpr = TOUCHPTR && !HQ ? Math.min(MAXDPR, 1.15) : MAXDPR;
+R.setPixelRatio(dpr);
+R.setClearColor(0x000000, 0);
+const scene = new T.Scene();
+const cam = new T.PerspectiveCamera(40, 1, .02, 5000);
+const TM = [];     // materials with a time uniform
+const PRM = [];    // point materials with a pixel-ratio uniform
+const BBS = [];    // billboard groups that turn to face the camera azimuth
+
+const NOISE = `
+float h31(vec3 p){ p=fract(p*.3183099+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+float vn(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*(3.-2.*f);
+ return mix(mix(mix(h31(i),h31(i+vec3(1.,0.,0.)),f.x),mix(h31(i+vec3(0.,1.,0.)),h31(i+vec3(1.,1.,0.)),f.x),f.y),
+            mix(mix(h31(i+vec3(0.,0.,1.)),h31(i+vec3(1.,0.,1.)),f.x),mix(h31(i+vec3(0.,1.,1.)),h31(i+vec3(1.,1.,1.)),f.x),f.y),f.z); }
+float fbm(vec3 p){ float a=.5,s=0.; for(int i=0;i<5;i++){ s+=a*vn(p); p=p*2.03+vec3(1.7,9.2,3.1); a*=.5; } return s; }`;
+const LN = `float ln(float v,float t){ float f=fwidth(v); float g=abs(fract(v+.5)-.5); float h=max(t,.55*f); return 1.-smoothstep(h,h+f*1.3,g); }`;
+
+/* =====================================================================
+   HUMAN FIGURE — signed distance functions
+   coarse list → used both in GLSL (fast ray stepping + aura) and in JS (body-envelope mesh)
+   ===================================================================== */
+// [type, mirrored, a, b|radii, (r1, r2), blend]  — local coords: feet at y=0, face toward +z
+const COARSE = [
+ ['el',0,[0,1.63,.012],[.092,.112,.112]],
+ ['cap',0,[0,1.42,-.005],[0,1.56,0],.058,.03],
+ ['el',0,[0,1.29,0],[.168,.19,.112],.05],
+ ['el',0,[0,1.08,.006],[.138,.16,.098],.06],
+ ['el',0,[0,.94,-.01],[.172,.115,.116],.05],
+ ['el',1,[.183,1.392,0],[.068,.066,.066],.035],
+ ['rc',1,[.2,1.36,0],[.255,1.105,-.012],.056,.044,.03],
+ ['rc',1,[.255,1.105,-.012],[.31,.86,.02],.044,.03,.02],
+ ['cap',1,[.322,.81,.028],[.345,.71,.04],.058,.02],
+ ['rc',1,[.088,.9,0],[.1,.5,.012],.098,.064,.04],
+ ['rc',1,[.1,.49,.008],[.105,.085,-.008],.064,.04,.02],
+ ['cap',1,[.105,.045,-.035],[.12,.03,.13],.044,.02]
+];
+const f4 = n => (+n).toFixed(4);
+const v3 = a => `vec3(${a.map(f4).join(',')})`;
+const GL_COARSE = 'float bodyC(vec3 p){ vec3 q=vec3(abs(p.x),p.y,p.z); float d;\n' + COARSE.map((c,i) => {
+  const P = c[1] ? 'q' : 'p';
+  let e, k;
+  if(c[0]==='el'){ e = `sdEl(${P}-${v3(c[2])},${v3(c[3])})`; k = c[4]; }
+  else if(c[0]==='cap'){ e = `sdCap(${P},${v3(c[2])},${v3(c[3])},${f4(c[4])})`; k = c[5]; }
+  else { e = `sdRC(${P},${v3(c[2])},${v3(c[3])},${f4(c[4])},${f4(c[5])})`; k = c[6]; }
+  return i===0 ? ` d=${e};` : ` d=smin(d,${e},${f4(k)});`;
+}).join('\n') + '\n return d; }';
+
+const sq = Math.sqrt;
+function jEl(x,y,z,rx,ry,rz){ const k0=sq((x/rx)**2+(y/ry)**2+(z/rz)**2), k1=sq((x/(rx*rx))**2+(y/(ry*ry))**2+(z/(rz*rz))**2); return k1>1e-9 ? k0*(k0-1)/k1 : -Math.min(rx,ry,rz); }
+function jCap(px,py,pz,a,b,r){ const pax=px-a[0],pay=py-a[1],paz=pz-a[2],bx=b[0]-a[0],by=b[1]-a[1],bz=b[2]-a[2];
+  const h=Math.min(1,Math.max(0,(pax*bx+pay*by+paz*bz)/(bx*bx+by*by+bz*bz))); return sq((pax-bx*h)**2+(pay-by*h)**2+(paz-bz*h)**2)-r; }
+function jRC(px,py,pz,a,b,r1,r2){
+  const bx=b[0]-a[0],by=b[1]-a[1],bz=b[2]-a[2], l2=bx*bx+by*by+bz*bz, rr=r1-r2, a2=l2-rr*rr, il2=1/l2;
+  const pax=px-a[0],pay=py-a[1],paz=pz-a[2], y=pax*bx+pay*by+paz*bz, z=y-l2;
+  const xx=pax*l2-bx*y, xy=pay*l2-by*y, xz=paz*l2-bz*y, x2=xx*xx+xy*xy+xz*xz, y2=y*y*l2, z2=z*z*l2, k=Math.sign(rr)*rr*rr*x2;
+  if(Math.sign(z)*a2*z2>k) return sq(x2+z2)*il2-r2;
+  if(Math.sign(y)*a2*y2<k) return sq(x2+y2)*il2-r1;
+  return (sq(x2*a2*il2)+y*rr)*il2-r1;
+}
+function jSmin(a,b,k){ const h=Math.min(1,Math.max(0,.5+.5*(b-a)/k)); return b+(a-b)*h-k*h*(1-h); }
+function bodyCJ(x,y,z){
+  let d = 0;
+  for(let i=0;i<COARSE.length;i++){
+    const c = COARSE[i], px = c[1] ? Math.abs(x) : x;
+    let e, k;
+    if(c[0]==='el'){ e = jEl(px-c[2][0], y-c[2][1], z-c[2][2], c[3][0], c[3][1], c[3][2]); k = c[4]; }
+    else if(c[0]==='cap'){ e = jCap(px,y,z,c[2],c[3],c[4]); k = c[5]; }
+    else { e = jRC(px,y,z,c[2],c[3],c[4],c[5]); k = c[6]; }
+    d = i===0 ? e : jSmin(d,e,k);
+  }
+  return d;
+}
+
+/* ---- body-envelope mesh: naive surface nets on the coarse SDF, offset outward ---- */
+function surfaceNets(f, b0, b1, h){
+  const nx=Math.ceil((b1[0]-b0[0])/h)+1, ny=Math.ceil((b1[1]-b0[1])/h)+1, nz=Math.ceil((b1[2]-b0[2])/h)+1;
+  const V = new Float32Array(nx*ny*nz);
+  let n = 0;
+  for(let k=0;k<nz;k++) for(let j=0;j<ny;j++) for(let i=0;i<nx;i++) V[n++] = f(b0[0]+i*h, b0[1]+j*h, b0[2]+k*h);
+  const id = (i,j,k) => i+nx*(j+ny*k);
+  const cx=nx-1, cy=ny-1, cz=nz-1, cell = new Int32Array(cx*cy*cz).fill(-1), pos = [];
+  const CO = [[0,0,0],[1,0,0],[0,1,0],[1,1,0],[0,0,1],[1,0,1],[0,1,1],[1,1,1]];
+  const ED = [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
+  const cvv = new Float32Array(8);
+  for(let k=0;k<cz;k++) for(let j=0;j<cy;j++) for(let i=0;i<cx;i++){
+    let m = 0;
+    for(let c=0;c<8;c++){ const o=CO[c]; const v=V[id(i+o[0],j+o[1],k+o[2])]; cvv[c]=v; if(v<0) m|=1<<c; }
+    if(m===0 || m===255) continue;
+    let sx=0, sy=0, sz=0, cnt=0;
+    for(const [a,b] of ED){ const va=cvv[a], vb=cvv[b]; if((va<0)===(vb<0)) continue; const t=va/(va-vb), A=CO[a], B=CO[b];
+      sx+=A[0]+(B[0]-A[0])*t; sy+=A[1]+(B[1]-A[1])*t; sz+=A[2]+(B[2]-A[2])*t; cnt++; }
+    cell[i+cx*(j+cy*k)] = pos.length/3;
+    pos.push(b0[0]+(i+sx/cnt)*h, b0[1]+(j+sy/cnt)*h, b0[2]+(k+sz/cnt)*h);
+  }
+  const C = (i,j,k) => cell[i+cx*(j+cy*k)], ind = [];
+  const quad = (a,b,c,d) => { if(a<0||b<0||c<0||d<0) return; ind.push(a,b,c, a,c,d); };
+  for(let k=0;k<nz;k++) for(let j=0;j<ny;j++) for(let i=0;i<nx;i++){
+    const in0 = V[id(i,j,k)]<0;
+    if(i<cx && j>0 && k>0 && j<cy && k<cz && in0!==(V[id(i+1,j,k)]<0)) quad(C(i,j-1,k-1),C(i,j,k-1),C(i,j,k),C(i,j-1,k));
+    if(j<cy && i>0 && k>0 && i<cx && k<cz && in0!==(V[id(i,j+1,k)]<0)) quad(C(i-1,j,k-1),C(i-1,j,k),C(i,j,k),C(i,j,k-1));
+    if(k<cz && i>0 && j>0 && i<cx && j<cy && in0!==(V[id(i,j,k+1)]<0)) quad(C(i-1,j-1,k),C(i,j-1,k),C(i,j,k),C(i-1,j,k));
+  }
+  return {pos, ind};
+}
+const ENV_OFF = .06;
+const envF = (x,y,z) => bodyCJ(x, y+.88, z) - ENV_OFF;
+const envNets = surfaceNets(envF, [-.56,-1.0,-.26], [.56,1.0,.32], .018);
+const envGeo = new T.BufferGeometry();
+{
+  const P = envNets.pos, N = new Float32Array(P.length), e = .004;
+  let y0=1e9, y1=-1e9;
+  for(let i=0;i<P.length;i+=3){
+    const x=P[i], y=P[i+1], z=P[i+2];
+    let gx=envF(x+e,y,z)-envF(x-e,y,z), gy=envF(x,y+e,z)-envF(x,y-e,z), gz=envF(x,y,z+e)-envF(x,y,z-e);
+    const l = Math.hypot(gx,gy,gz) || 1; N[i]=gx/l; N[i+1]=gy/l; N[i+2]=gz/l;
+    y0=Math.min(y0,y); y1=Math.max(y1,y);
+  }
+  envGeo.setAttribute('position', new T.Float32BufferAttribute(P,3));
+  envGeo.setAttribute('normal', new T.Float32BufferAttribute(N,3));
+  envGeo.setIndex(envNets.ind);
+  envGeo.userData.half = (y1-y0)/2; envGeo.userData.cy = (y1+y0)/2;
+}
+const ENVH = envGeo.userData.half;
+
+/* =====================================================================
+   SHELLS (egg-shaped field shells) + BODY ENVELOPES (one human-shaped body per shell)
+   ===================================================================== */
+const SVS = `uniform vec3 sc; uniform float egg;
+varying vec3 vW; varying vec3 vN; varying vec2 vUv;
+void main(){ vec3 p=position; p.xz*=1.+egg*p.y;
+ vec4 w=modelMatrix*vec4(p,1.); vW=w.xyz;
+ vN=normalize(mat3(modelMatrix)*(normal/(sc*sc)));
+ vUv=uv; gl_Position=projectionMatrix*viewMatrix*w; }`;
+const SFS = `uniform vec3 col; uniform float op,M,P,th,hat,hi,cutc,a0,rot,gw,cf;
+varying vec3 vW; varying vec3 vN; varying vec2 vUv;
+${LN}
+void main(){
+ if(hi<.002) discard;
+ float ed=0.; vec3 pn=vW/a0;
+ if(pn.x>cutc&&pn.z>cutc) discard;
+ if(cutc<1.12){ float dd=pn.z>cutc?abs(pn.x-cutc):(pn.x>cutc?abs(pn.z-cutc):1e9); ed=exp(-dd/.012); }
+ vec3 V=normalize(cameraPosition-vW); float nv=abs(dot(normalize(vN),V));
+ float rim=pow(1.-nv,3.);
+ float u=fract(vUv.x+rot);
+ float pole=smoothstep(.0,.09,min(vUv.y,1.-vUv.y));
+ float g=max(ln(vUv.y*P,th), ln(u*M,th)*pole);
+ float gf=1.-smoothstep(.035,.14,max(fwidth(vUv.y*P),fwidth(u*M)));
+ g*=gf;
+ float hz=hat>0.?ln((u*M-vUv.y*P)*2.,th*.45)*hat*(1.-g)*pole*gf:0.;
+ float face=gl_FrontFacing?1.:.38;
+ float a=op*hi*face*cf*(.005+.55*rim+gw*g+.18*hz)+ed*.85*min(hi,1.5);
+ gl_FragColor=vec4(col*(1.+rim*.5),a);
+}`;
+const EVS = `uniform float k,infl,cy,morph; varying vec3 vW; varying vec3 vN; varying vec3 vL;
+void main(){ vec3 p=position+normal*(infl+morph*.5); p.y-=cy; vL=p; vN=normal;
+ vec4 w=modelMatrix*vec4(p*k,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`;
+const EFS = `uniform vec3 col; uniform float hi,cf,cutc,a0,lines,ph,time,flow;
+varying vec3 vW; varying vec3 vN; varying vec3 vL;
+${LN}
+void main(){
+ if(hi<.002) discard;
+ float ed=0.; vec3 pn=vW/a0;
+ if(pn.x>cutc&&pn.z>cutc) discard;
+ if(cutc<1.12){ float dd=pn.z>cutc?abs(pn.x-cutc):(pn.x>cutc?abs(pn.z-cutc):1e9); ed=exp(-dd/.012); }
+ vec3 V=normalize(cameraPosition-vW); float nv=abs(dot(normalize(vN),V));
+ float rim=pow(1.-nv,2.6);
+ float yv=vL.y*lines+ph;
+ float g=ln(yv,.035);
+ float gf=1.-smoothstep(.1,.35,fwidth(yv));
+ float side=.2+.8*(1.-nv);
+ float pulse=1.+flow*.8*pow(.5+.5*sin(vL.y*6.-time*1.4+ph*6.),10.);
+ float a=hi*cf*(.001+.2*rim*pulse+.07*g*gf*side)+ed*.4*min(hi,1.5);
+ gl_FragColor=vec4(col*(1.+rim*.45),a);
+}`;
+const sph = new T.SphereGeometry(1, 128, 80);
+const shells = [];
+TIERS.forEach((t, ti) => t.r.forEach((a, i) => {
+  let c = t.col;
+  if(t.id==='hila') c = ['#ffd65a','#f0a91f','#ffc04d'][i];
+  const m = new T.ShaderMaterial({
+    uniforms:{col:{value:new T.Color(c)}, op:{value:t.op}, M:{value:t.M}, P:{value:t.P}, th:{value:t.th}, hat:{value:t.hat||0},
+      hi:{value:1}, cutc:{value:2}, a0:{value:1}, gw:{value:t.gw}, cf:{value:1}, sc:{value:new T.Vector3(1,1,1)}, egg:{value:EGG}, rot:{value:(i*.137)%1}},
+    vertexShader:SVS, fragmentShader:SFS, transparent:true, depthWrite:false, blending:T.AdditiveBlending,
+    side:T.DoubleSide, extensions:{derivatives:true}});
+  const mesh = new T.Mesh(sph, m);
+  mesh.renderOrder = 2; mesh.frustumCulled = false; scene.add(mesh);
+  let env = null;
+  if(t.id!=='hila' || i===1){
+    const em = new T.ShaderMaterial({
+      uniforms:{col:{value:new T.Color(t.id==='hila'?'#ffcf4a':t.col)}, hi:{value:1}, cf:{value:1}, cutc:{value:2}, a0:{value:1},
+        k:{value:1}, morph:{value:0}, infl:{value:.004*(i%4)}, cy:{value:envGeo.userData.cy}, lines:{value:22}, ph:{value:(i*.29)%1}, time:{value:0}, flow:{value:1}},
+      vertexShader:EVS, fragmentShader:EFS, transparent:true, depthWrite:false, blending:T.AdditiveBlending,
+      side:T.DoubleSide, extensions:{derivatives:true}});
+    const em2 = new T.Mesh(envGeo, em);
+    em2.renderOrder = 3; em2.frustumCulled = false; scene.add(em2);
+    env = {mesh:em2, m:em, op:Math.min(1, t.op*1.15)};
+  }
+  shells.push({mesh, m, t, ti, i, a, hi:1, env});
+}));
+
+/* =====================================================================
+   AURA VOLUME (bodies 1–6) + DETAILED FIGURE — ray-marched
+   ===================================================================== */
+const VVS = `varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`;
+const VFS = `precision highp float;
+uniform vec3 B,off; uniform float time,cutc,bright,fig,dens,fmode,figOn,brf;
+uniform float on[6]; uniform vec3 cl[6]; uniform float of[6];
+varying vec3 vW;
+float sdCap(vec3 p,vec3 a,vec3 b,float r){ vec3 pa=p-a,ba=b-a; float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.); return length(pa-ba*h)-r; }
+float sdEl(vec3 p,vec3 r){ float k0=length(p/r); float k1=length(p/(r*r)); return k0*(k0-1.)/max(k1,1e-5); }
+float sdRB(vec3 p,vec3 b,float r){ vec3 q=abs(p)-b; return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r; }
+float sdRC(vec3 p,vec3 a,vec3 b,float r1,float r2){
+ vec3 ba=b-a; float l2=dot(ba,ba); float rr=r1-r2; float a2=l2-rr*rr; float il2=1./l2;
+ vec3 pa=p-a; float y=dot(pa,ba); float z=y-l2; vec3 xv=pa*l2-ba*y; float x2=dot(xv,xv);
+ float y2=y*y*l2; float z2=z*z*l2; float k=sign(rr)*rr*rr*x2;
+ if(sign(z)*a2*z2>k) return sqrt(x2+z2)*il2-r2;
+ if(sign(y)*a2*y2<k) return sqrt(x2+y2)*il2-r1;
+ return (sqrt(x2*a2*il2)+y*rr)*il2-r1; }
+float smin(float a,float b,float k){ float h=clamp(.5+.5*(b-a)/k,0.,1.); return mix(b,a,h)-k*h*(1.-h); }
+float smax(float a,float b,float k){ return -smin(-a,-b,k); }
+${GL_COARSE}
+float finger(vec3 q,vec3 k,float L,float r,float sp){
+ vec3 m=k+vec3(sp*.5,-L*.52,.007), t=k+vec3(sp,-L,.02);
+ return min(sdRC(q,k,m,r,r*.9), sdRC(q,m,t,r*.9,r*.74)); }
+float hand(vec3 q){
+ float hb=length(q-vec3(.335,.765,.035))-.115; if(hb>.03) return hb;
+ float d=sdRB(q-vec3(.32,.806,.028),vec3(.029,.038,.005),.011);
+ float f=finger(q,vec3(.344,.768,.031),.071,.0088,.009);
+ f=min(f,finger(q,vec3(.326,.766,.032),.079,.009,.0025));
+ f=min(f,finger(q,vec3(.308,.767,.031),.074,.0086,-.004));
+ f=min(f,finger(q,vec3(.292,.771,.029),.059,.0076,-.0105));
+ f=min(f,min(sdRC(q,vec3(.352,.80,.034),vec3(.372,.766,.046),.0125,.0105),sdRC(q,vec3(.372,.766,.046),vec3(.38,.737,.055),.0105,.0086)));
+ return smin(d,f,.007); }
+float bodyD(vec3 p){
+ vec3 q=vec3(abs(p.x),p.y,p.z);
+ float d=sdEl(p-vec3(0.,1.29,-.005),vec3(.155*(1.+.012*brf),.175,.1*(1.+.04*brf)));
+ d=smin(d,sdEl(p-vec3(0.,1.09,.012),vec3(.128,.15,.088*(1.+.03*brf))),.05);
+ d=smin(d,sdEl(p-vec3(0.,1.1,.056),vec3(.07,.12,.04)),.03);
+ d=smin(d,sdEl(p-vec3(0.,.955,-.005),vec3(.162,.1,.1)),.045);
+ d=smin(d,sdEl(q-vec3(.072,1.335,.05),vec3(.078,.058,.045)),.03);
+ d=smin(d,sdCap(q,vec3(.018,1.45,.054),vec3(.155,1.445,.028),.013),.02);
+ d=smin(d,sdCap(q,vec3(.03,1.49,-.035),vec3(.16,1.425,-.015),.034),.04);
+ if(p.z>.03&&p.y>.8&&p.y<1.15){
+  d=smax(d,-(length(p-vec3(0.,1.02,.097))-.008),.004);
+  d=smax(d,-sdCap(q,vec3(.105,.985,.09),vec3(.035,.87,.092),.005),.006);
+ }
+ if(p.y>1.33){
+  d=smin(d,sdRC(p,vec3(0.,1.43,-.01),vec3(0.,1.56,-.012),.056,.046),.03);
+  d=smin(d,sdCap(q,vec3(.04,1.555,0.),vec3(.014,1.462,.05),.016),.015);
+  float h=sdEl(p-vec3(0.,1.655,-.008),vec3(.073,.093,.09));
+  h=smin(h,sdEl(p-vec3(0.,1.598,.02),vec3(.06,.07,.068)),.03);
+  h=smin(h,sdEl(q-vec3(.073,1.628,-.006),vec3(.008,.026,.016)),.008);
+  if(length(p-vec3(0.,1.61,.07))<.1){
+   h=smin(h,sdEl(q-vec3(.036,1.57,.035),vec3(.022,.016,.026)),.025);
+   h=smin(h,sdEl(p-vec3(0.,1.549,.05),vec3(.025,.02,.022)),.035);
+   h=smin(h,sdCap(q,vec3(.012,1.666,.079),vec3(.044,1.662,.069),.008),.02);
+   h=smin(h,sdEl(q-vec3(.045,1.62,.062),vec3(.02,.012,.012)),.03);
+   h=smin(h,sdRC(p,vec3(0.,1.652,.085),vec3(0.,1.607,.103),.008,.011),.012);
+   h=smin(h,sdEl(q-vec3(.01,1.605,.095),vec3(.009,.006,.007)),.006);
+   h=smin(h,sdEl(p-vec3(0.,1.583,.084),vec3(.02,.0048,.007)),.01);
+   h=smin(h,sdEl(p-vec3(0.,1.5715,.081),vec3(.018,.006,.007)),.01);
+   h=smax(h,-(length(q-vec3(.031,1.641,.09))-.02),.008);
+   h=smin(h,length(q-vec3(.031,1.639,.062))-.012,.004);
+  }
+  d=smin(d,h,.025);
+ }
+ if(q.x>.06&&p.y>.6){
+  d=smin(d,sdEl(q-vec3(.183,1.392,0.),vec3(.06,.058,.058)),.035);
+  d=smin(d,sdRC(q,vec3(.2,1.36,0.),vec3(.255,1.105,-.012),.048,.036),.025);
+  d=smin(d,sdEl(q-vec3(.235,1.245,.018),vec3(.03,.065,.032)),.02);
+  d=smin(d,sdEl(q-vec3(.232,1.25,-.028),vec3(.032,.07,.03)),.02);
+  d=smin(d,sdRC(q,vec3(.255,1.105,-.012),vec3(.31,.86,.02),.036,.022),.02);
+  d=smin(d,sdEl(q-vec3(.268,1.04,0.),vec3(.034,.07,.03)),.02);
+  d=smin(d,hand(q),.012);
+ }
+ if(p.y<1.06){
+  d=smin(d,sdEl(q-vec3(.072,.905,-.052),vec3(.075,.085,.065)),.035);
+  d=smin(d,sdRC(q,vec3(.088,.9,0.),vec3(.1,.5,.012),.088,.054),.04);
+  d=smin(d,sdEl(q-vec3(.1,.69,.035),vec3(.058,.13,.05)),.04);
+  d=smin(d,length(q-vec3(.1,.495,.046))-.03,.02);
+  d=smin(d,sdRC(q,vec3(.1,.49,.008),vec3(.105,.085,-.008),.05,.03),.02);
+  d=smin(d,sdEl(q-vec3(.106,.36,-.03),vec3(.047,.095,.045)),.03);
+  d=smin(d,length(q-vec3(.122,.075,-.008))-.019,.012);
+  d=smin(d,sdRC(q,vec3(.105,.045,-.035),vec3(.118,.022,.115),.035,.024),.02);
+  d=smin(d,sdCap(q,vec3(.1,.016,.12),vec3(.14,.016,.12),.018),.012);
+  d=smax(d,-p.y,.004);
+ }
+ return d; }
+float sdfW(vec3 w){ vec3 p=w; p.y+=.88; float c=bodyC(p); if(c>.06) return c; return bodyD(p); }
+float sdD(vec3 w){ vec3 p=w; p.y+=.88; return bodyD(p); }
+vec3 nrm(vec3 p){ vec2 e=vec2(.0011,-.0011);
+ return normalize(e.xyy*sdD(p+e.xyy)+e.yyx*sdD(p+e.yyx)+e.yxy*sdD(p+e.yxy)+e.xxx*sdD(p+e.xxx)); }
+vec3 shade(vec3 p,vec3 rd,out float fr){
+ vec3 n=nrm(p), V=-rd;
+ float h1=sdD(p+n*.012), h2=sdD(p+n*.035);
+ float ao=clamp(1.-(.012-h1)*14.-(.035-h2)*5.,.35,1.);
+ vec3 L1=normalize(vec3(.5,.75,.65)), L2=normalize(vec3(-.7,.15,.45));
+ float nl=dot(n,L1), w1=max((nl+.3)/1.3,0.), w2=max((dot(n,L2)+.3)/1.3,0.);
+ float nv=max(dot(n,V),0.); fr=pow(1.-nv,3.);
+ vec3 H=normalize(L1+V); float sp=pow(max(dot(n,H),0.),40.);
+ vec3 c;
+ if(fmode<.5){ vec3 al=vec3(1.,.72,.28);
+  c=al*(.12+.95*w1)*ao+al*vec3(.45,.55,1.)*.22*w2*ao+vec3(1.,.88,.55)*sp*.8*ao+vec3(1.,.82,.45)*fr*.6; }
+ else if(fmode<1.5){ vec3 al=vec3(.88,.63,.5);
+  float sss=smoothstep(-.35,.1,nl)*(1.-smoothstep(.1,.6,nl));
+  c=al*(.1+.86*w1)*ao+vec3(.8,.22,.12)*sss*.2*ao+al*vec3(.5,.62,1.)*.2*w2*ao+vec3(1.)*sp*.13*ao+vec3(1.,.84,.58)*fr*.42; }
+ else { c=vec3(1.,.86,.5)*(.05+1.15*fr)+vec3(1.,.8,.45)*sp*.3; }
+ return c; }
+void main(){
+ vec3 ro=cameraPosition-off, rd=normalize(vW-cameraPosition);
+ vec3 iv=1./rd, t0=(-B-ro)*iv, t1=(B-ro)*iv, mn=min(t0,t1), mx=max(t0,t1);
+ float tn=max(max(max(mn.x,mn.y),mn.z),0.), tf=min(min(mx.x,mx.y),mx.z);
+ if(tf<=tn) discard;
+ float t=tn; vec3 acc=vec3(0.); float ha=0.; vec3 hc=vec3(0.);
+ for(int i=0;i<190;i++){
+  if(t>tf) break;
+  vec3 p=ro+rd*t; float s=sdfW(p);
+  if(s<.0012&&figOn>.5){ float fr; hc=shade(p,rd,fr); ha=fmode>1.5?fig*(.18+.75*fr):fig; break; }
+  float dt=clamp(abs(s)*.6,.005,.028);
+  if(!(p.x>cutc&&p.z>cutc)){
+   vec3 g=vec3(0.);
+   for(int k=0;k<6;k++){
+    if(on[k]<.001) continue;
+    float w=.006+of[k]*.06; float e=(s-of[k])/w; float f=exp(-e*e);
+    if(k==5){ f=0.; for(int j=0;j<4;j++){ float e2=(s-(of[5]-.05+.033*float(j)))/.008; f+=exp(-e2*e2)*.65; } }
+    vec3 c=cl[k];
+    if(k==1) c=.55+.45*cos(6.2832*(p.y*.55+atan(p.x,p.z)*.08+vec3(0.,.33,.67)+time*.03));
+    if(k==3) c*=.75+.5*sin(p.y*9.+p.x*7.+time*.4);
+    if(k==4) c*=.65+.9*step(fract(p.y*28.),.14);
+    float fill=(s>0.&&s<of[k]&&k>0)?.012:0.;
+    g+=c*on[k]*(f+fill);
+   }
+   acc+=g*dt*dens;
+  }
+  t+=dt;
+ }
+ gl_FragColor=vec4(acc*bright*(1.-ha)+hc*ha,ha);
+}`;
+const B = new T.Vector3(.95, 1.32, .66);
+const auraOn = Array(6).fill(1);
+const vm = new T.ShaderMaterial({
+  uniforms:{B:{value:B}, off:{value:new T.Vector3()}, brf:{value:0}, time:{value:0}, cutc:{value:2}, bright:{value:1}, fig:{value:.97}, dens:{value:1.15}, fmode:{value:1}, figOn:{value:1},
+    on:{value:auraOn.slice()}, cl:{value:AURA.slice(0,6).map(a=>new T.Color(a.col))}, of:{value:AURA.slice(0,6).map(a=>a.off)}},
+  vertexShader:VVS, fragmentShader:VFS, transparent:true, depthWrite:false, depthTest:false, side:T.BackSide,
+  blending:T.CustomBlending, blendSrc:T.OneFactor, blendDst:T.OneMinusSrcAlphaFactor});
+const vol = new T.Mesh(new T.BoxGeometry(B.x*2, B.y*2, B.z*2), vm);
+vol.renderOrder = 10; vol.frustumCulled = false; scene.add(vol);
+
+/* =====================================================================
+   SHARED MATERIAL HELPERS
+   ===================================================================== */
+function glowMat(col, o={}){
+  const m = new T.ShaderMaterial({
+    uniforms:{col:{value:new T.Color(col)}, rimP:{value:o.rim??2.5}, fill:{value:o.fill??.02}, op:{value:o.op??.6}, rb:{value:o.rainbow?1:0}, neb:{value:o.nebula?1:0}, time:{value:0}},
+    vertexShader:`varying vec3 vW; varying vec3 vN; varying vec3 vP; void main(){ vP=position; vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vN=normalize(mat3(modelMatrix)*normal); gl_Position=projectionMatrix*viewMatrix*w; }`,
+    fragmentShader:`uniform vec3 col; uniform float rimP,fill,op,rb,neb,time; varying vec3 vW; varying vec3 vN; varying vec3 vP;
+     ${NOISE}
+     void main(){ vec3 V=normalize(cameraPosition-vW); float nv=abs(dot(normalize(vN),V)); float rim=pow(1.-nv,rimP);
+      vec3 c=col; float a=op*(fill+rim);
+      if(rb>.5){ float h=pow(1.-nv,.8)*1.25; c=mix(vec3(1.),.55+.45*cos(6.2832*(h+vec3(0.,.33,.67))),smoothstep(.35,.7,1.-nv)); a=op*(fill+.9*pow(1.-nv,1.4)); }
+      if(neb>.5){ vec3 q=normalize(vP)*2.6; float n=fbm(q+vec3(time*.02,0.,0.)); float n2=fbm(q*2.2-vec3(0.,time*.03,0.));
+       c=mix(vec3(.3,.08,.6),vec3(.15,.45,1.),n)+vec3(1.,.35,.75)*pow(n2,3.)*1.6; a=op*(.03+.95*pow(1.-nv,1.6))*(.25+1.2*n*n); }
+      gl_FragColor=vec4(c,a); }`,
+    transparent:true, depthWrite:false, blending:T.AdditiveBlending, side:T.DoubleSide});
+  TM.push(m); return m;
+}
+function beamMat(col, o={}){
+  const m = new T.ShaderMaterial({
+    uniforms:{col:{value:new T.Color(col)}, op:{value:o.op??.6}, hh:{value:o.hh??5}, y0:{value:o.y0??0}, time:{value:0}, streak:{value:o.streak??0}, fadeUp:{value:o.fadeUp?1:0}},
+    vertexShader:`varying vec3 vW; varying vec3 vN; varying vec3 vP; void main(){ vP=position; vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vN=normalize(mat3(modelMatrix)*vec3(normal.x,0.,normal.z)); gl_Position=projectionMatrix*viewMatrix*w; }`,
+    fragmentShader:`uniform vec3 col; uniform float op,hh,y0,time,streak,fadeUp; varying vec3 vW; varying vec3 vN; varying vec3 vP;
+     void main(){ vec3 V=normalize(cameraPosition-vW); float nv=abs(dot(normalize(vN),V));
+      float y=(vP.y-y0)/hh; float end=fadeUp>.5?(1.-smoothstep(.2,1.,(y+1.)*.5)):(1.-smoothstep(.7,1.,abs(y)));
+      float s=1.+streak*.8*pow(.5+.5*sin(vP.y*5.+time*2.5+atan(vP.x,vP.z)*3.),6.);
+      gl_FragColor=vec4(col,op*pow(nv,1.6)*end*s); }`,
+    transparent:true, depthWrite:false, blending:T.AdditiveBlending, side:T.DoubleSide});
+  TM.push(m); return m;
+}
+function lineMat(col, o={}){
+  const m = new T.ShaderMaterial({
+    uniforms:{col:{value:new T.Color(col)}, op:{value:o.op??.8}, time:{value:0}, sp:{value:o.sp??2}, fq:{value:o.fq??30}, base:{value:o.base??.35}, sh:{value:o.sh??6}, fade:{value:o.fade??0}, flow:{value:1}},
+    vertexShader:`attribute float s; varying float vs; void main(){ vs=s; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+    fragmentShader:`uniform vec3 col; uniform float op,time,sp,fq,base,sh,fade,flow; varying float vs;
+     void main(){ float f=base+(1.-base)*pow(.5+.5*sin(vs*fq-time*sp*flow),sh); gl_FragColor=vec4(col,op*f*mix(1.,1.-vs,fade)); }`,
+    transparent:true, depthWrite:false, blending:T.AdditiveBlending, depthTest:o.depthTest??true});
+  TM.push(m); return m;
+}
+/* polylines: array of arrays of [x,y,z]; s runs 0..1 along each line */
+function polyGeo(lines){
+  const P = [], Sv = [];
+  for(const L of lines){ for(let i=0;i<L.length-1;i++){ P.push(...L[i], ...L[i+1]); Sv.push(i/(L.length-1), (i+1)/(L.length-1)); } }
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.Float32BufferAttribute(P,3)); g.setAttribute('s', new T.Float32BufferAttribute(Sv,1));
+  return g;
+}
+const segs = (geo, mat, ro=6) => { const l = new T.LineSegments(geo, mat); l.renderOrder = ro; l.frustumCulled = false; return l; };
+function circle(r, n=160, plane='xz', y=0){ const L=[]; for(let i=0;i<=n;i++){ const a=i/n*Math.PI*2, c=Math.cos(a)*r, s=Math.sin(a)*r; L.push(plane==='xz'?[c,y,s]:[c,s,y]); } return L; }
+function riser(pts, o){
+  const N = pts.length, P = new Float32Array(N*3), Sd = new Float32Array(N);
+  pts.forEach((p,i) => { P[i*3]=p[0]; P[i*3+1]=p[1]; P[i*3+2]=p[2]; Sd[i]=Math.random(); });
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.BufferAttribute(P,3)); g.setAttribute('seed', new T.BufferAttribute(Sd,1));
+  const m = new T.ShaderMaterial({
+    uniforms:{time:{value:0}, h:{value:o.h}, sp:{value:o.sp??.6}, sz:{value:o.sz}, ws:{value:1}, pr:{value:1}, c1:{value:new T.Color(o.c1)}, c2:{value:new T.Color(o.c2)}, op:{value:o.op??1}, jit:{value:o.jit??.02}},
+    vertexShader:`attribute float seed; uniform float time,h,sp,sz,ws,pr,jit; varying float vu;
+     void main(){ float u=fract(time*sp*(.6+.8*seed)+seed*13.7); vu=u;
+      vec3 p=position+vec3(sin(time*2.3+seed*50.)*jit*u, u*h, cos(time*1.9+seed*31.)*jit*u);
+      vec4 mv=modelViewMatrix*vec4(p,1.); gl_PointSize=max(1.,sz*ws*pr*(1.-u*.55)*(300./-mv.z)); gl_Position=projectionMatrix*mv; }`,
+    fragmentShader:`uniform vec3 c1,c2; uniform float op; varying float vu;
+     void main(){ float r=length(gl_PointCoord-.5); if(r>.5) discard; float a=1.-r*2.; a*=a; gl_FragColor=vec4(mix(c1,c2,vu),a*op*(1.-vu)*smoothstep(0.,.08,vu)); }`,
+    transparent:true, depthWrite:false, blending:o.normal?T.NormalBlending:T.AdditiveBlending});
+  TM.push(m); PRM.push(m);
+  const pt = new T.Points(g, m); pt.frustumCulled = false; pt.renderOrder = o.ro ?? 16; return pt;
+}
+/* text drawn on a canvas, with glow */
+function textTex(txt, o={}){
+  const px = o.px ?? 110, fam = o.font ?? '"Frank Ruhl Libre", serif', lines = String(txt).split('\n');
+  const c = document.createElement('canvas'), x = c.getContext('2d');
+  x.font = `700 ${px}px ${fam}`;
+  const pad = Math.round(px*.35), w = Math.ceil(Math.max(...lines.map(l=>x.measureText(l).width)))+pad*2, lh = px*1.18, h = Math.ceil(lh*lines.length)+pad*2;
+  c.width = w; c.height = h;
+  if(o.bg){ x.fillStyle = o.bg; x.fillRect(0,0,w,h); }
+  x.font = `700 ${px}px ${fam}`; x.direction = 'rtl'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  lines.forEach((l,i) => {
+    const y = pad + lh*(i+.5);
+    if(o.outline){ x.lineJoin = 'round'; x.shadowColor = 'rgba(0,0,0,.9)'; x.shadowBlur = px*.25; x.strokeStyle = 'rgba(6,5,22,.92)'; x.lineWidth = px*.2; x.strokeText(l, w/2, y); x.shadowBlur = 0; }
+    x.shadowColor = o.glow ?? '#ffb000'; x.shadowBlur = px*(o.outline ? .22 : .35); x.fillStyle = o.color ?? '#ffe7a0'; x.fillText(l, w/2, y);
+    x.shadowBlur = px*.1; x.fillText(l, w/2, y);
+  });
+  const t = new T.CanvasTexture(c); t.anisotropy = 4; return {t, asp:w/h};
+}
+function squareTex(txt, o={}){
+  const N = 512, c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = N;
+  x.fillStyle = o.bg ?? 'rgba(255,190,60,0)'; x.fillRect(0,0,N,N);
+  x.strokeStyle = 'rgba(255,214,90,0.55)'; x.lineWidth = 6; x.strokeRect(14,14,N-28,N-28);
+  let px = 150; x.direction = 'rtl'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  do { x.font = `700 ${px}px "Frank Ruhl Libre", serif`; px -= 6; } while(x.measureText(txt).width > N*.72 && px > 30);
+  x.lineJoin = 'round'; x.strokeStyle = 'rgba(6,5,22,.9)'; x.lineWidth = Math.max(10, px*.16); x.strokeText(txt, N/2, N/2);
+  x.shadowColor = o.glow ?? '#ffae00'; x.shadowBlur = 22; x.fillStyle = o.color ?? '#fff3c4'; x.fillText(txt, N/2, N/2);
+  x.shadowBlur = 6; x.fillText(txt, N/2, N/2);
+  const t = new T.CanvasTexture(c); t.anisotropy = 4; return t;
+}
+function textSprite(txt, height, o={}){
+  const {t, asp} = textTex(txt, o);
+  const m = new T.SpriteMaterial({map:t, transparent:true, depthWrite:false, depthTest:false, blending:o.outline ? T.NormalBlending : T.AdditiveBlending, opacity:o.op??1});
+  const s = new T.Sprite(m); s.scale.set(height*asp, height, 1); s.renderOrder = 30; return s;
+}
+function billboard(){ const g = new T.Group(); BBS.push(g); return g; }
+
+/* =====================================================================
+   VORTEX — a straight light column of 12 longitudinal tubes; light flows in a spiral, top to bottom
+   ===================================================================== */
+const H = 77*EGGY*1.35;
+const VXV = `uniform float H; varying float vy; varying vec3 vN; varying vec3 vW;
+float rad(float y){ return .016+.0036*abs(y); }
+void main(){ vec3 p=position; float y=p.y*H; vy=y; p.xz*=rad(y); p.y=y;
+ vN=normalize(vec3(normal.x,0.,normal.z)); vec4 w=modelMatrix*vec4(p,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`;
+const VXF = `uniform float time,flow,H,hi; varying float vy; varying vec3 vN; varying vec3 vW;
+void main(){ vec3 V=normalize(cameraPosition-vW); float nv=abs(dot(vN,V));
+ float s=sign(vy)*log(1.+abs(vy)*3.);
+ float f=.55+.6*flow*pow(.5+.5*sin(s*9.+time*2.4),6.);
+ float end=1.-smoothstep(.82,1.,abs(vy)/H);
+ gl_FragColor=vec4(vec3(1.,.93,.66),pow(nv,1.4)*f*end*.85*hi); }`;
+const vxm = new T.ShaderMaterial({uniforms:{H:{value:H}, time:{value:0}, flow:{value:1}, hi:{value:1}},
+  vertexShader:VXV, fragmentShader:VXF, transparent:true, depthWrite:false, depthTest:false, blending:T.AdditiveBlending});
+const vcol = new T.Mesh(new T.CylinderGeometry(1,1,2,28,600,true), vxm);
+vcol.renderOrder = 8; vcol.frustumCulled = false; scene.add(vcol);
+const tubeN = 12, seg = 700, tp = [], tk = [];
+for(let k=0;k<tubeN;k++){
+  let prev = null;
+  const an = k/tubeN*Math.PI*2;
+  for(let j=0;j<=seg;j++){
+    const u = j/seg*2-1, y = Math.sign(u)*Math.pow(Math.abs(u),2.4)*H;
+    const r = (.016+.0036*Math.abs(y))*1.9;
+    const pt = [Math.cos(an)*r, y, Math.sin(an)*r];
+    if(prev){ tp.push(...prev, ...pt); tk.push(k,k); }
+    prev = pt;
+  }
+}
+const tg = new T.BufferGeometry();
+tg.setAttribute('position', new T.Float32BufferAttribute(tp,3)); tg.setAttribute('tk', new T.Float32BufferAttribute(tk,1));
+const tlm = new T.ShaderMaterial({uniforms:{time:{value:0}, flow:{value:1}, hi:{value:1}, H:{value:H}},
+  vertexShader:`attribute float tk; varying float vy; varying float vk; void main(){ vy=position.y; vk=tk; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader:`uniform float time,flow,hi,H; varying float vy; varying float vk;
+   void main(){ float s=sign(vy)*log(1.+abs(vy)*3.);
+    float f=.3+.95*flow*pow(.5+.5*sin(s*14.+time*3.+vk*.5236),8.);
+    gl_FragColor=vec4(vec3(1.,.85,.4),f*.55*hi*(1.-smoothstep(.85,1.,abs(vy)/H))); }`,
+  transparent:true, depthWrite:false, depthTest:false, blending:T.AdditiveBlending});
+const tubes = new T.LineSegments(tg, tlm); tubes.renderOrder = 9; tubes.frustumCulled = false; scene.add(tubes);
+
+/* light flowing down the vortex in a spiral, from the upper crown to the lower crown */
+const SPN = 360, spA = new Float32Array(SPN*3);
+for(let i=0;i<SPN;i++){ spA[i*3] = i/SPN + Math.random()*.003; spA[i*3+1] = (i%3)/3*Math.PI*2; spA[i*3+2] = .55+.45*Math.random(); }
+const spG = new T.BufferGeometry(); spG.setAttribute('position', new T.Float32BufferAttribute(spA,3));
+const spM = new T.ShaderMaterial({uniforms:{time:{value:0}, hi:{value:1}, ps:{value:500}, Y:{value:1.03}},
+  vertexShader:`uniform float time,ps,Y; varying float va;
+   void main(){ float u=fract(position.x+time*.075); float y=Y*(1.-2.*u);
+    float r=(.016+.0036*abs(y))*1.7; float a=position.y+y*9.+time*1.6;
+    vec4 mv=modelViewMatrix*vec4(cos(a)*r,y,sin(a)*r,1.);
+    va=position.z*smoothstep(0.,.05,u)*smoothstep(1.,.95,u);
+    gl_PointSize=clamp(.016*ps/-mv.z,1.,14.); gl_Position=projectionMatrix*mv; }`,
+  fragmentShader:`uniform float hi; varying float va; void main(){ float r=length(gl_PointCoord-.5); if(r>.5) discard; gl_FragColor=vec4(1.,.92,.62,exp(-r*r*16.)*va*hi); }`,
+  transparent:true, depthWrite:false, depthTest:false, blending:T.AdditiveBlending});
+const spiral = new T.Points(spG, spM); spiral.renderOrder = 22; spiral.frustumCulled = false; scene.add(spiral);
+
+/* chakras 1–7 + the anchor point at the centre of the first field */
+const chg = new T.BufferGeometry();
+chg.setAttribute('position', new T.Float32BufferAttribute(CHAKRAS.flatMap(c=>[0,c[2],0]).concat([0,0,0]),3));
+chg.setAttribute('color', new T.Float32BufferAttribute(CHAKRAS.flatMap(c=>new T.Color(c[1]).toArray()).concat([1,1,1]),3));
+chg.setAttribute('sz', new T.Float32BufferAttribute(CHAKRAS.map(()=>1).concat([.55]),1));
+chg.setAttribute('pk', new T.Float32BufferAttribute([4,6,10,12,16,2,20,0],1));
+const chm = new T.ShaderMaterial({uniforms:{sz:{value:.16}, time:{value:0}, hi:{value:1}, pr:{value:1}},
+  vertexShader:`attribute vec3 color; attribute float sz; attribute float pk; uniform float time,pr; varying vec3 vc; varying float vp;
+   void main(){ vc=color; vp=pk; vec4 mv=modelViewMatrix*vec4(position,1.);
+   gl_PointSize=min(.12*sz*pr*(1.+.15*sin(time*2.+position.y*9.))*(300./-mv.z),28.*pr); gl_Position=projectionMatrix*mv; }`,
+  fragmentShader:`uniform float hi,time; varying vec3 vc; varying float vp; void main(){ vec2 d=gl_PointCoord-.5; float r=length(d); if(r>.5) discard;
+   float a=exp(-r*r*22.)+exp(-r*r*140.);
+   if(vp>.5){ float an=atan(d.y,d.x)+time*(.7+vp*.015)*(mod(vp,4.)<2.?-1.:1.);
+    a+=pow(.5+.5*cos(an*vp),2.)*smoothstep(.5,.17,r)*smoothstep(.05,.19,r)*.75; }
+   gl_FragColor=vec4(mix(vc,vec3(1.),exp(-r*r*200.)),a*hi); }`,
+  transparent:true, depthWrite:false, depthTest:false, blending:T.AdditiveBlending});
+PRM.push(chm); TM.push(chm);
+const chak = new T.Points(chg, chm); chak.renderOrder = 21; chak.frustumCulled = false; scene.add(chak);
+
+/* meridians: 12 channels (6 each side) over the arms and legs into the torso */
+const MER = [
+ [[.38,.737,.055],[.325,.8,.042],[.31,.86,.045],[.283,.98,.04],[.255,1.105,.025],[.232,1.25,.05],[.19,1.38,.06],[.11,1.37,.09]],
+ [[.326,.687,.052],[.318,.79,.04],[.295,.86,.035],[.262,.98,.03],[.24,1.1,.022],[.205,1.25,.022],[.16,1.33,.035],[.08,1.3,.1]],
+ [[.282,.712,.038],[.3,.8,.014],[.3,.86,-.002],[.28,.98,-.03],[.26,1.105,-.05],[.24,1.25,-.06],[.19,1.39,-.05],[.06,1.5,-.045],[.035,1.62,.075]],
+ [[.1,.02,.16],[.11,.05,.06],[.105,.09,.03],[.1,.3,.05],[.1,.49,.076],[.1,.7,.09],[.07,.98,.1],[.08,1.25,.1],[.035,1.6,.095]],
+ [[.09,.015,.1],[.085,.085,-.005],[.07,.3,-.005],[.06,.49,-.005],[.035,.75,0],[.04,.9,.08],[.05,1.1,.1],[.05,1.32,.1]],
+ [[.15,.015,.1],[.12,.03,-.06],[.11,.3,-.075],[.1,.49,-.04],[.095,.7,-.075],[.07,.9,-.11],[.06,1.15,-.1],[.06,1.38,-.1],[.03,1.68,-.08],[.01,1.755,0]]
+];
+const merLines = [];
+for(const sgn of [1,-1]) for(const path of MER){
+  const curve = new T.CatmullRomCurve3(path.map(p => new T.Vector3(p[0]*sgn, p[1]-.88, p[2])));
+  merLines.push(curve.getPoints(90).map(v => [v.x, v.y, v.z]));
+}
+const merMat = lineMat('#8ff0ff', {op:.5, fq:26, sp:2.2, base:.25, sh:5, depthTest:false});
+const meridians = segs(polyGeo(merLines), merMat, 22); scene.add(meridians);
+
+/* =====================================================================
+   FOUNTAIN + SPOKES on the golden egg
+   ===================================================================== */
+const FN = 900, fa = new Float32Array(FN*3);
+for(let i=0;i<FN;i++){ fa[i*3]=Math.random()*Math.PI*2; fa[i*3+1]=Math.random(); fa[i*3+2]=.05+Math.random()*.05; }
+const fg = new T.BufferGeometry(); fg.setAttribute('position', new T.Float32BufferAttribute(fa,3));
+const fm = new T.ShaderMaterial({uniforms:{time:{value:0}, a:{value:.9}, b:{value:.9*EGGY}, cutc:{value:2}, hi:{value:1}, pr:{value:1}},
+ vertexShader:`uniform float time,a,b,cutc,pr; varying float va;
+ void main(){ float ph=position.x, u=fract(position.y+time*position.z); vec3 p;
+  if(u<.78){ float th=u/.78*3.14159; float y=cos(th); float k=1.+${EGG.toFixed(3)}*y; p=vec3(sin(th)*cos(ph)*a*k, y*b, sin(th)*sin(ph)*a*k); va=sin(th)*.6+.4; }
+  else { float v=(u-.78)/.22; p=vec3(cos(ph)*.03,mix(-b,b,v),sin(ph)*.03); va=.5; }
+  bool cut=p.x>cutc*a&&p.z>cutc*a;
+  vec4 mv=modelViewMatrix*vec4(p,1.); gl_PointSize=cut?0.:max(1.5,2.6*pr*(300./-mv.z)*.03); gl_Position=projectionMatrix*mv; }`,
+ fragmentShader:`uniform float hi; varying float va; void main(){ float r=length(gl_PointCoord-.5); if(r>.5) discard; gl_FragColor=vec4(1.,.86,.45,(1.-r*2.)*va*.4*hi); }`,
+ transparent:true, depthWrite:false, blending:T.AdditiveBlending});
+PRM.push(fm);
+const fountain = new T.Points(fg, fm); fountain.renderOrder = 5; fountain.frustumCulled = false; scene.add(fountain);
+const sp = [], spc = [];
+for(let i=0;i<520;i++){
+  const z = Math.random()*2-1, an = Math.random()*Math.PI*2, rr = Math.sqrt(1-z*z);
+  const d = [rr*Math.cos(an), z, rr*Math.sin(an)], k = 1+EGG*d[1];
+  sp.push(d[0]*.2, d[1]*.2*EGGY, d[2]*.2, d[0]*.98*k, d[1]*.98*EGGY, d[2]*.98*k); spc.push(1,.85,.4, .25,.18,.05);
+}
+const spg = new T.BufferGeometry();
+spg.setAttribute('position', new T.Float32BufferAttribute(sp,3)); spg.setAttribute('color', new T.Float32BufferAttribute(spc,3));
+const spm = new T.LineBasicMaterial({vertexColors:true, transparent:true, opacity:.22, blending:T.AdditiveBlending, depthWrite:false});
+const spokes = new T.LineSegments(spg, spm); spokes.renderOrder = 1; scene.add(spokes);
+
+/* =====================================================================
+   CROWNS OF THE SOUL — upper crown above the head, lower crown under the feet, 12 fibres each
+   ===================================================================== */
+const CY = 1.0, CR = .13;
+let crownFlame = null;
+const CFX = {t:-1};   // crown sequence: fibres light one by one, then the name flares
+const fibMat = new T.ShaderMaterial({
+  uniforms:{col:{value:new T.Color('#8fd8ff')}, op:{value:.55}, time:{value:0}, sp:{value:2.6}, fq:{value:34}, base:{value:.22}, sh:{value:7}, flow:{value:1}, lit:{value:-1}, boost:{value:0}},
+  vertexShader:`attribute float s; attribute float fid; varying float vs; varying float vf; void main(){ vs=s; vf=fid; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader:`uniform vec3 col; uniform float op,time,sp,fq,base,sh,flow,lit,boost; varying float vs; varying float vf;
+   void main(){ float f=base+(1.-base)*pow(.5+.5*sin(vs*fq-time*sp*flow),sh);
+    float on=smoothstep(vs-.12,vs,lit-vf)*boost;
+    gl_FragColor=vec4(mix(col,vec3(.9,.98,1.),on*.7),op*(f+on*1.8)); }`,
+  transparent:true, depthWrite:false, blending:T.AdditiveBlending});
+TM.push(fibMat);
+const crowns = new T.Group(); scene.add(crowns);
+const torus = new T.TorusGeometry(CR, .0065, 10, 120);
+const crownRingMat = glowMat('#9fe8ff', {rim:1.2, fill:.35, op:.9});
+for(const y of [CY, -CY]){ const m = new T.Mesh(torus, crownRingMat); m.rotation.x = Math.PI/2; m.position.y = y; m.renderOrder = 15; crowns.add(m); }
+{
+  const prongs = [];
+  for(let k=0;k<12;k++){ const a = k/12*Math.PI*2, x = Math.cos(a)*CR, z = Math.sin(a)*CR;
+    prongs.push([[x,CY,z],[x*1.12,CY+.055,z*1.12]], [[x,-CY,z],[x*1.12,-CY-.04,z*1.12]]); }
+  crowns.add(segs(polyGeo(prongs), lineMat('#bff4ff', {op:.9, base:1}), 15));
+  // the 12 fibres: from the upper crown, over the first field in a spiral, to the lower crown
+  const fib = [];
+  for(let k=0;k<12;k++){
+    const L = [], a0 = k/12*Math.PI*2;
+    for(let j=0;j<=200;j++){
+      const t = j/200, th = t*Math.PI, ph = a0 + t*Math.PI*.9;
+      const ex = 1.2*Math.sin(th), ey = 1.2*EGGY*.93*Math.cos(th);
+      const w = Math.min(1, t/.16, (1-t)/.16), ws = w*w*(3-2*w);
+      const cr = CR*1.12, cy = t<.5 ? CY+.055 : -CY-.04;
+      const r = cr + (ex-cr)*ws, y = cy + (ey-cy)*ws;
+      L.push([Math.cos(ph)*r, y, Math.sin(ph)*r]);
+    }
+    fib.push(L);
+  }
+  const fgeo = polyGeo(fib), fidA = [];
+  fib.forEach((L,k) => { for(let i=0;i<L.length-1;i++) fidA.push(k,k); });
+  fgeo.setAttribute('fid', new T.Float32BufferAttribute(fidA,1));
+  crowns.add(segs(fgeo, fibMat, 6));
+  // blue–turquoise flames of the crowns
+  const fl = [], fl2 = [];
+  for(let i=0;i<320;i++){ const a = Math.random()*Math.PI*2, r = CR*(.95+Math.random()*.15); fl.push([Math.cos(a)*r, CY, Math.sin(a)*r]); }
+  for(let i=0;i<120;i++){ const a = Math.random()*Math.PI*2, r = CR*(.95+Math.random()*.15); fl2.push([Math.cos(a)*r, -CY, Math.sin(a)*r]); }
+  crownFlame = riser(fl, {h:.13, sp:.7, sz:.022, c1:'#e8fbff', c2:'#1e7bff', jit:.025}); crowns.add(crownFlame);
+  crowns.add(riser(fl2, {h:-.06, sp:.5, sz:.016, c1:'#d8f6ff', c2:'#2a6bff', op:.7}));
+}
+const crownLetters = new T.Group(); crowns.add(crownLetters);
+function setCrownName(name){
+  while(crownLetters.children.length){ const s = crownLetters.children.pop(); s.material.map.dispose(); s.material.dispose(); }
+  const L = [...(name||'').replace(/\s+/g,'')].slice(0,12);
+  const n = L.length; if(!n) return;
+  const step = Math.min(.42, 2.6/Math.max(n,1));
+  L.forEach((ch,i) => {
+    const s = textSprite(ch, .075, {color:'#e6fbff', glow:'#1e90ff', px:120});
+    const a = ((n-1)/2 - i)*step;   // first letter on the right when seen from the front
+    s.position.set(Math.sin(a)*CR*1.25, CY+.1, Math.cos(a)*CR*1.25);
+    crownLetters.add(s);
+  });
+}
+
+/* =====================================================================
+   EARTH — a small globe under the feet, on the axis
+   ===================================================================== */
+const EARTH_Y = -1.2, EARTH_R = .1;
+const earthMat = new T.ShaderMaterial({uniforms:{time:{value:0}},
+  vertexShader:`varying vec3 vN; varying vec3 vP; varying vec3 vW; void main(){ vP=position; vN=normalize(mat3(modelMatrix)*normal); vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
+  fragmentShader:`uniform float time; varying vec3 vN; varying vec3 vP; varying vec3 vW;
+   ${NOISE}
+   void main(){ vec3 n=normalize(vN), p=normalize(vP);
+    float c=cos(time*.12), s=sin(time*.12); vec3 q=vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);
+    float h=fbm(q*2.1+vec3(3.1,1.7,.4));
+    float land=smoothstep(.53,.56,h);
+    vec3 ocean=mix(vec3(.02,.1,.32),vec3(.05,.32,.62),smoothstep(.3,.53,h));
+    vec3 ground=mix(vec3(.13,.38,.13),vec3(.5,.42,.22),smoothstep(.57,.72,h));
+    vec3 col=mix(ocean,ground,land);
+    col=mix(col,vec3(.93,.96,1.),smoothstep(.8,.88,abs(q.y)));
+    float cl=smoothstep(.56,.76,fbm(q*3.4+vec3(time*.03,0.,0.)));
+    col=mix(col,vec3(1.),cl*.65);
+    vec3 V=normalize(cameraPosition-vW); float dif=max(dot(n,normalize(vec3(.5,.6,.7))),0.);
+    float rim=pow(1.-max(dot(n,V),0.),3.);
+    col=col*(.22+.95*dif)+vec3(.35,.62,1.)*rim*.9;
+    gl_FragColor=vec4(col,1.); }`});
+const earth = new T.Group(); earth.position.y = EARTH_Y; scene.add(earth);
+{ const m = new T.Mesh(new T.SphereGeometry(EARTH_R, 64, 40), earthMat); m.renderOrder = 14; earth.add(m);
+  const at = new T.Mesh(new T.SphereGeometry(EARTH_R*1.14, 48, 32), glowMat('#5fa8ff', {rim:2.2, fill:0, op:.9})); at.renderOrder = 15; earth.add(at); }
+TM.push(earthMat);
+
+/* fields of the future / fields of choice: markers beside the outermost envelope */
+const markerBB = billboard(); scene.add(markerBB);
+const markerObjs = MARKERS.map(mk => {
+  const g = new T.Group();
+  const s = new T.Mesh(new T.SphereGeometry(1, 32, 20), glowMat(mk.col, {rim:1.5, fill:.25, op:.85}));
+  const r = new T.Mesh(new T.TorusGeometry(1.7, .06, 8, 80), glowMat(mk.col, {rim:1, fill:.4, op:.7}));
+  g.add(s); g.add(r); markerBB.add(g);
+  return {mk, g, s, r};
+});
+
+/* =====================================================================
+   PROTECTIONS — a separate feature; each one is built the first time it is turned on
+   ===================================================================== */
+const protObjs = {};
+function tetraStar(R){
+  const s = 1/Math.sqrt(3), A = [[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(v=>v.map(c=>c*s*R)), Bv = A.map(v=>v.map(c=>-c));
+  const q = new T.Quaternion().setFromUnitVectors(new T.Vector3(1,1,1).normalize(), new T.Vector3(0,1,0));
+  const rot = v => { const w = new T.Vector3(...v).applyQuaternion(q); return [w.x,w.y,w.z]; };
+  const a = A.map(rot), b = Bv.map(rot), edges = [];
+  for(const P of [a,b]) for(let i=0;i<4;i++) for(let j=i+1;j<4;j++) edges.push([P[i],P[j]]);
+  const faces = new T.BufferGeometry();
+  const F = [];
+  for(const P of [a,b]) for(const [i,j,k] of [[0,1,2],[0,1,3],[0,2,3],[1,2,3]]) F.push(...P[i],...P[j],...P[k]);
+  faces.setAttribute('position', new T.Float32BufferAttribute(F,3)); faces.computeVertexNormals();
+  return {edges, faces, verts:[...a,...b]};
+}
+function gemMat(col){
+  return new T.ShaderMaterial({uniforms:{col:{value:new T.Color(col)}},
+    vertexShader:`varying vec3 vN; varying vec3 vW; void main(){ vN=normalize(mat3(modelMatrix)*normal); vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
+    fragmentShader:`uniform vec3 col; varying vec3 vN; varying vec3 vW; void main(){ vec3 n=normalize(vN), V=normalize(cameraPosition-vW);
+     float d=max(dot(n,normalize(vec3(.4,.8,.5))),0.); float sp=pow(max(dot(reflect(-V,n),normalize(vec3(.4,.8,.5))),0.),24.);
+     gl_FragColor=vec4(col*(.35+.9*d)+vec3(1.)*sp*.9+col*pow(1.-abs(dot(n,V)),2.)*.6,1.); }`,
+    depthTest:false});
+}
+const PB = {
+  avot(){
+    const g = new T.Group();
+    g.add(new T.Mesh(new T.SphereGeometry(1.72, 72, 48), glowMat('#ffffff', {rainbow:1, fill:.03, op:.6})));
+    const L = [];
+    for(let i=0;i<240;i++){ const z=Math.random()*2-1, a=Math.random()*Math.PI*2, r=Math.sqrt(1-z*z), len=1.72*(.55+.45*Math.random());
+      L.push([[0,0,0],[r*Math.cos(a)*len, z*len, r*Math.sin(a)*len]]); }
+    g.add(segs(polyGeo(L), lineMat('#fffaf0', {op:.3, base:1, fade:1}), 6));
+    const bb = billboard();
+    for(let i=0;i<8;i++){ const s = textSprite('יהוה', .42, {color:'#fffaf0', glow:'#ffcf6a', outline:true, px:150}); const a=i/8*Math.PI*2+Math.PI/2; s.position.set(Math.cos(a)*1.98, Math.sin(a)*1.98, 0); bb.add(s); }
+    g.add(bb);
+    const beam = new T.Mesh(new T.CylinderGeometry(.04,.04,18,24,1,true), beamMat('#ffffff', {op:.32, hh:9})); beam.renderOrder = 18; g.add(beam);
+    return g;
+  },
+  amud(){
+    const g = new T.Group();
+    const col = new T.Mesh(new T.CylinderGeometry(.42,.42,20,56,1,true), beamMat('#fff8ea', {op:.5, hh:10, streak:1})); col.renderOrder = 18; g.add(col);
+    const helix = [], rings = [];
+    for(let j=0;j<=1600;j++){ const y=-8+16*j/1600, a=y*6.2; helix.push([Math.cos(a)*.5, y, Math.sin(a)*.5]); }
+    for(let y=-6; y<=6.01; y+=.75) rings.push(circle(.52, 90, 'xz', y));
+    g.add(segs(polyGeo([helix]), lineMat('#ffffff', {op:.75, fq:120, sp:4, base:.4}), 18));
+    g.add(segs(polyGeo(rings), lineMat('#fff2c0', {op:.5, base:1}), 18));
+    g.add(new T.Mesh(new T.SphereGeometry(1.55, 64, 40), glowMat('#ffd84a', {rim:2.2, fill:.035, op:.65})));
+    return g;
+  },
+  chotam(){
+    const g = new T.Group(), bb = billboard();
+    const R0 = 1.66, star = [];
+    for(let i=0;i<=12;i++){ const a = ((i*5)%12)/12*Math.PI*2 + Math.PI/2; star.push([Math.cos(a)*R0, Math.sin(a)*R0, 0]); }
+    bb.add(segs(polyGeo([star, circle(R0, 160, 'xy')]), lineMat('#ffd45a', {op:1, base:.75, fq:20, sp:1.5}), 18));
+    for(let i=0;i<16;i++){ const s = textSprite('יהוה', .26, {color:'#fff6d8', glow:'#ffb000', outline:true, px:150}); const a=i/16*Math.PI*2+Math.PI/2; s.position.set(Math.cos(a)*2.0, Math.sin(a)*2.0, 0); bb.add(s); }
+    const ech = textSprite('אחד', .17, {color:'#fff6d0', glow:'#ffa000'}); ech.position.set(0, .45, .22); bb.add(ech);
+    g.add(bb);
+    g.add(new T.Mesh(new T.SphereGeometry(1.6, 64, 40), glowMat('#ffd84a', {rim:2, fill:.04, op:.6})));
+    const ax = new T.Mesh(new T.CylinderGeometry(.03,.03,12,16,1,true), beamMat('#fff2c0', {op:.9, hh:6})); ax.renderOrder = 18; g.add(ax);
+    return g;
+  },
+  ehye(){
+    const g = new T.Group();
+    g.add(new T.Mesh(new T.SphereGeometry(1.66, 64, 40), glowMat('#ffcf4a', {rim:2.4, fill:.025, op:.5})));
+    const {t} = textTex('אהיה אשר אהיה ✦ ', {px:90, color:'#ffe9a0', glow:'#ff9a00'});
+    t.wrapS = T.RepeatWrapping;
+    const Rr = 1.72, N = 900, turns = 3.2, wd = .07, P = [], U = [], I = [];
+    let len = 0, prev = null;
+    for(let j=0;j<=N;j++){
+      const tt = j/N, th = Math.PI*(.16+.68*tt), ph = tt*turns*Math.PI*2;
+      const c = [Rr*Math.sin(th)*Math.sin(ph), Rr*Math.cos(th), Rr*Math.sin(th)*Math.cos(ph)];
+      if(prev) len += Math.hypot(c[0]-prev[0], c[1]-prev[1], c[2]-prev[2]);
+      prev = c;
+      const dth = [Math.cos(th)*Math.sin(ph), -Math.sin(th), Math.cos(th)*Math.cos(ph)];
+      for(const sgn of [-1, 1]){ P.push(c[0]+dth[0]*wd*sgn, c[1]+dth[1]*wd*sgn, c[2]+dth[2]*wd*sgn); U.push(len/(wd*2*4.6), sgn>0?0:1); }
+      if(j){ const b = (j-1)*2; I.push(b, b+2, b+1, b+1, b+2, b+3); }
+    }
+    const rg = new T.BufferGeometry();
+    rg.setAttribute('position', new T.Float32BufferAttribute(P,3)); rg.setAttribute('uv', new T.Float32BufferAttribute(U,2)); rg.setIndex(I);
+    rg.computeVertexNormals();
+    const nrm0 = new T.Vector3().fromBufferAttribute(rg.attributes.normal, 0), pos0 = new T.Vector3().fromBufferAttribute(rg.attributes.position, 0);
+    if(nrm0.dot(pos0) < 0){ for(let i=0;i<I.length;i+=3){ const x=I[i+1]; I[i+1]=I[i+2]; I[i+2]=x; } rg.setIndex(I); rg.computeVertexNormals(); }
+    const ribbon = new T.Mesh(rg, new T.MeshBasicMaterial({map:t, transparent:true, depthWrite:false, blending:T.AdditiveBlending, side:T.FrontSide}));
+    ribbon.renderOrder = 17; ribbon.userData.spin = .08; g.add(ribbon);
+    const big = textSprite('אהיה\nאשר\nאהיה', .62, {color:'#ffeeb0', glow:'#ff9a00', op:.85}); big.position.set(0, .12, 0); g.add(big);
+    for(const y of [1.95, 2.55, -1.95, -2.55]){ const s = textSprite('אהיה אשר אהיה', .13, {color:'#fff0c0', glow:'#ffa000'}); s.position.set(0, y, 0); g.add(s); }
+    return g;
+  },
+  tachlit(){
+    const g = new T.Group();
+    g.add(new T.Mesh(new T.SphereGeometry(1.95, 72, 48), glowMat('#8a6cff', {nebula:1, op:1})));
+    const pts = [];
+    for(let i=0;i<700;i++){ const z=Math.random()*2-1, a=Math.random()*Math.PI*2, r=Math.sqrt(1-z*z), R0=1.85+Math.random()*.3; pts.push([r*Math.cos(a)*R0, z*R0, r*Math.sin(a)*R0]); }
+    g.add(riser(pts, {h:0, sp:.15, sz:.035, c1:'#ffffff', c2:'#b9c8ff', jit:0, ro:7}));
+    const disk = [], disk2 = [];
+    for(let i=0;i<2200;i++){ const a=Math.random()*Math.PI*2, arm=Math.floor(Math.random()*4), sw=a+Math.sin(a*4+arm)*.12, R0=2.0+.35*Math.pow(Math.random(),1.5);
+      (i%3?disk:disk2).push([Math.cos(sw)*R0, (Math.random()-.5)*.09*(1+(R0-2)*2), Math.sin(sw)*R0]); }
+    const dk = new T.Group(); dk.rotation.z = .22; dk.userData.spin = .03;
+    dk.add(riser(disk, {h:0, sp:.12, sz:.045, c1:'#ffd6f4', c2:'#8f7bff', jit:0, ro:7}));
+    dk.add(riser(disk2, {h:0, sp:.1, sz:.065, c1:'#bfe4ff', c2:'#ff8fd2', jit:0, ro:7}));
+    g.add(dk);
+    const a = textSprite('הבריאה', .2, {color:'#e8dcff', glow:'#8a5cff'}); a.position.set(0, 2.3, 0); g.add(a);
+    const b = textSprite('הבורא', .26, {color:'#fff6e0', glow:'#ffcf6a'}); b.position.set(0, 3.35, 0); g.add(b);
+    return g;
+  },
+  avraham(){
+    const g = new T.Group(), half = 1.28;
+    const face = new T.PlaneGeometry(half*2, half*2);
+    const fmat = new T.ShaderMaterial({uniforms:{map:{value:squareTex('יַהַוַהַ')}, op:{value:.8}},
+      vertexShader:`varying vec2 vUv; varying vec3 vN; varying vec3 vW; void main(){ vUv=uv; vN=normalize(mat3(modelMatrix)*normal); vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
+      fragmentShader:`uniform sampler2D map; uniform float op; varying vec2 vUv; varying vec3 vN; varying vec3 vW;
+       void main(){ float f=smoothstep(.62,.93,dot(normalize(vN),normalize(cameraPosition-vW))); vec4 c=texture2D(map,vUv); gl_FragColor=vec4(c.rgb,c.a*op*f); }`,
+      transparent:true, depthWrite:false, blending:T.NormalBlending, side:T.FrontSide});
+    g.userData.cubes = [];
+    for(const ry of [0, Math.PI/4]){
+      const cube = new T.Group(); cube.rotation.y = ry; cube.userData.r0 = ry; g.userData.cubes.push(cube);
+      const e = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(half*2, half*2, half*2)), new T.LineBasicMaterial({color:'#ffd54a', transparent:true, opacity:.95, blending:T.AdditiveBlending, depthWrite:false}));
+      e.renderOrder = 18; cube.add(e);
+      [[0,0,half,0,0,0],[0,0,-half,0,Math.PI,0],[half,0,0,0,Math.PI/2,0],[-half,0,0,0,-Math.PI/2,0],[0,half,0,-Math.PI/2,0,0],[0,-half,0,Math.PI/2,0,0]].forEach(f => {
+        const m = new T.Mesh(face, fmat); m.position.set(f[0],f[1],f[2]); m.rotation.set(f[3],f[4],f[5]); m.renderOrder = 17; cube.add(m); });
+      g.add(cube);
+    }
+    return g;
+  },
+  eliyahu(){
+    const g = new T.Group(); g.userData.scaleTo = 'yechida';
+    const light = new T.Group(), fire = new T.Group();
+    const A = tetraStar(1), Bt = tetraStar(.88);
+    light.add(segs(polyGeo(A.edges), lineMat('#fff6dc', {op:1, base:.7, fq:10, sp:1.2}), 18));
+    light.add(new T.Mesh(A.faces, glowMat('#fff2c8', {rim:3, fill:.01, op:.25})));
+    fire.add(segs(polyGeo(Bt.edges), lineMat('#ff7a2a', {op:1, base:.6, fq:10, sp:1.6}), 18));
+    fire.add(new T.Mesh(Bt.faces, glowMat('#ff5a1a', {rim:3, fill:.012, op:.3})));
+    fire.rotation.y = Math.PI/3;
+    const fl = [];
+    for(const [p,q] of Bt.edges) for(let i=0;i<70;i++){ const t=Math.random(); fl.push([p[0]+(q[0]-p[0])*t, p[1]+(q[1]-p[1])*t, p[2]+(q[2]-p[2])*t]); }
+    const flames = riser(fl, {h:.12, sp:.8, sz:.018, c1:'#fff0b0', c2:'#ff3a00', jit:.03}); flames.userData.ws = 1; fire.add(flames);
+    light.userData.spin = .05; fire.userData.spin = -.07;
+    g.add(light); g.add(fire);
+    return g;
+  },
+  keter(){
+    const g = new T.Group();
+    g.add(new T.Mesh(new T.SphereGeometry(1.7, 64, 40), glowMat('#ff9a2a', {rim:2, fill:.05, op:.6})));
+    const rings = [];
+    for(let i=0;i<24;i++){ const q = new T.Quaternion().setFromEuler(new T.Euler(1.15, i/24*Math.PI, 0, 'YXZ'));
+      rings.push(circle(1.7, 160, 'xz').map(p => { const v = new T.Vector3(...p).applyQuaternion(q); return [v.x,v.y,v.z]; })); }
+    const rl = segs(polyGeo(rings), lineMat('#ffb347', {op:.5, base:.55, fq:40, sp:1.5}), 7); rl.userData.spin = .04; g.add(rl);
+    const beam = new T.Mesh(new T.CylinderGeometry(.6, .12, 8, 48, 1, true), beamMat('#ffcf5a', {op:.6, hh:4, fadeUp:1, streak:1}));
+    beam.position.y = CY + 4; beam.renderOrder = 18; g.add(beam);
+    const line = new T.Mesh(new T.CylinderGeometry(.012,.012,6,8,1,true), beamMat('#ffd27a', {op:1, hh:3})); line.position.y = -.9-3; line.renderOrder = 18; g.add(line);
+    return g;
+  },
+  card(){
+    const g = new T.Group(), A = tetraStar(1.78);
+    g.add(segs(polyGeo(A.edges), lineMat('#ffffff', {op:1, base:.8, fq:8, sp:1}), 18));
+    g.add(new T.Mesh(A.faces, glowMat('#eef6ff', {rim:3, fill:.015, op:.3})));
+    const bb = billboard();
+    ['#ff3355','#ff9a2a','#ffe14a','#3ddc6a','#36c6ff','#5a5cff','#d36bff'].forEach((c,i) => {
+      const a = Math.PI/2 + (i-3)*.42 + Math.PI; const m = new T.Mesh(new T.OctahedronGeometry(.085), gemMat(c));
+      m.position.set(Math.cos(a)*2.05, Math.sin(a)*2.05*.95, 0); m.scale.y = 1.35; m.renderOrder = 25; m.userData.spin = .6; bb.add(m); });
+    const fire = [], smoke = [];
+    for(let i=0;i<420;i++) fire.push([-1.55-Math.random()*.35, -1.2+Math.random()*1.7, (Math.random()-.5)*.3]);
+    for(let i=0;i<220;i++) smoke.push([1.5+Math.random()*.4, -1.1+Math.random()*1.4, (Math.random()-.5)*.3]);
+    bb.add(riser(fire, {h:.45, sp:.6, sz:.05, c1:'#ffe08a', c2:'#ff3000', jit:.06}));
+    bb.add(riser(smoke, {h:.7, sp:.18, sz:.14, c1:'#9aa0b4', c2:'#3a3f52', jit:.12, op:.35, normal:true}));
+    const s = textSprite('יהוה', .36, {color:'#ffffff', glow:'#9fc8ff', outline:true, px:150}); s.position.set(0, 2.1, 0); bb.add(s);
+    g.add(bb);
+    return g;
+  }
+};
+function ensureProt(id){
+  if(!protObjs[id]){ const g = PB[id](); g.visible = false; scene.add(g); protObjs[id] = g; }
+  return protObjs[id];
+}
+
+/* =====================================================================
+   CAMERA ORBIT
+   ===================================================================== */
+const O = {th:.55, ph:1.36, d:3.6, ty:0, tth:.55, tph:1.36, td:24, tty:0};
+const ptrs = new Map(); let pinch0 = 0, mid0 = null, lastInteract = -10, clock = 0, userCam = 0;
+let tap0 = null, lastTap = null, touchDbl = -1e9, lastPtr = 'mouse';
+const TAP_MS = /dbg/.test(location.hash) ? 1e9 : 700;   // the debug hash is for slow software-rendered tests
+cv.addEventListener('pointerdown', e => {
+  cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY}); userCam++; lastPtr = e.pointerType;
+  if(tourI>=0 && !(TOUR[tourI] && TOUR[tourI].intro)){ if(!tourPaused){ tourPaused = true; info(); } }   // touching the model pauses the tour
+  tap0 = ptrs.size===1 ? {x:e.clientX, y:e.clientY, t:e.timeStamp, id:e.pointerId, type:e.pointerType, moved:0} : null;
+});
+cv.addEventListener('pointermove', e => {
+  if(!ptrs.has(e.pointerId)) return;
+  const p = ptrs.get(e.pointerId), dx = e.clientX-p.x, dy = e.clientY-p.y;
+  if(tap0 && tap0.id===e.pointerId) tap0.moved += Math.abs(dx)+Math.abs(dy);
+  p.x = e.clientX; p.y = e.clientY; lastInteract = clock;
+  if(ptrs.size===1){ O.tth -= dx*.006; O.tph = Math.min(3.05, Math.max(.09, O.tph - dy*.006)); }
+  else if(ptrs.size===2){
+    const [a,b] = [...ptrs.values()], d = Math.hypot(a.x-b.x, a.y-b.y), my = (a.y+b.y)/2;
+    if(pinch0) zoom(pinch0/d); pinch0 = d;
+    // two fingers moving together slide the model up or down (touch only)
+    if(mid0!=null && e.pointerType!=='mouse'){ const lim = Math.max(1.3, O.d*.3); O.tty = Math.min(lim, Math.max(-lim, O.tty + (my-mid0)*O.d*.0013)); }
+    mid0 = my;
+  }
+});
+const up = e => {
+  const tap = e.type==='pointerup' && tap0 && tap0.id===e.pointerId && tap0.moved < 10 && e.timeStamp-tap0.t < TAP_MS && ptrs.size===1;
+  ptrs.delete(e.pointerId); if(ptrs.size<2){ pinch0 = 0; mid0 = null; }
+  if(tap) onTap(e.clientX, e.clientY, tap0.type, e.timeStamp);
+  if(!ptrs.size) tap0 = null;
+};
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+cv.addEventListener('pointermove', e => { if(e.pointerType!=='mouse' || ptrs.size) return; const r = cv.getBoundingClientRect(); cv.style.cursor = labelAt(e.clientX-r.left, e.clientY-r.top) ? 'pointer' : ''; }, {passive:true});
+cv.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(e.deltaY*.0012)); lastInteract = clock; stopTour(); userCam++; }, {passive:false});
+cv.addEventListener('dblclick', () => { if(lastPtr!=='mouse') return; view('all'); });
+cv.addEventListener('keydown', e => {
+  const k = e.key; let used = true;
+  if(k==='ArrowLeft') O.tth += .2; else if(k==='ArrowRight') O.tth -= .2;
+  else if(k==='ArrowUp') O.tph = Math.max(.09, O.tph-.12); else if(k==='ArrowDown') O.tph = Math.min(3.05, O.tph+.12);
+  else if(k==='+' || k==='=') zoom(.8); else if(k==='-' || k==='_') zoom(1.25);
+  else if(k==='Home') view('all');
+  else if(k==='PageDown' && S.sel) stepSel(1); else if(k==='PageUp' && S.sel) stepSel(-1);
+  else if(k==='Enter' && S.sel && compact && !U.info) openInfo('half');
+  else used = false;
+  if(used){ e.preventDefault(); stopTour(); userCam++; lastInteract = clock; if(S.auto && k.startsWith('Arrow')){ S.auto = false; sync(); } }
+});
+// a short text version of what the model shows, for screen readers
+function describe(){
+  const d = $('cvDesc'); if(!d) return;
+  const shown = TIERS.filter(t => !S.hide[t.id].every(Boolean)).map(t => t.name).join(', ');
+  d.textContent = (S.sel ? 'נבחר: ' + selLabel(S.sel)[0] + '. ' : '') + 'מוצגים: ' + shown + '. מקשי החיצים מסובבים את המודל, פלוס ומינוס מקרבים ומרחיקים, ומקשי Page Up ו-Page Down עוברים בין גופים.';
+}
+const buzz = () => { try{ if(navigator.vibrate) navigator.vibrate(8); }catch(e){} };
+// a touch tap: a label chip selects its layer; two quick taps reset the view (mouse clicks keep the desktop behaviour)
+function onTap(x, y, type, ts){
+  if(type==='mouse'){ const r = cv.getBoundingClientRect(), hit = labelAt(x-r.left, y-r.top); if(hit){ stopTour(); select(hit, true); } return; }
+  if(isPres()){ const b = $('presExit'); b.classList.add('show'); clearTimeout(onTap.k); onTap.k = setTimeout(() => b.classList.remove('show'), 2800); return; }
+  const r = cv.getBoundingClientRect(), px = x-r.left, py = y-r.top, now = ts ?? performance.now();
+  const hit = labelAt(px, py);
+  if(hit){ lastTap = null; buzz(); stopTour(); select(hit, true); return; }
+  if(sheetMode && (ctlSheet.det==='half' || ctlSheet.det==='full')){ lastTap = null; ctlSheet.set('peek'); return; }
+  if(lastTap && now-lastTap.t < 380 && Math.hypot(px-lastTap.x, py-lastTap.y) < 44){ lastTap = null; touchDbl = now; if(S.sel){ userCam++; frameSel(S.sel); } else view('all'); return; }
+  lastTap = {x:px, y:py, t:now};
+}
+function zoom(f){ O.td = Math.min(700, Math.max(.9, O.td*f)); }
+function fly(th, ph, d, ty){ if(th!=null){ const tw = Math.PI*2; O.tth = O.th + ((((th-O.th)%tw)+tw*1.5)%tw - tw/2); } if(ph!=null) O.tph = ph; if(d!=null) O.td = d; O.tty = ty ?? 0; }
+const sepR = a => a<1.2 ? a : 1.2*Math.pow(a/1.2, S.sep);
+function tierOuter(id){ const t = TIERS.find(x=>x.id===id); return sepR(t.r[t.r.length-1]); }
+function fitR(a, wide=1){ const tn = Math.tan(20*Math.PI/180), v = visRect(), asp = v.w/Math.max(1,v.h);
+  return Math.max(a*EGGY*1.06/(tn*.9), a*1.06*wide/(tn*.92*asp)); }
+const fitD = id => fitR(tierOuter(id), id==='elohut' ? 1.35 : 1);
+function view(v){
+  stopTour(); userCam++;
+  if(v==='front'){ fly(0, Math.PI/2, null, O.tty); S.auto = false; }
+  else if(v==='q34'){ fly(.75, 1.25, null, O.tty); S.auto = false; }
+  else if(v==='side'){ fly(Math.PI/2, Math.PI/2, null, O.tty); S.auto = false; }
+  else if(v==='top'){ fly(null, .12, null, 0); S.auto = false; }
+  else if(v==='body'){ const vr = visRect(), asp = vr.w/Math.max(1,vr.h); fly(.3, 1.48, Math.max(2.55, 1.0/(Math.tan(20*Math.PI/180)*Math.min(1,asp*1.8))), .02); S.auto = false; }
+  else if(v==='hila'){ fly(.4, 1.45, fitD('hila')); }
+  else { fly(.55, 1.36, fitD('elohut')); S.auto = true; }
+  sync(); save();
+}
+
+/* =====================================================================
+   LABELS
+   ===================================================================== */
+function mkLab(text, c, chip){ const el = document.createElement('div'); el.className = 'lab'+(chip?' chip':''); el.style.setProperty('--c', c);
+  el.innerHTML = '<i></i><em></em><span></span>'; el.querySelector('span').textContent = text; labRoot.appendChild(el); return {el, w:0}; }
+const tierLabs = TIERS.map(t => Object.assign(mkLab(t.name+' · '+t.count, t.col), {t}));
+const markerLabs = markerObjs.map(o => { const L = Object.assign(mkLab(o.mk.name, o.mk.col), {o}); if(o.mk.side>0) L.el.classList.add('flip'); return L; });
+const AURA_SHORT = ['פיזי','רגשי','מנטלי','יחסים','רצון','מתאם','נפש'];
+const auraLabs = AURA.map((a,i) => { const L = Object.assign(mkLab((i+1)+' · '+AURA_SHORT[i], a.col, 1), {i}); L.el.classList.add('flip','ld'); return L; });
+tierLabs.forEach(L => L.el.classList.add('ld'));
+// leader lines from ladder labels to the layer they name
+const SVGNS = 'http://www.w3.org/2000/svg', leadSvg = document.createElementNS(SVGNS, 'svg');
+leadSvg.setAttribute('id', 'leaders'); leadSvg.setAttribute('aria-hidden', 'true'); labRoot.prepend(leadSvg);
+[...tierLabs, ...auraLabs].forEach(L => {
+  const c = getComputedStyle(L.el).getPropertyValue('--c') || L.el.style.getPropertyValue('--c');
+  L.ln = document.createElementNS(SVGNS, 'line'); L.dot = document.createElementNS(SVGNS, 'circle');
+  L.ln.setAttribute('stroke', L.el.style.getPropertyValue('--c')); L.ln.setAttribute('stroke-width', '1.3'); L.ln.setAttribute('opacity', '0');
+  L.dot.setAttribute('fill', L.el.style.getPropertyValue('--c')); L.dot.setAttribute('r', '3'); L.dot.setAttribute('opacity', '0');
+  leadSvg.append(L.ln, L.dot);
+});
+const vxLab = mkLab('ורטקס', '#fff3c4');
+const vxParts = [['הוורטקס העליון · מעל הגוף', 1.5], ['הוורטקס המרכזי · בתוך הגוף', .3], ['הוורטקס התחתון · מתחת לגוף', -1.5]].map(([n,y]) => Object.assign(mkLab(n, '#fff3c4'), {y}));
+const crownLabs = [['הכתר העליון', CY+.06], ['הכתר התחתון', -CY-.05]].map(([n,y]) => Object.assign(mkLab(n, '#7fd8ff'), {y}));
+const earthLab = mkLab('כדור הארץ', '#6fb6ff');
+// what a tap on each label selects
+const TAPLABS = [...crownLabs.map(L => [L, {t:'crowns'}]), ...auraLabs.map(L => [L, {t:'hila', b:L.i}]), ...vxParts.map(L => [L, {t:'vortex'}]),
+  [vxLab, {t:'vortex'}], ...markerLabs.map(L => [L, {t:L.o.mk.id}]), ...tierLabs.map(L => [L, {t:L.t.id}])];
+function labelAt(px, py){
+  let best = null, bd = 1e9;
+  for(const [L, sel] of TAPLABS){
+    if(!L.on || !L.w) continue;
+    if(px > L.x0-12 && px < L.x0+L.w+12 && py > L.y0-12 && py < L.y0+36){
+      const d = Math.hypot(px-(L.x0+L.w/2), py-(L.y0+12)); if(d < bd){ bd = d; best = sel; } }
+  }
+  return best ? {...best} : null;
+}
+
+const tmp = new T.Vector3(), cR = new T.Vector3(), cU = new T.Vector3(0,1,0), o2 = new T.Vector3();
+function scr(v){ tmp.copy(v).project(cam); return [(tmp.x*.5+.5)*cv.clientWidth, (-tmp.y*.5+.5)*cv.clientHeight, tmp.z]; }
+function placeLabels(){
+  const W = cv.clientWidth, Hh = cv.clientHeight - VV.b, placed = [], show = S.labels;
+  if(EX.f > .3){
+    const off = L => { L.el.style.opacity = 0; L.on = false; if(L.ln){ L.ln.setAttribute('opacity', 0); L.dot.setAttribute('opacity', 0); } };
+    [...crownLabs, earthLab, ...auraLabs, ...vxParts, vxLab, ...markerLabs].forEach(off);
+    const ef = EX.f*EX.f*(3-2*EX.f), exL = exLayout();
+    tierLabs.forEach((L, k) => {
+      off(L); if(!show || S.hide[L.t.id].every(Boolean)) return;
+      const up = exL[k].y===0 && k%2===1;         // in a single row, every second name goes above its egg so names never collide
+      const q = scr(o2.set(exL[k].x*ef, exL[k].y*ef + (up ? 1.1*EGGY + .2 : -1.1*EGGY - .2), 0)); if(q[2] >= 1) return;
+      if(!L.w) L.w = L.el.offsetWidth || 90;
+      const x = Math.max(4, Math.min(W - L.w - 4, q[0] - L.w/2)), y = q[1];
+      if(q[0] > -30 && q[0] < W + 30 && y > 8 && y < Hh - 8){ L.el.style.transform = `translate(${x.toFixed(1)}px,${(y-12).toFixed(1)}px)`; L.el.style.opacity = 1; L.on = true; L.x0 = x; L.y0 = y-12; }
+    });
+    return;
+  }
+  cR.setFromMatrixColumn(cam.matrixWorld, 0);
+  const c0 = scr(o2.set(0,0,0));
+  const fits = (x,y,w,h) => { for(const r of placed){ if(x<r[0]+r[2]&&x+w>r[0]&&y<r[1]+r[3]&&y+h>r[1]) return false; } placed.push([x,y,w,h]); return true; };
+  if(!sheetMode && QZ.on && !quizEl.hidden){ const ir = quizEl.getBoundingClientRect(), cr = cv.getBoundingClientRect(); placed.push([ir.left-cr.left-6, ir.top-cr.top-6, ir.width+12, ir.height+12]); }
+  if(!sheetMode && !infoEl.hidden && S.sel){ const ir = infoEl.getBoundingClientRect(), cr = cv.getBoundingClientRect();
+    if(ir.width > 0 && ir.left < cr.right && ir.right > cr.left) placed.push([ir.left-cr.left-6, ir.top-cr.top-6, ir.width+12, ir.height+12]); }
+  const put = (L, ok, x, y) => {
+    if(ok && !L.w) L.w = L.el.offsetWidth || 90;
+    const w = L.w, h = 24;
+    if(ok && x>VV.l-10 && x+w<W-VV.r+4 && y>VV.t+8+(sheetMode ? 46 : 0) && y<Hh-8 && fits(x, y-h/2, w, h)){ L.el.style.transform = `translate(${x.toFixed(1)}px,${(y-h/2).toFixed(1)}px)`; L.el.style.opacity = 1; L.on = true; L.x0 = x; L.y0 = y-h/2; }
+    else { L.el.style.opacity = 0; L.on = false; }
+  };
+  const close = O.d < 7.5;
+  // close-range labels first so they win over the big tier labels
+  if(S.crowns) crownLabs.forEach(L => { const s = scr(o2.set(0,L.y,0).addScaledVector(cR, CR*1.4)); put(L, show && close && s[2]<1, s[0]+4, s[1]); });
+  else crownLabs.forEach(L => put(L, false));
+  { const s = scr(o2.set(0,EARTH_Y,0).addScaledVector(cR, EARTH_R*1.4)); put(earthLab, show && S.earth && close && s[2]<1, s[0]+4, s[1]); }
+  const vsel = S.sel && S.sel.t==='vortex';
+  vxParts.forEach(L => { const s = scr(o2.set(0,L.y,0).addScaledVector(cR, .06)); put(L, show && S.vortex && (vsel || O.d<4.2) && s[2]<1, s[0]+4, s[1]); });
+  markerLabs.forEach(L => { L.o.g.getWorldPosition(o2); const s = scr(o2); const ok = show && !S.hide[L.o.mk.id][0] && s[2]<1; if(ok && !L.w) L.w = L.el.offsetWidth || 90; put(L, ok, L.o.mk.side>0 ? s[0]-L.w+4 : s[0]-4, s[1]); });
+  const top = VV.t + 8 + (sheetMode ? 46 : 0), bottom = Hh - 8;
+  // the 7 hila bodies: a ladder on the left, each pointing at its own body at its own height
+  const aura = [];
+  if(show && close) auraLabs.forEach(L => {
+    if(S.hide.hila[L.i]) return;
+    const a = AURA[L.i], y = .62 - L.i*.085;
+    let r;
+    if(a.egg){ const sh = shells.find(s=>s.t.id==='hila'&&s.i===1), A = sh.mesh.scale.x, Bv = sh.mesh.scale.y; r = A*Math.sqrt(Math.max(.05, 1 - (y/Bv)**2)); }
+    else r = .19 + a.off;
+    const s = scr(o2.set(0, y, 0).addScaledVector(cR, -r));
+    if(s[2] < 1 && s[0] > -40 && s[0] < W+40 && s[1] > top-40 && s[1] < bottom+40) aura.push({L, ax:s[0], ay:s[1]});
+  });
+  ladder(aura, -1, W, top, bottom, fits);
+  // the layers: a ladder on the right, each pointing at its outer envelope
+  const tiers = [];
+  if(show) tierLabs.forEach((L, k) => {
+    const t = L.t; if(S.hide[t.id].every(Boolean) || introRev(k) < .6) return;
+    const sh = shells.filter(s=>s.t===t), last = sh[sh.length-1];
+    if(O.d < last.mesh.scale.x*.92 && !(S.sel && S.sel.t===t.id)) return;   // the camera is inside this layer
+    const A = last.mesh.scale.x, Bv = last.mesh.scale.y, th = .5 - k*.045;
+    const s = scr(o2.copy(cR).multiplyScalar(A*Math.cos(th)*(1+EGG*Math.sin(th))).addScaledVector(cU, Bv*Math.sin(th)));
+    const px = Math.hypot(s[0]-c0[0], s[1]-c0[1]);
+    if(s[2] < 1 && px > 3 && s[0] > -20 && s[0] < W+20 && s[1] > top-20 && s[1] < bottom+20) tiers.push({L, ax:Math.min(W-4, s[0]), ay:s[1]});
+  });
+  ladder(tiers, 1, W, top, bottom, fits);
+  [...auraLabs, ...tierLabs].forEach(L => { if(!L.lad){ L.el.style.opacity = 0; L.on = false; L.ln.setAttribute('opacity', 0); L.dot.setAttribute('opacity', 0); } L.lad = false; });
+  const vb = Math.min(H*.6, O.d*.42);
+  const sv = scr(o2.set(0, vb, 0));
+  put(vxLab, show && S.vortex && !close && sv[2]<1, sv[0]-4, sv[1]);
+}
+// stack labels in a column without overlaps; each keeps a leader line to its anchor
+function ladder(items, side, W, top, bottom, fits){
+  if(!items.length) return;
+  for(const it of items){ if(!it.L.w) it.L.w = it.L.el.offsetWidth || 90; }
+  items.sort((a,b) => a.ay - b.ay);
+  const gap = 27; let y = top + 12 - gap;
+  for(const it of items){ it.ly = Math.max(it.ay, y + gap); y = it.ly; }
+  const over = items[items.length-1].ly - (bottom - 12);
+  if(over > 0){ let yy = bottom - 12 + gap; for(let i=items.length-1;i>=0;i--){ items[i].ly = Math.min(items[i].ly - over, yy - gap); yy = items[i].ly; } }
+  for(const it of items){
+    const L = it.L, w = L.w, h = 24;
+    let lx = side > 0 ? it.ax + 18 : it.ax - 18 - w;
+    lx = Math.max(6, Math.min(W - w - 6, lx));
+    let ok = false;
+    for(let tries=0; tries<40 && it.ly <= bottom; tries++){ if(it.ly >= top && fits(lx, it.ly-h/2, w, h)){ ok = true; break; } it.ly += 7; }
+    if(!ok) continue;
+    const nx = items[items.indexOf(it)+1]; if(nx && nx.ly < it.ly + gap) nx.ly = it.ly + gap;
+    L.el.style.transform = `translate(${lx.toFixed(1)}px,${(it.ly-h/2).toFixed(1)}px)`; L.el.style.opacity = 1;
+    L.on = true; L.lad = true; L.x0 = lx; L.y0 = it.ly-h/2;
+    const dx = side > 0 ? lx + 3.5 : lx + w - 3.5, far = Math.hypot(dx-it.ax, it.ly-it.ay) > 14;
+    L.ln.setAttribute('x1', dx.toFixed(1)); L.ln.setAttribute('y1', it.ly.toFixed(1)); L.ln.setAttribute('x2', it.ax.toFixed(1)); L.ln.setAttribute('y2', it.ay.toFixed(1));
+    L.ln.setAttribute('opacity', far ? .7 : 0);
+    L.dot.setAttribute('cx', it.ax.toFixed(1)); L.dot.setAttribute('cy', it.ay.toFixed(1)); L.dot.setAttribute('opacity', far ? .95 : 0);
+  }
+}
+
+/* =====================================================================
+   UI
+   ===================================================================== */
+const tot = TIERS.filter(t=>['hila','ruach','neshama','chaya','yechida','elohit'].includes(t.id));
+$('bar').innerHTML = tot.map(t=>`<b style="--c:${t.col};flex:${t.count}"></b>`).join('');
+$('barl').innerHTML = tot.map(t=>`<span style="flex:${t.count}">${t.count}</span>`).join('');
+const eyeSvg = '<svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle class="pu" cx="12" cy="12" r="3"/></svg>';
+const chev = '<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tierHtml = t => `<li class="tier" id="t-${t.id}" style="--c:${t.col}">
+ <div class="th"><button class="nm" data-sel="${t.id}"><b>${t.name}</b><small>${t.world}</small></button>
+ <span class="ct">${t.count}</span>
+ ${t.count>1?`<button class="exp" data-exp="${t.id}" aria-expanded="false" aria-label="פירוט הרבדים של ${t.name}">${chev}</button>`:''}
+ <button class="eye" data-eye="${t.id}" aria-pressed="true" aria-label="הצגה או הסתרה של ${t.name}">${eyeSvg}</button></div>
+ ${t.count>1?`<div class="bodies">${Array.from({length:t.count}).map((_,i)=>`<button class="bd" data-b="${t.id}:${i}" aria-label="${t.name} ${subNum(t,i)}">${subNum(t,i)}</button>`).join('')}</div>
+ <ol class="subs" id="subs-${t.id}" hidden>${Array.from({length:t.count}).map((_,i)=>`<li><button class="sb" data-b="${t.id}:${i}"><i>${subNum(t,i)}</i><span>${subName(t,i)}</span></button><button class="mini" data-hide="${t.id}:${i}" aria-pressed="true" aria-label="הצגה או הסתרה">${eyeSvg}</button></li>`).join('')}</ol>`:''}
+</li>`;
+const simpleLi = (id, col, name, small, ct) => `<li class="tier" id="t-${id}" style="--c:${col}">
+ <div class="th"><button class="nm" data-sel="${id}"><b>${name}</b><small>${small}</small></button>
+ <span class="ct">${ct}</span><button class="eye" data-eye="${id}" aria-pressed="true" aria-label="הצגה או הסתרה של ${name}">${eyeSvg}</button></div></li>`;
+$('tiers').innerHTML = TIERS.map(tierHtml).join('')
+  + MARKERS.map(m => simpleLi(m.id, m.col, m.name, 'מוקד סימון לצד האלוהות הנשמתית', '·')).join('')
+  + simpleLi('vortex', '#fff3c4', 'ורטקס, צ׳קרות ומרידיאנים', 'צינור האור המרכזי · 12 צינורות', 12)
+  + simpleLi('crowns', '#7fd8ff', 'כתרי הנשמה', 'כתר עליון וכתר תחתון · 12 סיבים', 2);
+$('prots').innerHTML = PROT.map(p => `<button class="pb" data-prot="${p.id}" style="--c:${p.col}" aria-pressed="false"><i></i><span>${p.name}<small>${p.tag}</small></span></button>`).join('');
+
+$('tiers').addEventListener('click', e => {
+  const sel = e.target.closest('[data-sel]'), eye = e.target.closest('[data-eye]'), bd = e.target.closest('[data-b]'),
+        ex = e.target.closest('[data-exp]'), hd = e.target.closest('[data-hide]');
+  if(ex){ const id = ex.dataset.exp; S.open[id] = !S.open[id]; sync(); save(); }
+  else if(hd){ const [id,i] = hd.dataset.hide.split(':'); S.hide[id][+i] = !S.hide[id][+i]; sync(); save(); }
+  else if(sel){ stopTour(); const id = sel.dataset.sel; if(compact && S.sel && S.sel.t===id && S.sel.b==null){ openInfo(); return; } select(S.sel && S.sel.t===id && S.sel.b==null ? null : {t:id}, true); }
+  else if(eye){ const id = eye.dataset.eye;
+    if(id==='vortex') S.vortex = !S.vortex; else if(id==='crowns') S.crowns = !S.crowns;
+    else { const all = S.hide[id].every(Boolean); S.hide[id] = S.hide[id].map(()=>!all); }
+    sync(); save(); }
+  else if(bd){ stopTour(); const [id,i] = bd.dataset.b.split(':'); const b = +i; if(compact && S.sel && S.sel.t===id && S.sel.b===b){ openInfo(); return; } select(S.sel&&S.sel.t===id&&S.sel.b===b ? {t:id} : {t:id,b}, true); }
+});
+$('prots').addEventListener('click', e => {
+  const b = e.target.closest('[data-prot]'); if(!b) return;
+  stopTour(); const id = b.dataset.prot; S.prot[id] = !S.prot[id]; protAuto.delete(id);
+  if(S.prot[id]){ ensureProt(id); select({p:id}, true); } else { if(S.sel && S.sel.p===id) S.sel = null; sync(); save(); }
+});
+$('pOff').addEventListener('click', () => { PROT.forEach(p => S.prot[p.id] = false); if(S.sel && S.sel.p) S.sel = null; sync(); save(); });
+$('info').addEventListener('click', e => {
+  if(e.target.closest('.x')){ if(compact) closeInfo(); else select(null, false); return; }
+  const nv = e.target.closest('[data-nav]'); if(nv){ const d = +nv.dataset.nav; if(tourI>=0) tourStep(d); else stepSel(d); return; }
+  if(e.target.closest('[data-tp]')){ tourPaused = !tourPaused; info(); return; }
+  const h = e.target.closest('[data-hide]'); if(h){ const [id,i] = h.dataset.hide.split(':'); S.hide[id][+i] = !S.hide[id][+i]; sync(); save(); }
+  const po = e.target.closest('[data-poff]'); if(po){ S.prot[po.dataset.poff] = false; select(null, false); }
+  if(e.target.closest('[data-all]')) allTogether();
+  const upb = e.target.closest('[data-up]'); if(upb) select({t:upb.dataset.up}, true);
+  if(e.target.closest('[data-iso]')){ S.iso = !S.iso; sync(); }
+});
+document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => view(b.dataset.view)));
+document.querySelectorAll('[data-tg]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.tg; S[k] = !S[k]; sync(); save(); }));
+document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { S.mode = b.dataset.mode; sync(); save(); }));
+document.querySelectorAll('[data-fm]').forEach(b => b.addEventListener('click', () => { S.fmode = +b.dataset.fm; S.fig = true; sync(); save(); }));
+$('sSep').addEventListener('input', e => { S.sep = +e.target.value; syncOut(); save(); });
+$('sCut').addEventListener('input', e => { S.cut = +e.target.value; syncOut(); save(); });
+$('sBright').addEventListener('input', e => { S.bright = +e.target.value; syncOut(); save(); });
+$('crownName').addEventListener('input', e => { S.name = e.target.value; setCrownName(S.name); if(S.name && !S.crowns){ S.crowns = true; sync(); } if(S.name && !reduce && (CFX.t < 0 || CFX.t > 2.3)) CFX.t = 2.0; save(); });
+$('bAll').addEventListener('click', allTogether);
+function setExplode(on){
+  if(on === !!S.explode) return;
+  if(on){ stopTour(); endIntro(); if(QZ.on) quizEnd(true); S.iso = false; S.sel = null; U.info = false; S.auto = false; }
+  S.explode = on; sync(); save(); uiAfterSel();
+  $('tExplode').setAttribute('aria-pressed', String(on));
+  if(on){ userCam++; fly(0, Math.PI/2, exFit(), 0); if(sheetMode) ctlSheet.set('peek'); toast('מבט מפורק: כל רובד לחוד, מבפנים החוצה. נגיעה בשם בוחרת אותו.', 4500); }
+  else { fly(.55, 1.36, fitD('elohut')); S.auto = true; sync(); }
+}
+function exFit(){
+  const v = visRect(), asp = v.w/Math.max(1, v.h), tn = Math.tan(20*Math.PI/180), portrait = cv.clientHeight > cv.clientWidth*1.05;
+  if(portrait){ const hh = 1.5*3.35 + 1.1*EGGY + .45, ww = 2.75/2 + 1.25; return Math.max(hh/tn, ww/(tn*asp))*1.04; }
+  const ww = 3.5*2.55 + 1.35, hh = 1.1*EGGY + .5; return Math.max(hh/tn, ww/(tn*asp))*1.1;
+}
+$('tExplode').addEventListener('click', () => setExplode(!S.explode));
+const QZ = {on:false, n:0, score:0, cur:null, total:8, seen:new Set()};
+const quizEl = $('quiz');
+const DEF = {hila:'ההילה', ruach:'הרוח', neshama:'הנשמה', chaya:'החיה', yechida:'היחידה', goral:'שדות הגורל', elohit:'הנשמה האלוהית', elohut:'האלוהות הנשמתית'};
+const rnd = n => Math.floor(Math.random()*n);
+function shuf(a){ for(let i=a.length-1;i>0;i--){ const j = rnd(i+1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function four(ans, pool){ const o = shuf([...new Set(pool)].filter(x => x!==ans)).slice(0, 3); o.push(ans); return shuf(o); }
+function qMake(){
+  for(let tries=0; tries<30; tries++){
+    const ty = rnd(7); let q;
+    if(ty===0){ const i = rnd(7); q = {q:`מה המספר של "${AURA[i].name}" בהילה?`, ans:'גוף '+(i+1), pool:[1,2,3,4,5,6,7].map(n => 'גוף '+n), sel:{t:'hila', b:i}}; }
+    else if(ty===1){ const i = rnd(12); q = {q:`מה התפקיד של רובד ${i+1} בנשמה, בחיה וביחידה?`, ans:ROLES_S[i], pool:ROLES_S, sel:{t:['neshama','chaya','yechida'][rnd(3)], b:i}}; }
+    else if(ty===2){ const t = TIERS[[0,1,2,5,6][rnd(5)]], w = t.roles ? 'רבדים' : (t.id==='goral' || t.id==='elohit') ? 'שדות' : 'גופים';
+      q = {q:`כמה ${w} יש ${IN_T[t.id]}?`, ans:String(t.count), pool:['1','5','7','12','3'], sel:{t:t.id}}; }
+    else if(ty===3){ const k = rnd(7); q = {q:`איזה רובד עוטף מבחוץ את ${DEF[TIERS[k].id]}?`, ans:TIERS[k+1].name, pool:TIERS.map(t => t.name), sel:{t:TIERS[k+1].id}}; }
+    else if(ty===4){ const i = rnd(5); q = {q:`מה שמו של גוף ${8+i} ברוח?`, ans:RUACH[i].s, pool:RUACH.map(r => r.s), sel:{t:'ruach', b:i}}; }
+    else if(ty===5){ const i = rnd(12); q = {q:`על מה אחראי שדה ${i+1} בנשמה האלוהית?`, ans:ELOHIT_S[i], pool:ELOHIT_S, sel:{t:'elohit', b:i}}; }
+    else { const t = TIERS[1+rnd(4)]; q = {q:`לאיזה עולם שייכת ${DEF[t.id]}?`, ans:t.world.split(' · ')[0], pool:['עולם היצירה','עולם הבריאה','עולם האצילות','עולם אדם קדמון'], sel:{t:t.id}}; }
+    if(QZ.seen.has(q.q)) continue;
+    QZ.seen.add(q.q); q.opts = four(q.ans, q.pool); return q;
+  }
+  return null;
+}
+function qHead(){ return `<div class="qzh"><span>שאלה ${Math.min(QZ.n, QZ.total)} מתוך ${QZ.total}</span><span class="sc">נכונות: ${QZ.score}</span><button class="qx" aria-label="סיום החידון">✕</button></div>`; }
+function qRender(){
+  const c = QZ.cur;
+  quizEl.innerHTML = qHead() + `<h2 id="qzQ">${esc(c.q)}</h2><div class="qzo">${c.opts.map((o, i) => `<button class="btn" data-qo="${i}">${esc(o)}</button>`).join('')}</div><p class="qzf" role="status"></p><div class="qza"></div>`;
+  quizShown();
+}
+function quizShown(){ quizEl.hidden = false; infoW = compact ? 0 : quizEl.offsetWidth; if(sheetMode) ctlSheet.set('hidden'); chipSync(); }
+function qNext(){
+  if(QZ.n >= QZ.total){ quizEl.innerHTML = qHead().replace(/שאלה \d+ מתוך \d+/, 'סיכום') + `<h2 id="qzQ">ענית נכון על ${QZ.score} מתוך ${QZ.total}</h2><p class="qzf">${QZ.score >= QZ.total-1 ? 'מצוין. את הרבדים אתה כבר מכיר.' : QZ.score >= QZ.total/2 ? 'יפה. עוד סבב אחד, והם יישארו בזיכרון.' : 'כדאי לעבור שוב על הסיור המודרך, ואז לנסות שוב.'}</p><div class="qza"><button class="btn" data-qagain>עוד סבב</button><button class="btn" data-qend>סיום</button></div>`; quizShown(); return; }
+  const q = qMake(); if(!q){ quizEnd(); return; }
+  QZ.n++; QZ.cur = q; qRender();
+  const h = $('qzQ'); if(h && kbNav){ h.tabIndex = -1; h.focus({preventScroll:true}); }
+}
+function quizStart(){
+  stopTour(); endIntro(); if(S.explode) setExplode(false);
+  Object.assign(QZ, {on:true, n:0, score:0, cur:null}); QZ.seen.clear();
+  S.iso = false; S.sel = null; U.info = false; sync(); uiAfterSel(); infoEl.hidden = true;
+  fly(.55, 1.36, fitD('elohut'));
+  qNext();
+}
+function quizEnd(quiet){
+  QZ.on = false; quizEl.hidden = true; quizEl.innerHTML = ''; infoW = 0;
+  S.sel = null; U.info = false; sync(); uiAfterSel(); if(sheetMode && ctlSheet.det==='hidden') ctlSheet.set('peek');
+  if(!quiet) fly(.55, 1.36, fitD('elohut'));
+}
+$('tQuiz').addEventListener('click', quizStart);
+quizEl.addEventListener('click', e => {
+  if(e.target.closest('.qx') || e.target.closest('[data-qend]')){ quizEnd(); return; }
+  if(e.target.closest('[data-qagain]')){ quizStart(); return; }
+  if(e.target.closest('[data-qnext]')){ qNext(); return; }
+  const b = e.target.closest('[data-qo]'); if(!b || !QZ.cur || QZ.cur.done) return;
+  const c = QZ.cur, pick = c.opts[+b.dataset.qo], ok = pick===c.ans; c.done = true;
+  quizEl.querySelectorAll('[data-qo]').forEach(x => { x.disabled = true; const v = c.opts[+x.dataset.qo]; if(v===c.ans) x.classList.add('ok'); else if(x===b) x.classList.add('no'); });
+  if(ok) QZ.score++;
+  quizEl.querySelector('.sc').textContent = 'נכונות: ' + QZ.score;
+  quizEl.querySelector('.qzf').textContent = ok ? 'נכון! הנה הוא במודל.' : 'לא בדיוק. התשובה: ' + c.ans + '. הנה הוא במודל.';
+  quizEl.querySelector('.qza').innerHTML = `<button class="btn" data-qnext>${QZ.n >= QZ.total ? 'לסיכום' : 'שאלה הבאה'}</button>`;
+  select({...c.sel}, true);
+  quizEl.querySelector('[data-qnext]').focus({preventScroll:true});
+});
+const capEl = $('cap');
+function capShow(txt){ capEl.querySelector('span').textContent = txt; capEl.hidden = false; }
+function capHide(){ capEl.hidden = true; }
+$('capSkip').addEventListener('click', () => { if(tourI>=0) tourStep(1); else endIntro(); });
+// any touch, click or key during the opening completes it at once
+addEventListener('pointerdown', e => { if(INTRO.on && !INTRO.tour && !e.target.closest('#cap')) endIntro(); }, true);
+addEventListener('keydown', () => { if(INTRO.on && !INTRO.tour) endIntro(); }, true);
+const legendEl = $('legend');
+legendEl.innerHTML = TIERS.map(t => `<button data-lg="${t.id}" style="--c:${t.col}"><i></i><span>${t.name}</span><b>${t.count}</b></button>`).join('');
+legendEl.addEventListener('click', e => { const b = e.target.closest('[data-lg]'); if(!b) return; stopTour(); const id = b.dataset.lg;
+  if(compact && S.sel && S.sel.t===id && S.sel.b==null){ openInfo(); return; } select({t:id}, true); });
+function legendSync(){
+  legendEl.hidden = !S.legend;
+  legendEl.querySelectorAll('[data-lg]').forEach(b => { if(S.sel && S.sel.t===b.dataset.lg) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+}
+$('tLegend').addEventListener('click', () => { S.legend = !S.legend; sync(); save(); if(sheetMode && S.legend) ctlSheet.set('peek'); });
+$('tContrast').addEventListener('click', () => { S.hc = !S.hc; sync(); save(); toast(S.hc ? 'ניגודיות גבוהה: טקסט בהיר, רקעים כהים ופחות ערפל סביב הדמות' : 'ניגודיות רגילה'); });
+$('tIso').addEventListener('click', () => {
+  if(!S.sel){ toast('בחרו קודם גוף, רובד או הגנה, ואז "בידוד" ישאיר רק אותו.'); return; }
+  S.iso = !S.iso; sync(); if(sheetMode) ctlSheet.set(U.info ? 'hidden' : 'peek'); });
+const HQMAX = Math.min(devicePixelRatio || 1, 3);
+$('tHQ').addEventListener('click', () => {
+  S.hq = !S.hq; dpr = S.hq ? HQMAX : Math.min(dpr, MAXDPR); R.setPixelRatio(dpr); resize(); sync(); save();
+  toast(S.hq ? 'איכות גבוהה: חדות מלאה. בטלפון זה עלול לחמם ולהאט.' : 'איכות אוטומטית: החדות מותאמת לקצב המכשיר.');
+});
+// search over every layer, body, field and protection
+const NORM = s => String(s).replace(/<[^>]+>/g, ' ').replace(/[\u0591-\u05C7]/g, '').replace(/[״׳"'().,:;·\-–]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+const SIDX = (() => {
+  const L = [];
+  TIERS.forEach(t => {
+    L.push({sel:{t:t.id}, title:t.name, sub:t.world, col:t.col});
+    for(let i=0;i<t.count && t.count>1;i++){
+      const [title] = selLabel({t:t.id, b:i});
+      const sub = t.id==='hila' ? AURA[i].txt : t.id==='ruach' ? RUACH[i].t : t.roles ? ROLES[i] : t.id==='elohit' ? ELOHIT[i] : t.world;
+      L.push({sel:{t:t.id, b:i}, title: t.id==='hila' || t.id==='ruach' ? title : title + ' · ' + subName(t, i), sub, col:t.col});
+    }
+  });
+  MARKERS.forEach(m => L.push({sel:{t:m.id}, title:m.name, sub:m.txt, col:m.col}));
+  L.push({sel:{t:'vortex'}, title:'ורטקס, צ׳קרות ומרידיאנים', sub:'צינור האור המרכזי · 12 צינורות · הצ׳קרות לאורך הציר', col:VORTEX.col});
+  L.push({sel:{t:'crowns'}, title:CROWNS.name, sub:'כתר עליון מעל הראש וכתר תחתון מתחת לכפות הרגליים · 12 סיבים', col:CROWNS.col});
+  PROT.forEach(p => L.push({sel:{p:p.id}, title:p.name, sub:p.tag, col:p.col}));
+  L.forEach(x => x.key = NORM(x.title + ' ' + x.sub));
+  return L;
+})();
+const srch = $('search'), srchIn = $('srchIn'), srchRes = $('srchRes');
+let srchFrom = null;
+function searchRun(){
+  const q = NORM(srchIn.value), terms = q ? q.split(' ') : [];
+  const hits = terms.length ? SIDX.filter(x => terms.every(w => x.key.includes(w))).slice(0, 40) : SIDX.filter(x => !x.sel.b && !x.sel.p).slice(0, 12);
+  srchRes.innerHTML = hits.length ? hits.map(x => `<li><button data-si="${SIDX.indexOf(x)}" style="--c:${x.col}"><b>${esc(x.title)}</b><small>${esc(String(x.sub).slice(0, 110))}</small></button></li>`).join('')
+    : '<li class="none">לא נמצא. נסו מילה אחרת, למשל "רגשי", "שפע" או "כתר".</li>';
+}
+function searchOpen(){ srchFrom = document.activeElement; srch.hidden = false; srchIn.value = ''; searchRun(); stopTour(); setTimeout(() => srchIn.focus(), 30); }
+function searchClose(){ srch.hidden = true; if(srchFrom && srchFrom.isConnected) try{ srchFrom.focus({preventScroll:true}); }catch(e){} }
+$('tSearch').addEventListener('click', searchOpen);
+srchIn.addEventListener('input', searchRun);
+srchIn.addEventListener('keydown', e => { if(e.key==='Enter'){ const b = srchRes.querySelector('[data-si]'); if(b) b.click(); } });
+srch.addEventListener('keydown', e => { if(e.key==='Escape'){ e.stopPropagation(); searchClose(); } });
+srch.addEventListener('click', e => {
+  if(e.target===srch || e.target.closest('.sx')){ searchClose(); return; }
+  const b = e.target.closest('[data-si]'); if(!b) return;
+  const x = SIDX[+b.dataset.si]; srch.hidden = true;
+  if(x.sel.p){ S.prot[x.sel.p] = true; ensureProt(x.sel.p); }
+  select({...x.sel}, true);
+});
+$('zIn').addEventListener('click', () => { zoom(.72); stopTour(); userCam++; });
+$('zOut').addEventListener('click', () => { zoom(1/.72); stopTour(); userCam++; });
+$('zReset').addEventListener('click', () => view('all'));
+
+function allTogether(){
+  stopTour();
+  TIERS_AND_MARKERS.forEach(id => S.hide[id] = S.hide[id].map(() => false));
+  Object.assign(S, {mode:'both', vortex:true, mer:true, crowns:true, earth:true, fig:true, labels:true, flow:true, breath:true, auto:true, cut:0, sep:1, bright:1});
+  S.sel = null; U.info = false;
+  sync(); save(); uiAfterSel();
+  fly(.55, 1.36, fitD('elohut'));
+  toast('כל הרבדים, הגופים והמעטפות מוצגים יחד');
+}
+
+/* presenter mode */
+function setPres(on, fromPop){
+  if(on) histPush('pres'); else if(!fromPop) histPop('pres');
+  document.body.classList.toggle('pres', on);
+  keepAwake(on || tourI>=0); chipSync();
+  if(on){ stopTour(); const el = document.documentElement; try{ const r = el.requestFullscreen && el.requestFullscreen(); if(r && r.catch) r.catch(()=>{}); }catch(e){} $('presExit').focus({preventScroll:true}); }
+  else if(document.fullscreenElement){ try{ const r = document.exitFullscreen(); if(r && r.catch) r.catch(()=>{}); }catch(e){} }
+  requestAnimationFrame(resize);
+}
+$('bPres').addEventListener('click', () => setPres(true));
+$('oPres').addEventListener('click', () => setPres(true));
+$('presExit').addEventListener('click', () => setPres(false));
+addEventListener('pointermove', e => { if(e.pointerType==='mouse' && isPres()){ const b = $('presExit'); b.classList.add('show'); clearTimeout(setPres.k); setPres.k = setTimeout(() => b.classList.remove('show'), 2500); } }, {passive:true});
+addEventListener('keydown', e => { if(e.key!=='Escape') return; if(document.body.classList.contains('pres')) setPres(false); else if(compact && U.info && S.sel) closeInfo(); });
+document.addEventListener('fullscreenchange', () => { if(!document.fullscreenElement && document.body.classList.contains('pres')) setPres(false); });
+
+/* download */
+let dlApi = null;
+const inClaude = !!(window.claude && window.claude.use);
+function toast(msg, ms){ const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.k); toast.k = setTimeout(() => t.classList.remove('on'), ms || 2600); }
+function blobDownload(){
+  const b = new Blob([SRC], {type:'text/html'}), u = URL.createObjectURL(b), a = document.createElement('a');
+  a.href = u; a.download = 'soul_architecture_360_pro.html'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000);
+}
+(async () => {
+  if(inClaude){ try{ dlApi = await window.claude.use('downloads'); }catch(e){ dlApi = null; } }
+  $('bDl').hidden = inClaude && !dlApi;
+})();
+function saveErr(e){
+  const c = e && e.code;
+  if(c==='declined') return;
+  if(c==='host_unavailable') toast('האפליקציה הזו לא שומרת קבצים. פתחו את המודל בדפדפן.');
+  else if(c==='rate_limited') toast('חלון שמירה כבר פתוח. נסו שוב בעוד רגע.');
+  else toast('השמירה לא הצליחה. נסו שוב בעוד רגע.');
+}
+$('bDl').addEventListener('click', async () => {
+  if(dlApi){
+    try{ await dlApi.save({filename:'soul_architecture_360_pro.html', data:SRC}); toast('הקובץ נשמר'); }
+    catch(e){ saveErr(e); }
+    return;
+  }
+  blobDownload();
+});
+
+/* a clean picture of the model, without buttons or labels */
+function snapBlob(){
+  const vw = cam.view && cam.view.enabled ? Object.assign({}, cam.view) : null, asp0 = cam.aspect;
+  cam.clearViewOffset(); cam.aspect = cv.clientWidth/Math.max(1, cv.clientHeight); cam.updateProjectionMatrix();
+  R.render(scene, cam);                          // draw now: the WebGL buffer is read in this same task
+  cam.aspect = asp0; if(vw) cam.setViewOffset(vw.fullWidth, vw.fullHeight, vw.offsetX, vw.offsetY, vw.width, vw.height); cam.updateProjectionMatrix();
+  const w = cv.width, h = cv.height, c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  const rx = Math.max(1, w*.5*Math.SQRT2), ry = Math.max(1, h*.55*Math.SQRT2);   // the stage's CSS ellipse gradient
+  g.save(); g.translate(w*.5, h*.45); g.scale(1, ry/rx);
+  const grd = g.createRadialGradient(0, 0, 0, 0, 0, rx);
+  grd.addColorStop(0, '#1b2470'); grd.addColorStop(.45, '#0b1140'); grd.addColorStop(1, '#050820');
+  g.fillStyle = grd; g.fillRect(-rx*2, -rx*2, rx*4, rx*4); g.restore();
+  g.drawImage(cv, 0, 0);
+  return new Promise(res => c.toBlob(res, 'image/png'));
+}
+async function saveImage(){
+  let blob;
+  try{ blob = await snapBlob(); }catch(e){ blob = null; }
+  if(!blob){ toast('לא הצלחתי ליצור תמונה'); return; }
+  const name = 'soul-layers.png';
+  if(dlApi){ try{ await dlApi.save({filename:name, data:blob}); toast('התמונה נשמרה'); }catch(e){ saveErr(e); } return; }
+  try{
+    const f = new File([blob], name, {type:'image/png'});
+    if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f], title:'רבדי הנשמה'}); return; }
+  }catch(e){ if(e && e.name==='AbortError') return; }
+  const u = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000);
+}
+
+/* keep the screen on while presenting or touring (ignored where the browser refuses) */
+let wakeLock = null, wakeWant = false;
+async function keepAwake(on){
+  wakeWant = on;
+  try{
+    if(on && !wakeLock && navigator.wakeLock && document.visibilityState==='visible'){
+      wakeLock = await navigator.wakeLock.request('screen');
+      wakeLock.addEventListener('release', () => { wakeLock = null; });
+    } else if(!on && wakeLock){ const w = wakeLock; wakeLock = null; await w.release(); }
+  }catch(e){ wakeLock = null; }
+}
+document.addEventListener('visibilitychange', () => { if(wakeWant && document.visibilityState==='visible') keepAwake(true); });
+
+/* previous / next inside the current group: bodies of a tier, the tiers, or the protections */
+function navList(s){
+  if(!s) return null;
+  if(s.p) return PROT.map(p => ({p:p.id}));
+  const t = TIERS.find(x => x.id===s.t);
+  if(t && s.b!=null) return Array.from({length:t.count}, (_,i) => ({t:t.id, b:i}));
+  return [...TIERS.map(x => ({t:x.id})), {t:'vortex'}, {t:'crowns'}, ...MARKERS.map(m => ({t:m.id}))];
+}
+function navPos(s){
+  const L = navList(s); if(!L) return null;
+  const i = L.findIndex(x => s.p ? x.p===s.p : (x.t===s.t && (x.b ?? null)===(s.b ?? null)));
+  return {L, i: Math.max(0, i)};
+}
+const protAuto = new Set();     // protections switched on only by previous/next
+function stepSel(dir){
+  const n = navPos(S.sel); if(!n) return;
+  const nx = n.L[(n.i + dir + n.L.length) % n.L.length];
+  if(nx.p){
+    if(S.sel.p && S.sel.p!==nx.p && protAuto.has(S.sel.p)){ S.prot[S.sel.p] = false; protAuto.delete(S.sel.p); }
+    if(!S.prot[nx.p]){ S.prot[nx.p] = true; protAuto.add(nx.p); }
+    ensureProt(nx.p);
+  }
+  select(nx, true);
+}
+
+/* =====================================================================
+   PHONE AND TABLET LAYOUT
+   sheet mode (phone portrait, small windows, tablets in portrait): the model fills the screen; the controls
+   and the explanation are bottom sheets, and the camera frames the model into the part of the screen above them.
+   side mode (phone in landscape): the panel sits beside the model and the explanation opens over the panel.
+   On these layouts X closes only the explanation: the body stays selected, and a chip re-opens it or leaves it.
+   ===================================================================== */
+const mqSheet = matchMedia('(max-width:760px) and (orientation:portrait),(max-width:760px) and (min-height:521px),(orientation:portrait) and (max-width:1100px) and (pointer:coarse)'), mqSide = matchMedia('(orientation:landscape) and (max-height:520px) and (pointer:coarse),(orientation:landscape) and (max-height:520px) and (max-width:760px)');
+let compact = false, side = false, sheetMode = false;
+const U = {info:false, closing:0, closingActive:false};
+let autoCam = -1;                          // userCam when the camera last framed the selection by itself
+const sab = () => $('sab').offsetHeight || 0;
+const isPres = () => document.body.classList.contains('pres');
+const panel = $('panel'), infoEl = $('info');
+
+function makeSheet(el, o){
+  const sh = {el, det:o.initial, h:0, drag:false, cache:null};
+  sh.full = () => el.offsetHeight || Math.max(100, stage.clientHeight - 48);
+  sh.dets = () => sh.cache || (sh.cache = o.dets());          // measured once per content or size change
+  sh.invalidate = () => { sh.cache = null; };
+  sh.target = () => sh.det==='hidden' ? 0 : Math.min(sh.full(), sh.dets()[sh.det] ?? 0);
+  sh.visH = () => (!sheetMode || el.hidden || isPres()) ? 0 : (sh.drag ? sh.h : sh.target());
+  sh.apply = anim => {
+    if(!sheetMode){ el.style.transform = ''; el.classList.remove('dragging'); sheetInert(); return; }
+    el.classList.toggle('dragging', !anim || sh.drag);
+    const hid = Math.max(0, sh.full() - (sh.drag ? sh.h : sh.target()));
+    el.style.transform = `translateY(${hid.toFixed(1)}px)`;
+    el.style.setProperty('--hid', Math.round(hid)+'px');      // pads the scroll area by the part below the screen
+    sheetInert();
+  };
+  sh.set = (det, anim = true) => { const ch = det!==sh.det; sh.det = det; sh.apply(anim); adaptHold = performance.now(); if(ch && o.onSet) o.onSet(det); };
+  let pid = null, x0 = 0, y0 = 0, h0 = 0, ly = 0, lt = 0, vy = 0, moved = 0, pending = false;
+  const begin = () => { try{ el.setPointerCapture(pid); }catch(err){} sh.drag = true; sh.apply(false); };
+  el.addEventListener('pointerdown', e => {
+    if(!sheetMode || pid!==null || !e.target.closest(o.grab)) return;
+    const onCtl = e.target.closest('button,input,a,label');
+    if(onCtl && !(o.dragFrom && onCtl.closest(o.dragFrom))) return;
+    pid = e.pointerId; pending = !!onCtl;          // on a quick-bar button: a tap stays a tap, a vertical swipe drags the sheet
+    x0 = e.clientX; y0 = ly = e.clientY; lt = performance.now(); h0 = sh.target(); sh.h = h0; vy = 0; moved = 0;
+    if(!pending) begin();
+  });
+  el.addEventListener('pointermove', e => {
+    if(e.pointerId!==pid) return;
+    if(pending){ if(Math.abs(e.clientY-y0) < 9) return; pending = false; ly = e.clientY; begin(); }
+    const now = performance.now(), dy = e.clientY-ly; moved += Math.abs(dy);
+    vy = .6*vy + .4*(dy/Math.max(8, now-lt)); ly = e.clientY; lt = now;
+    sh.h = Math.max(0, Math.min(sh.full(), h0-(e.clientY-y0))); sh.apply(false);
+  });
+  const end = e => {
+    if(e.pointerId!==pid) return; pid = null;
+    if(pending){ pending = false; return; }
+    sh.drag = false;
+    const dx = e.clientX-x0, dyT = e.clientY-y0;
+    if(o.swipe && e.type==='pointerup' && Math.abs(dx) > 56 && Math.abs(dx) > 1.6*Math.abs(dyT)){ sh.apply(true); o.swipe(dx); return; }
+    if(moved < 6){ if(o.tap && e.type==='pointerup') o.tap(); else sh.apply(true); return; }
+    const d = sh.dets(), names = o.order.filter(n => d[n]!=null).sort((a,b) => d[a]-d[b]);
+    let pick;
+    if(vy < -.35) pick = names.find(n => d[n] > sh.h+8) ?? names[names.length-1];
+    else if(vy > .35) pick = [...names].reverse().find(n => d[n] < sh.h-8) ?? (o.close ? 'close' : names[0]);
+    else { pick = names[0]; for(const n of names) if(Math.abs(d[n]-sh.h) < Math.abs(d[pick]-sh.h)) pick = n; if(o.close && sh.h < d[names[0]]*.85) pick = 'close'; }
+    if(pick==='close'){ o.close(); return; }
+    if(pick===sh.det) sh.apply(true); else sh.set(pick, true);
+  };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  return sh;
+}
+// parts of the sheets that are off screen cannot take focus, so keyboard and screen-reader focus never lands out of sight
+function sheetInert(){
+  if(typeof infoSheet==='undefined') return;
+  const ph = sheetMode && !isPres(), shb = panel.querySelector('.shb'), ibd = infoEl.querySelector('.ibd');
+  panel.inert = ph && ctlSheet.det==='hidden';
+  if(shb) shb.inert = ph && ctlSheet.det==='peek';
+  if(ibd) ibd.inert = ph && infoSheet.det==='peek';
+}
+const ctlPeek = () => { const q = panel.querySelector('.qbar'); return (q ? q.offsetTop+q.offsetHeight : 94) + sab(); };
+const ctlSheet = makeSheet(panel, {initial:'peek', order:['peek','half','full'], grab:'.grab,.qbar', dragFrom:'.qbar',
+  dets: () => ({peek:ctlPeek(), half:Math.round(stage.clientHeight*.52), full:ctlSheet.full()}),
+  tap: () => ctlSheet.set(ctlSheet.det==='peek' ? 'half' : ctlSheet.det==='half' ? 'full' : 'peek'),
+  onSet: () => chipSync()});
+const infoPeek = () => { const h = infoEl.querySelector('.ihd'); return h ? h.offsetTop+h.offsetHeight+2 : 124; };
+const infoFit = () => {
+  const b = infoEl.querySelector('.ibd'); if(!b || !b.lastElementChild) return infoPeek()+40;
+  const r0 = b.getBoundingClientRect(), r1 = b.lastElementChild.getBoundingClientRect();
+  return infoPeek() + (r1.bottom - r0.top + b.scrollTop) + 36 + sab(); };
+const infoSheet = makeSheet(infoEl, {initial:'half', order:['peek','half','full'], grab:'.ihandle,.ihd',
+  dets: () => { const pk = infoPeek(), fit = infoFit(), half = Math.max(pk+60, Math.min(Math.round(stage.clientHeight*.45), fit));
+    return {peek:pk, half, full:Math.min(infoSheet.full(), Math.max(half, fit))}; },   // short texts get a shorter sheet
+  tap: () => { const d = infoSheet.dets(), tall = d.full - d.half > 24;
+    infoSheet.set(infoSheet.det==='peek' ? 'half' : infoSheet.det==='half' ? (tall ? 'full' : 'peek') : 'half'); },
+  swipe: dx => { if(tourI>=0) tourStep(dx>0 ? 1 : -1); else stepSel(dx>0 ? 1 : -1); },   // right-to-left pages: drag right for the next one
+  close: () => closeInfo(),
+  onSet: () => refit()});
+
+function coverTarget(H){
+  if(!sheetMode || isPres()) return 0;
+  const qh = QZ.on && !quizEl.hidden ? quizEl.offsetHeight : 0;
+  return Math.min(H*.6, Math.max(ctlSheet.visH(), infoSheet.visH(), qh) + ($('selChip').hidden ? 0 : 58));
+}
+function coverInsets(W, H){ return {l:0, r:0, t:0, b:coverTarget(H)}; }
+function visRect(){ const W = cv.clientWidth, H = cv.clientHeight; return {w:W, h:Math.max(60, H-coverTarget(H))}; }
+function refit(){ if(S.sel && userCam===autoCam) frameSel(S.sel); }
+
+function selLabel(s){
+  if(!s) return ['', '#f5c542'];
+  if(s.p){ const p = PROT.find(x => x.id===s.p); return [p.name, p.col]; }
+  if(s.t==='vortex') return ['ורטקס וצ׳קרות', VORTEX.col];
+  if(s.t==='crowns') return [CROWNS.name, CROWNS.col];
+  const m = MARKERS.find(x => x.id===s.t); if(m) return [m.name, m.col];
+  const t = TIERS.find(x => x.id===s.t); if(!t) return ['', '#f5c542'];
+  if(s.b==null) return [t.name, t.col];
+  if(t.id==='hila') return [`גוף ${s.b+1} · ${AURA[s.b].name}`, t.col];
+  if(t.id==='ruach') return [`גוף ${t.nums[s.b]} · ${RUACH[s.b].s}`, t.col];
+  return [`${t.name} · ${t.roles ? 'רובד' : 'שדה'} ${s.b+1}`, t.col];
+}
+function chipSync(){
+  const c = $('selChip'), on = compact && !!S.sel && !U.info && !isPres() && !QZ.on && !(sheetMode && (ctlSheet.det==='half' || ctlSheet.det==='full'));
+  c.hidden = !on;
+  if(on){ const [n, col] = selLabel(S.sel); c.querySelector('span').textContent = n; c.style.setProperty('--c', col); }
+}
+function closeInfo(fromPop){
+  U.info = false;
+  if(tourI>=0) stopTour();
+  if(sheetMode && !infoEl.hidden){
+    infoSheet.det = 'hidden'; infoSheet.apply(true); U.closingActive = true;
+    clearTimeout(U.closing); U.closing = setTimeout(() => { U.closingActive = false; if(!U.info){ infoEl.hidden = true; infoSheet.det = 'half'; } }, 340);
+  } else infoEl.hidden = true;
+  if(sheetMode && ctlSheet.det==='hidden') ctlSheet.set('peek');
+  chipSync(); refit(); focusAfterClose();
+  if(!fromPop) histPop('info');
+}
+const TOPWIN = (() => { try{ return window.top === window; }catch(e){ return false; } })();
+let popSkip = 0;
+function histPush(kind){ if(!TOPWIN || !compact) return; if(history.state && history.state.soul===kind) return; try{ history.pushState({soul:kind}, ''); }catch(e){} }
+function histPop(kind){ if(!TOPWIN) return; if(history.state && history.state.soul===kind){ popSkip++; try{ history.back(); }catch(e){ popSkip--; } } }
+addEventListener('popstate', () => {
+  if(popSkip > 0){ popSkip--; return; }
+  if(isPres()) setPres(false, true);
+  else if(compact && U.info && S.sel) closeInfo(true);
+});
+function openInfo(det){
+  if(!S.sel) return;
+  U.info = true; if(det){ infoSheet.det = det; U.nextDet = det; }
+  info(); uiAfterSel(); refit();
+}
+function uiAfterSel(){
+  if(!compact) return;
+  if(QZ.on){ if(sheetMode) ctlSheet.set('hidden'); chipSync(); return; }
+  if(sheetMode){
+    if(S.sel && U.info) ctlSheet.set('hidden');
+    else if(ctlSheet.det==='hidden') ctlSheet.set('peek');
+  }
+  chipSync();
+}
+function leaveSel(){
+  const s = S.sel; U.info = false; select(null, false);
+  if(s && !s.p){ if(s.b!=null && TIERS.some(t => t.id===s.t)) fly(null, null, fitD(s.t)); else fly(null, 1.36, fitD('elohut')); }
+  chipSync();
+}
+$('selChip').addEventListener('click', e => {
+  if(e.target.closest('.sc-exit')){ leaveSel(); return; }
+  if(e.target.closest('.sc-open')) openInfo('half');
+});
+panel.querySelector('.qbar').addEventListener('click', e => {
+  const b = e.target.closest('[data-q]'); if(!b) return;
+  const q = b.dataset.q;
+  if(q==='all'){ allTogether(); if(sheetMode) ctlSheet.set('peek'); return; }
+  if(q==='tour'){ $('vTour').click(); if(sheetMode && !S.sel) ctlSheet.set('peek'); return; }
+  const id = {tiers:'secTiers', view:'secView', disp:'secMode', prot:'secProt', tools:'secTools'}[q];
+  if(sheetMode) ctlSheet.set(q==='tiers' ? 'full' : 'half');
+  const h = $(id), box = panel.querySelector('.shb');
+  if(h && box) box.scrollTo({top:Math.max(0, h.offsetTop-6), behavior:reduce ? 'auto' : 'smooth'});
+});
+$('bTour').addEventListener('click', () => { $('vTour').click(); if(sheetMode && !S.sel) ctlSheet.set('peek'); });
+$('cShot').addEventListener('click', saveImage);
+$('oShot').addEventListener('click', saveImage);
+$('crownName').addEventListener('focus', () => { if(!sheetMode) return; ctlSheet.set('half'); userCam++; fly(null, 1.32, 1.7, CY*.9); });
+
+/* home-screen app: the native install prompt where the browser offers one, otherwise short instructions */
+let installEvt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
+const installed = () => (matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+if(installed()) document.querySelectorAll('.inst').forEach(el => el.remove());
+$('cInstall')?.addEventListener('click', async () => {
+  if(installEvt){ const ev = installEvt; installEvt = null; try{ ev.prompt(); await ev.userChoice; }catch(e){} return; }
+  if(/^(file|content):$/.test(location.protocol)){
+    toast('כרום לא מתקין אפליקציה מקובץ ששמור בטלפון. כדי להתקין, פתחו את המודל מכתובת אינטרנט, לפי קובץ ההוראות. בסמסונג אפשר גם: "הקבצים שלי", לחיצה ארוכה על הקובץ, "הוספה למסך הבית".', 12000); return; }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints > 1);
+  let framed = true; try{ framed = window.top !== window; }catch(e){}
+  if(framed) toast('פתחו את קישור המודל בספארי או בכרום, ושם בחרו "הוספה למסך הבית". לאפליקציה מלאה במסך מלא, ראו את קובץ ההוראות.', 8000);
+  else if(ios) toast('בספארי: לחצו על כפתור השיתוף (ריבוע עם חץ), ואז על "הוספה למסך הבית".', 7000);
+  else toast('בתפריט הדפדפן (שלוש הנקודות) בחרו "התקנת אפליקציה" או "הוספה למסך הבית".', 7000);
+});
+// served from a web address with sw.js and manifest.webmanifest beside the page: work offline and use the full manifest
+(function(){
+  let top = false; try{ top = window.top === window; }catch(e){}
+  if(!top || !(location.protocol==='https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) return;
+  fetch('manifest.webmanifest', {method:'HEAD', cache:'no-store'}).then(r => { if(r.ok) $('mf').setAttribute('href', 'manifest.webmanifest'); }).catch(() => {});
+  if('serviceWorker' in navigator) fetch('sw.js', {method:'HEAD', cache:'no-store'}).then(r => { if(r.ok) navigator.serviceWorker.register('sw.js').catch(() => {}); }).catch(() => {});
+})();
+function layoutMode(){
+  const was = compact;
+  sheetMode = mqSheet.matches; side = !sheetMode && mqSide.matches; compact = sheetMode || side;
+  if(compact && !was) U.info = !!S.sel;
+  if(sheetMode){ ctlSheet.det = S.sel && U.info ? 'hidden' : 'peek'; if(infoSheet.det==='hidden') infoSheet.det = 'half'; }
+  ctlSheet.invalidate(); infoSheet.invalidate(); ctlSheet.apply(false); infoSheet.apply(false);
+  info(); chipSync();
+}
+[mqSheet, mqSide].forEach(m => m.addEventListener ? m.addEventListener('change', layoutMode) : m.addListener(layoutMode));
+addEventListener('scroll', () => { if(compact && (scrollX || scrollY)) scrollTo(0, 0); }, {passive:true});
+[stage, document.body, document.documentElement, infoEl].forEach(el => el.addEventListener('scroll', () => {
+  if((compact || el===stage) && (el.scrollTop || el.scrollLeft)){ el.scrollTop = 0; el.scrollLeft = 0; } }, {passive:true}));
+panel.addEventListener('scroll', () => { if(sheetMode && panel.scrollTop) panel.scrollTop = 0; }, {passive:true});
+
+/* selection + info card */
+function select(sel, move){
+  if(sel && S.explode){ S.explode = false; $('tExplode').setAttribute('aria-pressed', 'false'); S.auto = true; }
+  if(sel && INTRO.on) endIntro();
+  if(sel && sel.t==='crowns' && !reduce) CFX.t = 0;
+  const a = document.activeElement, fromInfo = a && infoEl.contains(a);
+  if(sel && a && a!==document.body && !fromInfo) lastOpener = a;
+  S.sel = sel; if(compact) U.info = !!sel;
+  sync(); save(); uiAfterSel();
+  if(sel && kbNav && !infoEl.hidden && !fromInfo){ const h = $('infoTitle'); if(h) h.focus({preventScroll:true}); }
+  if(!sel && fromInfo) focusAfterClose();
+  if(!move || !sel) return;
+  frameSel(sel);
+}
+function frameSel(sel){
+  autoCam = userCam;
+  if(sel.p){ const g = ensureProt(sel.p); if(g.userData.scaleTo) fly(null, 1.32, fitD(g.userData.scaleTo)*1.35); else fly(null, 1.4, fitR(1.75)*1.05); return; }
+  if(sel.t==='vortex') fly(null, 1.42, fitD('ruach'));
+  else if(sel.t==='crowns') fly(null, 1.38, fitR(1.25));
+  else if(sel.t==='atid' || sel.t==='bechira') fly(null, 1.36, fitD('elohut'));
+  else if(sel.t==='hila') fly(null, 1.42, fitD('hila')*.95);
+  else { const t = TIERS.find(x=>x.id===sel.t); const a = sel.b!=null ? sepR(t.r[sel.b]) : tierOuter(sel.t); fly(null, 1.36, fitR(a)*1.05); }
+}
+const hideBtn = (id,i) => `<button class="btn" data-hide="${id}:${i}">${S.hide[id][i]?'הצג גוף זה':'הסתר גוף זה'}</button>`;
+const allBtn = '<button class="btn" data-all>הכל ביחד</button>';
+const isoBtn = () => `<button class="btn" data-iso aria-pressed="${!!S.iso}">${S.iso ? 'להציג הכל' : 'בידוד'}</button>`;
+const IN_T = {hila:'בהילה', ruach:'ברוח', neshama:'בנשמה', chaya:'בחיה', yechida:'ביחידה', goral:'בשדות הגורל', elohit:'בנשמה האלוהית', elohut:'באלוהות הנשמתית'};
+const ALL_T = {hila:'כל ההילה', ruach:'כל הרוח', neshama:'כל הנשמה', chaya:'כל החיה', yechida:'כל היחידה', goral:'כל שדות הגורל', elohit:'כל הנשמה האלוהית'};
+const countLbl = t => t.count===1 ? 'מעטפת אחת' : t.roles ? t.count+' רבדים' : (t.id==='goral' || t.id==='elohit') ? t.count+' שדות' : t.count+' גופים';
+const upBtn = t => `<button class="btn mo" data-up="${t.id}">${ALL_T[t.id] || t.name}</button>`;
+const ARR_R = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>', ARR_L = '<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+const PAUSE = '<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>', PLAY = '<svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" style="fill:currentColor"/></svg>';
+function navHtml(){
+  if(tourI>=0) return `<div class="inav"><button class="nv" data-nav="-1" aria-label="השלב הקודם">${ARR_R}<span>הקודם</span></button>`
+    + `<button class="nv tp" data-tp aria-label="${tourPaused ? 'המשך הסיור' : 'השהיית הסיור'}">${tourPaused ? PLAY : PAUSE}</button>`
+    + `<span class="cnt">סיור<br>${tourI+1} מתוך ${TOUR.length}</span>`
+    + `<button class="nv" data-nav="1" aria-label="השלב הבא"><span>הבא</span>${ARR_L}</button></div><div class="tbar"><b></b></div>`;
+  const n = navPos(S.sel); if(!n || n.L.length<2) return '';
+  return `<div class="inav"><button class="nv" data-nav="-1" aria-label="הקודם">${ARR_R}<span>הקודם</span></button><span class="cnt">${n.i+1} מתוך ${n.L.length}</span><button class="nv" data-nav="1" aria-label="הבא"><span>הבא</span>${ARR_L}</button></div>`;
+}
+// which control inside the explanation had focus, so the same control gets it back after a refresh
+function focusKey(n){
+  for(const a of ['data-nav','data-hide','data-tp','data-up','data-all','data-poff']){ const b = n.closest('['+a+']'); if(b) return `[${a}="${b.getAttribute(a)}"]`; }
+  if(n.closest('.x')) return '.x';
+  if(n.id==='infoTitle') return '#infoTitle';
+  return null;
+}
+let kbNav = false, lastOpener = null;
+addEventListener('keydown', e => { if(e.key==='Tab' || e.key==='Enter' || e.key===' ' || e.key.startsWith('Arrow')) kbNav = true; }, true);
+addEventListener('pointerdown', () => { kbNav = false; }, true);
+function focusAfterClose(){
+  const a = document.activeElement;
+  if(a && a!==document.body && !infoEl.contains(a)) return;
+  const chip = $('selChip').querySelector('.sc-open');
+  const t = !$('selChip').hidden ? chip : (lastOpener && lastOpener.isConnected && lastOpener.offsetParent ? lastOpener : cv);
+  try{ t.focus({preventScroll:true}); }catch(e){}
+}
+function info(){
+  const el = infoEl, s = S.sel;
+  if(QZ.on){ el.hidden = true; return; }
+  if(!s){ el.hidden = true; el.innerHTML = ''; el.dataset.key = ''; infoW = 0; U.closingActive = false; return; }
+  let html = '', ic = '#f5c542';
+  if(s.p){
+    const p = PROT.find(x=>x.id===s.p); ic = p.col;
+    html = `<h2>${p.name}</h2><p class="meta">הגנה · ${p.tag}</p>${p.txt.map(x=>`<p>${x}</p>`).join('')}
+     <div class="acts"><button class="btn" data-poff="${p.id}">כיבוי ההגנה</button></div>`;
+  } else if(s.t==='vortex'){
+    ic = VORTEX.col;
+    html = `<h2>${VORTEX.name}</h2><p class="meta">12 צינורות אורכיים · עובר דרך כל השדות</p>
+     <p>צינור אור זהוב וישר, שבנוי מ-12 צינורות אורכיים. הוא עובר לאורך כל השדות, במרכזם, דרך כל גופי האור ודרך הגוף הפיזי. הצינור עצמו ישר; האור זורם בו בספירלה, מלמעלה למטה.</p>
+     <p>בגוף הפיזי 12 הצינורות הופכים למרידיאנים, המוכרים ברפואה הסינית כערוצי אור אנרגטיים בתוך הגוף. במעברו בתוך שבעת גופי האור שבשדה הראשון הוא מחבר את הצ׳קרה ה-7 שבקודקוד הראש לצ׳קרה ה-1 שבבסיס האגן. כל הצ׳קרות נובעות מהוורטקס ומקבלות ממנו הזנת אור ישירה וקבועה. בהמשכו הוא מחבר את הצ׳קרה התחתונה לקצה התחתון של השדות, בכל הרבדים.</p>
+     <h4>שלושת חלקי הוורטקס</h4><ul><li>העליון · מעל הגוף</li><li>המרכזי · בתוך הגוף</li><li>התחתון · מתחת לגוף</li></ul>
+     <p>כל החלקים צריכים להיות שלמים, פתוחים וזורמים עם אור כל הזמן, כדי שהגוף והמערכות האנרגטיות יתפקדו היטב.</p>
+     <h4>הצ׳קרות לאורך הציר</h4><ul>${CHAKRAS.slice().reverse().map(c=>`<li><b style="color:${c[1]}">●</b> צ׳קרה ${c[0]}</li>`).join('')}</ul>`;
+  } else if(s.t==='crowns'){
+    ic = CROWNS.col;
+    html = `<h2>${CROWNS.name}</h2><p class="meta">כתר עליון מעל הראש · כתר תחתון מתחת לכפות הרגליים · 12 סיבים</p>
+     <p>כתרי הנשמה הם מבנים מעגליים, המחברים את החלק העליון של ראש הנשמה והחלק התחתון של הוורטקס של גוף הנשמה לאור הזורם של הבורא והיקום. הם, למעשה, התעבות של ערוצי תקשורת והולכת אור עיליים, המחברים את הנשמה אל העולמות העיליים, היקומים והבורא, מעל ומתחת לגופי ושדות הנשמה.</p>
+     <p>כל כתר בנוי מ-12 סיבים, והאור צריך לזרום דרכם בספירלה: מהבורא מעל, דרך כל מערכות הנשמה, בכל הרבדים והגוף, ועד לחיבור לאור הבורא בכתר התחתון ולאור אין-סוף.</p>
+     <p>על הכתר העליון מצויות אותיות שם האדם, אותן הוא מקבל לאחר הלידה מהוריו. הן מוארות באור אלוהי ובוערות באש החיים של הבורא, לרוב בגוונים של כחול ותכלת. <span class="meta">במודל: כתבו שם בשדה "אותיות השם" בלוח.</span></p>
+     <h4>תפקוד הכתרים</h4><p>כדי שהכתרים יפעלו בצורה תקינה הם צריכים להיות שלמים ותקינים. כדי לאפשר תפקודי תקשור רוחני גבוה, הכוללים ראייה ושמיעה רוחניות, הכתר חייב להיות מחובר אל הבורא בכל 12 הסיבים שלו, ולאורך כל המערכת הרוחנית הכוללת, עם זרימת אור אלוהי קבועה בו.</p>
+     `;
+  } else if(s.t==='atid' || s.t==='bechira'){
+    const m = MARKERS.find(x=>x.id===s.t); ic = m.col;
+    html = `<h2>${m.name}</h2><p class="meta">עולמות אור אין-סוף</p><p>${m.txt}</p>`;
+  } else {
+    const t = TIERS.find(x=>x.id===s.t); ic = t.col;
+    if(t.id==='hila' && s.b!=null){
+      const a = AURA[s.b];
+      html = `<h2>גוף ${s.b+1} · ${a.name}</h2><p class="meta">הילה · ${a.sub?a.sub+' · ':''}${a.dist}</p><p>${a.txt}</p>
+       ${a.list?`<ul>${a.list.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<div class="acts">${isoBtn()}${hideBtn('hila',s.b)}${upBtn(t)}${allBtn}</div>`;
+    } else if(s.b!=null){
+      const i = s.b;
+      if(t.id==='ruach'){ const r = RUACH[i];
+        html = `<h2>גוף ${t.nums[i]} · ${r.s}</h2><p class="meta">רוח · עולם היצירה</p><p>${r.t}</p><p><b>לפי השיטה, פיזית:</b> ${r.ph}</p>`; }
+      else if(t.roles){
+        html = `<h2>${t.name} · רובד ${i+1}</h2><p class="meta">${t.world}</p><p><b>${ROLES[i]}</b></p><p>${t.txt}</p>
+         <p class="meta">בכל אחד משלושת העולמות העליונים של הנשמה (נשמה, חיה ויחידה) יש 12 רבדים. במקור מופיעה רשימת תפקידים אחת לשלושתם.</p>`; }
+      else if(t.id==='elohit') html = `<h2>נשמה אלוהית · שדה ${i+1}</h2><p class="meta">${t.world}</p><p><b>${ELOHIT[i]}</b></p><p>${t.txt}</p>`;
+      else html = `<h2>${t.name} · שדה ${i+1} מתוך ${t.count}</h2><p class="meta">${t.world}</p><p>${t.txt}</p>`;
+      html += `<p class="meta">במודל: ${t.id==='ruach' ? `גוף ${t.nums[i]}, ${['הראשון','השני','השלישי','הרביעי','החמישי'][i]} מבפנים החוצה` : `${t.roles ? 'רובד' : 'שדה'} ${i+1} מבפנים החוצה`} ${IN_T[t.id] || ''}, עם מעטפת השדה שלו.</p><div class="acts">${isoBtn()}${hideBtn(t.id,i)}${upBtn(t)}${allBtn}</div>`;
+    } else {
+      let list = '';
+      if(t.id==='hila') list = `<ol>${AURA.map((a,i)=>`<li><b style="color:${a.col}">${a.name}</b> · ${a.dist}</li>`).join('')}</ol>`;
+      else if(t.id==='ruach') list = `<ul>${RUACH.map((r,i)=>`<li><b>גוף ${t.nums[i]}</b> · ${r.s}</li>`).join('')}</ul>`;
+      else if(t.roles) list = `<h4>12 הרבדים ותפקידם</h4><ol>${ROLES.map(r=>`<li>${r}</li>`).join('')}</ol>`;
+      else if(t.id==='elohit') list = `<h4>12 השדות</h4><ol>${ELOHIT.map(r=>`<li>${r}</li>`).join('')}</ol>`;
+      html = `<h2>${t.name}</h2><p class="meta">${t.world}${t.count===1 || t.world.includes(String(t.count)) ? '' : ' · '+countLbl(t)}</p><p>${t.txt}</p>${list}<div class="acts">${isoBtn()}${allBtn}</div>`;
+    }
+  }
+  el.style.setProperty('--ic', ic);
+  const key = JSON.stringify(s) + (tourI>=0 ? 't' : ''), body0 = el.querySelector('.ibd');
+  const keep = el.dataset.key===key ? [el.scrollTop, body0 ? body0.scrollTop : 0] : null;
+  const m = html.match(/^\s*<h2>[\s\S]*?<\/h2>\s*<p class="meta">[\s\S]*?<\/p>/);
+  const hd = m ? m[0] : '', bd = m ? html.slice(m[0].length) : html;
+  const ae = document.activeElement, fk = ae && el.contains(ae) ? focusKey(ae) : null;
+  el.innerHTML = `<button class="x" aria-label="${compact ? 'סגירת ההסבר' : 'סגירה'}">✕</button><div class="ihandle" aria-hidden="true"></div><div class="ihd">${hd.replace('<h2>', '<h2 id="infoTitle" tabindex="-1">')}${navHtml()}</div><div class="ibd">${bd}</div>`;
+  if(fk){ const n = el.querySelector(fk); if(n) n.focus({preventScroll:true}); }
+  el.dataset.key = key; infoSheet.invalidate();
+  if(keep){ el.scrollTop = keep[0]; const b = el.querySelector('.ibd'); if(b) b.scrollTop = keep[1]; }
+  if(compact && !U.info){ if(!U.closingActive) el.hidden = true; }
+  else {
+    clearTimeout(U.closing); U.closingActive = false;
+    const was = el.hidden; el.hidden = false;
+    if(was && compact) histPush('info');
+    if(sheetMode){
+      if(was){ infoSheet.det = U.nextDet || 'half'; U.nextDet = null; }
+      else if(infoSheet.det==='hidden') infoSheet.det = 'half';
+      if(was){ el.classList.add('dragging'); el.style.transform = `translateY(${infoSheet.full()}px)`; void el.offsetHeight; }
+      infoSheet.apply(true);
+    }
+  }
+  infoW = compact ? 0 : el.offsetWidth;
+}
+
+function syncOut(){
+  $('oSep').textContent = Math.round(S.sep*100)+'%';
+  $('oCut').textContent = Math.round(S.cut*100)+'%';
+  $('oBright').textContent = Math.round(S.bright*100)+'%';
+}
+function sync(){
+  const s = S.sel;
+  TIERS.forEach(t => {
+    const li = $('t-'+t.id);
+    li.classList.toggle('sel', !!s && s.t===t.id);
+    li.querySelector('.eye').setAttribute('aria-pressed', String(!S.hide[t.id].every(Boolean)));
+    li.querySelectorAll('.bd,.sb').forEach(b => { const i = +b.dataset.b.split(':')[1], on = !!s && s.t===t.id && s.b===i; b.classList.toggle('off', S.hide[t.id][i]); b.classList.toggle('on', on);
+      if(on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    const nm = li.querySelector('.nm'); if(s && s.t===t.id && s.b==null) nm.setAttribute('aria-current', 'true'); else nm.removeAttribute('aria-current');
+    li.querySelectorAll('.mini').forEach(b => { const i = +b.dataset.hide.split(':')[1]; b.setAttribute('aria-pressed', String(!S.hide[t.id][i])); });
+    const ex = li.querySelector('.exp'); if(ex){ ex.setAttribute('aria-expanded', String(!!S.open[t.id])); $('subs-'+t.id).hidden = !S.open[t.id]; }
+  });
+  MARKERS.forEach(m => { const li = $('t-'+m.id); li.classList.toggle('sel', !!s && s.t===m.id); li.querySelector('.eye').setAttribute('aria-pressed', String(!S.hide[m.id][0])); });
+  [['vortex','vortex'],['crowns','crowns']].forEach(([id,k]) => { const li = $('t-'+id); li.classList.toggle('sel', !!s && s.t===id); li.querySelector('.eye').setAttribute('aria-pressed', String(S[k])); });
+  if(!s) S.iso = false;
+  const iso = !!(S.iso && s);
+  shells.forEach(sh => {
+    let h = 1;
+    if(s){
+      if(s.t===sh.t.id) h = s.b==null ? 1.7 : (sh.t.id==='hila' ? (s.b===6?2.4:.7) : (s.b===sh.i?2.8:.45));
+      else if(s.p) h = .5;
+      else h = (s.t==='vortex'||s.t==='crowns') ? .35 : .2;
+    }
+    if(sh.t.id==='hila' ? S.hide.hila[6] : S.hide[sh.t.id][sh.i]) h = 0;
+    if(iso && !(s.t===sh.t.id && (s.b==null || s.b===sh.i || (sh.t.id==='hila' && s.b===6)))) h = 0;
+    sh.hi = h;
+  });
+  for(let k=0;k<6;k++){
+    let h = S.hide.hila[k] ? 0 : 1;
+    if(s && h){ if(s.t==='hila') h = s.b==null ? 1.3 : (s.b===k ? 2.6 : .25); else h = s.p ? .6 : .3; }
+    if(iso && !(s.t==='hila' && (s.b==null || s.b===k))) h = 0;
+    auraOn[k] = h;
+  }
+  document.documentElement.classList.toggle('hc', !!S.hc);
+  $('tLegend').setAttribute('aria-pressed', String(!!S.legend)); $('tContrast').setAttribute('aria-pressed', String(!!S.hc));
+  $('tHQ').setAttribute('aria-pressed', String(!!S.hq)); $('tIso').setAttribute('aria-pressed', String(iso));
+  legendSync();
+  document.querySelectorAll('[data-tg]').forEach(b => b.setAttribute('aria-pressed', String(!!S[b.dataset.tg] && !(b.dataset.tg==='auto' && reduce))));
+  document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode===S.mode)));
+  document.querySelectorAll('[data-fm]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.fm===S.fmode && S.fig)));
+  document.querySelectorAll('[data-prot]').forEach(b => b.setAttribute('aria-pressed', String(!!S.prot[b.dataset.prot])));
+  PROT.forEach(p => { if(S.prot[p.id]) ensureProt(p.id); const g = protObjs[p.id]; if(!g) return;
+    const v = !!S.prot[p.id] && (!iso || (s && s.p===p.id)) && !S.explode;
+    if(v && !g.visible && !reduce) g.userData.enter = 0;
+    g.visible = v; });
+  $('sSep').value = S.sep; $('sCut').value = S.cut; $('sBright').value = S.bright;
+  if($('crownName').value !== S.name) $('crownName').value = S.name;
+  syncOut();
+  info();
+  if(compact){ if(!S.sel){ U.info = false; if(sheetMode && ctlSheet.det==='hidden') ctlSheet.set('peek'); histPop('info'); } chipSync(); }
+  describe();
+}
+
+/* guided tour */
+const TOUR = [{intro:true},{t:'hila'},{t:'hila',b:0},{t:'hila',b:1},{t:'hila',b:2},{t:'hila',b:3},{t:'hila',b:4},{t:'hila',b:5},{t:'hila',b:6},{t:'vortex'},{t:'crowns'},
+  {t:'ruach'},{t:'neshama'},{t:'chaya'},{t:'yechida'},{t:'goral'},{t:'elohit'},{t:'elohut'},{t:'atid'},{t:'bechira'},null];
+let tourI = -1, tourT = 0, tourPaused = false;
+let tourD = 5.2;
+const tourDur = () => tourD;
+function tourCalc(){ if(TOUR[tourI] && TOUR[tourI].intro){ tourD = INTRO.on ? INTRO_END + .3 : 1; return; } const b = infoEl.querySelector('.ibd'); const n = b && S.sel ? b.textContent.length : 0; tourD = Math.min(24, Math.max(7, n/17)); }  // phones: time to read the step
+function tourSync(){ const on = tourI>=0; $('vTour').setAttribute('aria-pressed', String(on)); $('bTour').setAttribute('aria-pressed', String(on));
+  $('bTour').innerHTML = on ? '⏹ עצירת הסיור<small>הסיור פעיל · אפשר להשהות מתוך ההסבר</small>' : '▶ סיור מודרך<small>שלב אחרי שלב, עם הסבר לכל רובד</small>';
+  const qt = panel.querySelector('[data-q="tour"]'); if(qt) qt.setAttribute('aria-pressed', String(on)); keepAwake(on || isPres()); }
+function stopTour(){ if(tourI>=0){ tourI = -1; tourPaused = false; tourSync(); if(INTRO.tour){ INTRO.tour = false; endIntro(); } capHide(); if(S.sel) info(); } }
+function tourStep(dir){ const n = tourI+dir; if(n>=TOUR.length || (n>=0 && TOUR[n]===null)){ if(n<TOUR.length) go(null); stopTour(); return; } tourI = Math.max(0, n); tourT = 0; go(TOUR[tourI]); if(tourI>=0 && S.sel) info(); tourCalc(); }
+$('vTour').addEventListener('click', () => {
+  if(tourI>=0){ stopTour(); return; }
+  tourI = 0; tourT = 0; tourPaused = false; S.auto = true; tourSync(); go(TOUR[0]); tourCalc();
+  if(sheetMode && !S.sel) ctlSheet.set('peek');
+});
+function go(step){
+  capHide(); INTRO.tour = false;
+  if(step && step.intro){ select(null, false); if(startIntro()){ INTRO.tour = true; capShow('פתיחה: הרבדים נפתחים מהגוף החוצה, אחד אחרי השני'); } return; }
+  if(INTRO.on) endIntro();
+  if(!step){ select(null,false); fly(null, 1.36, fitD('elohut')); toast('סוף הסיור. אפשר לבחור כל רובד מהרשימה או מהמקרא.', 4000); return; }
+  select(step, true);
+}
+
+/* persistence across republish */
+function save(){ try{ window.claude?.hot?.snapshot?.(() => JSON.parse(JSON.stringify(S))); }catch(e){} }
+function restore(d){
+  if(!d || typeof d!=='object') return;
+  for(const k of ['auto','breath','flow','labels','vortex','mer','crowns','earth','fig','legend','hc','hq']) if(typeof d[k]==='boolean') S[k] = d[k];
+  for(const k of ['sep','cut','bright']) if(typeof d[k]==='number' && isFinite(d[k])) S[k] = d[k];
+  if(['both','bodies','shells'].includes(d.mode)) S.mode = d.mode;
+  if([0,1,2].includes(d.fmode)) S.fmode = d.fmode;
+  if(typeof d.name==='string') S.name = d.name.slice(0,12);
+  if(d.hide) for(const id of TIERS_AND_MARKERS) if(Array.isArray(d.hide[id]) && d.hide[id].length===S.hide[id].length) S.hide[id] = d.hide[id].map(Boolean);
+  if(d.prot) for(const p of PROT) S.prot[p.id] = !!d.prot[p.id];
+  if(d.open) for(const t of TIERS) S.open[t.id] = !!d.open[t.id];
+  const okB = v => v.b==null || (Number.isInteger(v.b) && v.b>=0 && TIERS.some(t => t.id===v.t && v.b < t.count));
+  const okSel = v => v===null || (!!v && typeof v==='object' && ((typeof v.t==='string' && [...TIERS_AND_MARKERS,'vortex','crowns'].includes(v.t) && okB(v)) || (typeof v.p==='string' && PROT.some(p => p.id===v.p) && !!S.prot[v.p])));
+  if(okSel(d.sel)) S.sel = d.sel;
+}
+
+/* =====================================================================
+   LOOP
+   ===================================================================== */
+function resize(){ adaptHold = performance.now(); const w = stage.clientWidth, h = stage.clientHeight; R.setSize(w, h, false); cam.aspect = w/Math.max(1,h); cam.updateProjectionMatrix(); [...tierLabs, ...markerLabs, vxLab, earthLab, ...vxParts, ...crownLabs].forEach(L => L.w = 0);
+  if(typeof ctlSheet!=='undefined'){ ctlSheet.invalidate(); infoSheet.invalidate(); ctlSheet.apply(false); infoSheet.apply(false); } }
+new ResizeObserver(resize).observe(stage);
+
+const mqReduce = matchMedia('(prefers-reduced-motion: reduce)');
+let reduce = mqReduce.matches;
+(mqReduce.addEventListener ? mqReduce.addEventListener('change', e => { reduce = e.matches; sync(); }) : mqReduce.addListener(e => { reduce = e.matches; sync(); }));
+let last = performance.now(), ft = 16.7, dprT = 0, good = 0, viewShift = 0, infoW = 0;
+const VV = {l:0, r:0, t:0, b:0};   // stage edges covered by phone UI, smoothed (px)
+const cssV = {sb:-1, vb:-1};
+const modeA = {sh:1, env:1};                        // animated bodies / envelopes
+const EX = {f:0};                                   // exploded view, 0..1
+const INTRO = {on:false, t:0};                      // the opening: layers inflate from the body outward
+const INTRO_T0 = .8, INTRO_STEP = .62, INTRO_RISE = .85, INTRO_END = INTRO_T0 + 7*INTRO_STEP + INTRO_RISE + .4;
+function introRev(ti){ if(!INTRO.on) return 1; const x = (INTRO.t - (INTRO_T0 + ti*INTRO_STEP))/INTRO_RISE; return x <= 0 ? 0 : x >= 1 ? 1 : x*x*(3-2*x); }
+function startIntro(){ if(reduce) return false; INTRO.on = true; INTRO.t = 0; if(O.d > 4) O.d = 4; O.td = 2.8; S.auto = true; return true; }
+function endIntro(){ if(!INTRO.on) return; INTRO.on = false; capHide(); if(!S.sel && !S.explode) O.td = fitD('elohut'); }
+function exLayout(){
+  const portrait = cv.clientHeight > cv.clientWidth*1.05;
+  return TIERS.map((t, k) => {
+    const f = 1.1/tierOuter(t.id);
+    if(portrait){ const col = k%2, row = Math.floor(k/2); return {x:(.5-col)*2.75, y:(1.5-row)*3.35, f}; }
+    return {x:(3.5-k)*2.55, y:0, f};      // right to left, like Hebrew reading order
+  });
+}
+let skipN = 0;
+let adaptHold = 0, drew = true;
+function adapt(dt){
+  if(HQ || !drew) return;                                  // only frames that were really drawn count
+  if(performance.now() - adaptHold < 600){ dprT = 0; return; }   // let a resize or a sheet move settle first
+  ft = ft*.9 + dt*1000*.1; dprT += dt;
+  if(dprT < 1) return;
+  dprT = 0;
+  const maxD = S.hq ? HQMAX : MAXDPR, minD = S.hq ? Math.min(HQMAX, 1.25) : .55;
+  if(ft > (TOUCHPTR ? 24 : 30) && dpr > minD){ dpr = Math.max(minD, dpr - .15); good = 0; R.setPixelRatio(dpr); resize(); }
+  else if(ft*((dpr+.15)/dpr)**2 < 16.5 && dpr < maxD){ if(++good >= 3){ dpr = Math.min(maxD, dpr + .15); good = 0; R.setPixelRatio(dpr); resize(); } }
+  else good = 0;
+}
+function frame(now){
+  const dt = Math.min(.05, (now-last)/1000); last = now; clock += dt;
+  adapt(dt);
+  if(S.auto && !ptrs.size && !reduce && clock-lastInteract>1.5) O.tth += dt*.16;
+  const k = reduce ? 1 : 1-Math.exp(-dt*3.2);
+  O.th += (O.tth-O.th)*k; O.ph += (O.tph-O.ph)*k; O.d *= Math.exp((Math.log(O.td)-Math.log(O.d))*k); O.ty += (O.tty-O.ty)*k;
+  cam.position.set(O.d*Math.sin(O.ph)*Math.sin(O.th), O.ty + O.d*Math.cos(O.ph), O.d*Math.sin(O.ph)*Math.cos(O.th));
+  cam.lookAt(0, O.ty, 0);
+  cam.near = Math.max(.01, O.d*.004); cam.far = O.d*4+800;
+  { const W = cv.clientWidth, Hc = cv.clientHeight;
+    if(compact){
+      // the explanation / control sheet covers part of the stage: frame the model into the part that stays visible
+      const ins = coverInsets(W, Hc), kv = 1-Math.exp(-dt*9);
+      for(const s of ['l','r','t','b']) VV[s] += (ins[s]-VV[s])*kv;
+      const vw = Math.max(60, W-VV.l-VV.r), vh = Math.max(60, Hc-VV.t-VV.b);
+      cam.aspect = vw/vh; viewShift = 0;
+      if(VV.l+VV.r+VV.t+VV.b > .5) cam.setViewOffset(vw, vh, -VV.l, -VV.t, W, Hc); else cam.clearViewOffset();
+    } else {
+      VV.l = VV.r = VV.t = VV.b = 0; cam.aspect = W/Math.max(1,Hc);
+      if(QZ.on && !quizEl.hidden) infoW = quizEl.offsetWidth;
+      const open = infoW > 0 && !document.body.classList.contains('pres');
+      viewShift += ((open ? Math.min(infoW+12, W*.42)/2 : 0) - viewShift)*k;
+      if(viewShift > .5) cam.setViewOffset(W, Hc, -viewShift, 0, W, Hc); else { cam.clearViewOffset(); viewShift = 0; }
+    } }
+  cam.updateProjectionMatrix();
+
+  if(tourI>=0 && !tourPaused && !(sheetMode && !infoEl.hidden && infoSheet.visH() > stage.clientHeight*.8)){ tourT += dt; if(tourT>tourDur()) tourStep(1); }
+  if(tourI>=0){ const tb = infoEl.querySelector('.tbar b'); if(tb) tb.style.width = (Math.min(1, tourT/tourDur())*100).toFixed(1)+'%'; }
+  if(sheetMode){ const sb = Math.round(Math.max(ctlSheet.visH(), infoSheet.visH())), vb = Math.round(VV.b);
+    if(sb!==cssV.sb){ cssV.sb = sb; stage.style.setProperty('--sb', sb+'px'); }
+    if(vb!==cssV.vb){ cssV.vb = vb; stage.style.setProperty('--vb', vb+'px'); } }
+
+  const tm = reduce ? 0 : clock, ft2 = S.flow ? tm : 0;
+  const near = Math.min(1, (5.5/O.d)**1.5);
+  const cyc = 9, ph = (tm % cyc)/cyc;
+  const wave = Math.log(.85) + ph*(Math.log(110)-Math.log(.85));
+  const br = S.bright;
+  // bodies <-> envelopes fade, and the bodies swell into the egg while they fade out
+  const kM = reduce ? 1 : 1-Math.exp(-dt*3);
+  modeA.sh += ((S.mode==='bodies' ? 0 : 1) - modeA.sh)*kM; modeA.env += ((S.mode==='shells' ? 0 : 1) - modeA.env)*kM;
+  const shellMul = modeA.sh < .003 ? 0 : modeA.sh, envMul = modeA.env < .003 ? 0 : modeA.env, morphV = 1 - modeA.env;
+  // exploded view: each layer moves to its own place in a row (or a 2x4 grid on a tall screen)
+  EX.f += ((S.explode ? 1 : 0) - EX.f)*(reduce ? 1 : 1-Math.exp(-dt*2.6)); if(Math.abs(EX.f-(S.explode?1:0)) < .001) EX.f = S.explode ? 1 : 0;
+  const ef = EX.f*EX.f*(3-2*EX.f), exL = ef > .0005 ? exLayout() : null;
+  const cutc = ef > .01 ? 2 : 1.15 - 2*S.cut;
+  if(INTRO.on){ INTRO.t += dt;
+    const kk = Math.min(7, Math.max(0, (INTRO.t-INTRO_T0)/INTRO_STEP)), k0 = Math.floor(kk), k1 = Math.min(7, k0+1), fr = kk-k0;
+    const d0 = fitD(TIERS[k0].id)*1.1, d1 = fitD(TIERS[k1].id)*1.1;
+    if(INTRO.t > .5) O.td = Math.exp(Math.log(d0) + (Math.log(d1)-Math.log(d0))*fr);
+    if(INTRO.t > INTRO_END) endIntro(); }
+  const pr = R.getPixelRatio();
+  const hilaNear = Math.min(1, Math.max(0, (7 - O.d)/3));
+  shells.forEach(sh => {
+    let a = sepR(sh.a);
+    if(sh.t.breath && S.breath) a *= 1 + .045*Math.sin(tm*2*Math.PI/cyc);
+    const rv = introRev(sh.ti);
+    a *= (.6 + .4*rv) * (.85 + .15*modeA.sh);
+    if(exL){ const L = exL[sh.ti]; a *= 1 + (L.f-1)*ef; sh.mesh.position.set(L.x*ef, L.y*ef, 0); }
+    else if(sh.mesh.position.x || sh.mesh.position.y) sh.mesh.position.set(0, 0, 0);
+    sh.mesh.scale.set(a, a*EGGY, a);
+    const u = sh.m.uniforms;
+    u.sc.value.set(a, a*EGGY, a); u.a0.value = a; u.cutc.value = cutc;
+    let w = 1;
+    if(S.breath){ const d = Math.log(sh.a)-wave; w = 1 + .75*Math.exp(-d*d/.06); }
+    // C) a layer that surrounds the camera covers the whole screen at almost no visible strength: skip it (unless selected)
+    const inside = O.d < a*.92 && !(S.sel && S.sel.t===sh.t.id);
+    if(sh.t.id==='hila') u.op.value = sh.t.op*(.5 + .5*hilaNear);   // seen from outside, the hila stays gold instead of white
+    u.hi.value = inside ? 0 : sh.hi*w*br*shellMul*rv;
+    u.cf.value = .05 + .95*Math.min(1, Math.max(0, (O.d/a-1.05)/1.3));
+    sh.mesh.visible = u.hi.value > .002;
+    if(sh.env){
+      const e = sh.env.m.uniforms, kk = a*EGGY*.86/ENVH;
+      e.k.value = kk; e.a0.value = a; e.cutc.value = cutc; e.time.value = ft2; e.flow.value = S.flow ? 1 : 0; e.morph.value = morphV;
+      sh.env.mesh.position.copy(sh.mesh.position);
+      e.hi.value = inside ? 0 : sh.hi*w*br*envMul*sh.env.op*rv*(sh.t.id==='hila' ? .55 + .45*hilaNear : 1);
+      e.cf.value = Math.min(1, Math.max(0, (O.d/(kk*1.15)-1)/1.2));
+      sh.env.mesh.visible = e.hi.value*e.cf.value > .003;
+    }
+  });
+  const wIn = S.breath ? 1 + .35*Math.exp(-((Math.log(.5)-wave)**2)/.15) : 1;
+  const vu = vm.uniforms;
+  vu.time.value = tm; vu.cutc.value = cutc; vu.bright.value = br*wIn*(.3+.7*near)*(S.hc ? .65 : 1)*(.3+.7*Math.min(1, Math.max(0, (O.d-.6)/1.5)));
+  vu.on.value = auraOn; vu.fmode.value = S.fmode; vu.figOn.value = S.fig ? 1 : 0;
+  vu.brf.value = S.breath && !reduce ? Math.sin(tm*2*Math.PI/5.5) : 0;
+  const hx = exL ? exL[0].x*ef : 0, hy = exL ? exL[0].y*ef : 0;
+  vol.position.set(hx, hy, 0); vu.off.value.set(hx, hy, 0);
+  for(const o of [chak, meridians, fountain, spokes, crowns, spiral]) o.position.set(hx, hy, 0);
+  earth.position.set(hx, EARTH_Y + hy, 0);
+  vu.fig.value = S.fmode===2 ? 1 : .97;
+  vol.visible = S.fig || auraOn.some(x=>x>0);
+  const isoF = !!(S.iso && S.sel), isoT = isoF ? S.sel.t : null;
+  const eggOn = !S.hide.hila[6] && shellMul;
+  fm.uniforms.time.value = ft2; fm.uniforms.cutc.value = cutc; fm.uniforms.pr.value = pr;
+  fm.uniforms.hi.value = (eggOn?1:0)*(S.flow?1:.25)*Math.min(1,br)*near;
+  fountain.visible = !!eggOn && (!isoF || isoT==='hila');
+  spokes.visible = !!eggOn && S.cut < .05 && (!isoF || isoT==='hila') && !S.hc; spm.opacity = .07*near*Math.min(1.5,br)*(S.sel&&S.sel.t!=='hila'?.3:1);
+  const vh = S.vortex && (!isoF || isoT==='vortex') ? (S.sel ? (S.sel.t==='vortex'?1.6:.6) : 1) : 0;
+  const vclose = .28 + .72*Math.min(1, Math.max(0, (O.d-.8)/3.2));
+  vxm.uniforms.time.value = tm; vxm.uniforms.flow.value = S.flow?1:0; vxm.uniforms.hi.value = vh*vclose;
+  tlm.uniforms.time.value = tm; tlm.uniforms.flow.value = S.flow?1:0; tlm.uniforms.hi.value = vh*(.5+.5*vclose);
+  chm.uniforms.hi.value = vh ? Math.min(1.4, vh+.4) : 0;
+  vcol.visible = tubes.visible = vh>0 && ef < .02; chak.visible = vh>0;
+  spM.uniforms.time.value = tm; spM.uniforms.ps.value = R.domElement.height/(2*Math.tan(20*Math.PI/180));
+  spM.uniforms.hi.value = vh && S.flow && !reduce ? .85*Math.min(1.3, vh+.25)*(.5+.5*vclose) : 0; spiral.visible = spM.uniforms.hi.value > 0;
+  // crowns: the 12 fibres light one after another, then the name flares
+  if(CFX.t >= 0){ CFX.t += dt;
+    const boost = CFX.t < 3.6 ? 1 : Math.max(0, 1-(CFX.t-3.6)/1.2);
+    fibMat.uniforms.lit.value = CFX.t*5.2; fibMat.uniforms.boost.value = boost;
+    const fl = Math.max(0, Math.min(1, (CFX.t-2.3)/.4)) * (CFX.t < 4.4 ? 1 : Math.max(0, 1-(CFX.t-4.4)/.8));
+    crownLetters.children.forEach((sp, i) => { const b = sp.userData.s0 || (sp.userData.s0 = sp.scale.clone()); sp.scale.copy(b).multiplyScalar(1 + .32*fl*(.8+.2*Math.sin(clock*9+i))); });
+    if(crownFlame){ const u = crownFlame.material.uniforms.op; if(crownFlame.userData.op0 == null) crownFlame.userData.op0 = u.value; u.value = crownFlame.userData.op0*(1 + 2.4*fl); }
+    if(CFX.t > 5.4){ CFX.t = -1; fibMat.uniforms.lit.value = -1; fibMat.uniforms.boost.value = 0; } }
+  meridians.visible = S.mer && S.fig && (!isoF || isoT==='vortex');
+  merMat.uniforms.op.value = (S.sel && S.sel.t==='vortex' ? .85 : .45)*Math.min(1.3,br)*(.3+.7*Math.min(1, Math.max(0, (O.d-.7)/1.6)));
+  crowns.visible = S.crowns && (!isoF || isoT==='crowns');
+  crownRingMat.uniforms.op.value = (S.sel && S.sel.t==='crowns' ? 1.4 : .9);
+  earth.visible = S.earth && !isoF;
+  // markers beside the outermost envelope
+  const eA = shells.find(s=>s.t.id==='elohut').mesh.scale.x;
+  markerObjs.forEach(o => { o.g.position.set(o.mk.side*eA*1.13, 0, 0); o.g.scale.setScalar(eA*.035);
+    const hi = S.hide[o.mk.id][0] || (isoF && isoT!==o.mk.id) || ef > .02 ? 0 : (S.sel ? (S.sel.t===o.mk.id ? 1.6 : .4) : 1); o.g.visible = hi>0;
+    o.s.material.uniforms.op.value = .85*hi*br*introRev(7); o.r.material.uniforms.op.value = .7*hi*br*introRev(7); });
+  BBS.forEach(g => g.rotation.y = O.th);
+  // protections
+  for(const id in protObjs){ const g = protObjs[id];
+    if(ef > .02){ g.visible = false; continue; }
+    if(!g.visible) continue;
+    const sb = g.userData.scaleTo ? tierOuter(g.userData.scaleTo)*1.04 : 1;
+    let sc = sb;
+    if(g.userData.enter != null){
+      g.userData.enter += dt; const x = Math.min(1, g.userData.enter/1.3), eo = 1-Math.pow(1-x, 3), c1 = 1.70158;
+      sc = sb*Math.max(.001, 1 + (c1+1)*Math.pow(x-1, 3) + c1*Math.pow(x-1, 2));
+      g.rotation.y = (1-eo)*1.8;
+      if(g.userData.cubes) g.userData.cubes.forEach((c, i) => { c.rotation.y = c.userData.r0 + (1-eo)*(i ? 2.2 : -2.2); c.rotation.x = (1-eo)*(i ? .9 : -.9); });
+      if(x >= 1){ g.userData.enter = null; g.rotation.y = 0; if(g.userData.cubes) g.userData.cubes.forEach(c => { c.rotation.y = c.userData.r0; c.rotation.x = 0; }); }
+    }
+    g.scale.setScalar(sc);
+    const ws = g.scale.x;
+    g.traverse(o => { if(o.userData.spin) o.rotation.y = tm*o.userData.spin; if(o.isPoints && o.material.uniforms && o.material.uniforms.ws) o.material.uniforms.ws.value = ws; }); }
+  TM.forEach(m => { m.uniforms.time.value = ft2; });
+  PRM.forEach(m => { m.uniforms.pr.value = pr; });
+  chm.uniforms.time.value = tm; earthMat.uniforms.time.value = tm;
+
+  const covH = stage.clientHeight*.8, covered = sheetMode && !isPres() && !ctlSheet.drag && !infoSheet.drag && (ctlSheet.visH() > covH || (!infoEl.hidden && infoSheet.visH() > covH));
+  drew = !covered || (++skipN % 3)===0;
+  if(drew){ R.render(scene, cam); placeLabels(); }
+  requestAnimationFrame(frame);
+}
+
+if(/dbg/.test(location.hash)) window.__soul = {O, S, sync, shells, vm, scene, cam, scr, markerLabs, markerObjs, U, ctlSheet, infoSheet, VV, get mode(){ return {compact, sheetMode, side}; }, get tour(){ return {tourI, tourPaused}; }, INTRO, EX, QZ, CFX, modeA, setExplode, quizStart, protObjs, fibMat};
+function start(d){
+  restore(d);
+  if(S.hq){ dpr = HQMAX; R.setPixelRatio(dpr); }
+  setCrownName(S.name);
+  layoutMode();
+  sync(); resize(); uiAfterSel();
+  const l = $('load'); if(l) l.remove();
+  O.td = 24;
+  if(S.sel) select(S.sel, true); else if(!/dbg/.test(location.hash) || /intro/.test(location.hash)) startIntro();
+  if(compact && TOUCHPTR) setTimeout(() => toast('גררו לסיבוב · צביטה להגדלה · נגיעה בתווית בוחרת רובד', 4600), 1400);
+  requestAnimationFrame(t => { last = t; frame(t); });
+}
+const boot = () => window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+(document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 40px "Frank Ruhl Libre"', 'אבגדהוזחטיכלמנסעפצקרשת'), document.fonts.load('700 20px Assistant', 'אבגדהוזחטיכלמנסעפצקרשת')]).catch(()=>{}) : Promise.resolve())
+  .then(boot, boot);
+})();
+</script>
+</body>
+</html>
