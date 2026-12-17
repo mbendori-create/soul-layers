@@ -4,7 +4,8 @@
 //   button closes the explanation and stays on the page.
 // - desktop: the three quality levels differ in sharpness and the high levels step down on a slow device; the
 //   exploded view, "הכל ביחד", the rotation-speed slider and the 360 button each end a journey properly; the
-//   exploded view shows all ten names without overlap at 150% name size on screens 1100-1440 px wide.
+//   exploded view shows all ten names without overlap at 150% name size on screens 1100-1440 px wide, and frames the
+//   eggs again when the window size changes.
 // Prints PASS/FAIL lines. Exit code 1 if anything failed.
 //   node tests/ui/history_journeys.js            (desktop 1440x900)
 //   MOBILE=1 node tests/ui/history_journeys.js   (phone 390x844)
@@ -98,6 +99,11 @@ const check = (ok, what, extra='') => { if(!ok) failed++; console.log((ok ? 'PAS
         .map(e => { const r = e.getBoundingClientRect(); return {t:e.textContent.trim(), l:r.left, r:r.right, y0:r.top, y1:r.bottom}; }));
       const hit = []; boxes.forEach((a, i) => boxes.slice(i+1).forEach(c => { if(a.l < c.r - 1 && c.l < a.r - 1 && a.y0 < c.y1 - 1 && c.y0 < a.y1 - 1) hit.push(a.t + ' / ' + c.t); }));
       check(boxes.length===10 && !hit.length, `exploded view at 150% names, ${w}x${h}: ten names, none overlap`, boxes.length + ' ' + hit.join(', '));
+      // the camera frames the row again for the new size: every egg's centre is inside the picture
+      const fr = await p.evaluate(() => { const s = window.__soul, V = s.cam.position.constructor, W = document.getElementById('cv').clientWidth;
+        const xs = s.EXl().map(e => s.scr(new V(e.x, e.y, 0))[0]); return {td:s.O.td, fit:s.exFit(), min:Math.min(...xs), max:Math.max(...xs), W}; });
+      check(Math.abs(fr.td - fr.fit) < fr.fit*.01 && fr.min > 0 && fr.max < fr.W, `exploded view ${w}x${h}: framed again for the new size, all eggs in the picture`,
+        `eggs ${Math.round(fr.min)}..${Math.round(fr.max)} of ${fr.W}px`);
       if(w===1100 && h===700) await p.screenshot({path:path.join(OUT, 'desktop_exploded_150_1100x700.png')});
     }
   }
