@@ -1,4 +1,4 @@
-// Checks the torus field button, the outer fields (destiny 7, future 12, blessing 7, soul-divinity ∞),
+// Checks the torus field button, the outer fields (destiny 7, future 12, blessing 7, soul-divinity ∞), the Creator's tour stop,
 // the quiz, the guided tour and the names in the exploded view. Prints PASS/FAIL lines and saves
 // screenshots to tests/ui/out/. Exit code 1 if anything failed.
 //   node tests/ui/fields_torus.js            (desktop 1440x900)
@@ -61,7 +61,8 @@ const check = (ok, what, extra='') => { if(!ok) failed++; console.log((ok ? 'PAS
     document.getElementById('bTour').click();
     for(let i=0; i<s.TOUR.length+2 && s.tour.tourI >= 0; i++){ if(s.S.sel) out.push(s.S.sel.t); s.tourStep(1); await new Promise(r => requestAnimationFrame(r)); }
     return out; });
-  for(const id of ['goral','elohit','elohut','atid','bracha','bechira']) check(stops.includes(id), `tour: stops at ${id}`);
+  for(const id of ['goral','elohit','elohut','atid','bracha','creator']) check(stops.includes(id), `tour: stops at ${id}`);
+  check(!stops.includes('bechira'), 'tour: no stop at the removed choice fields');
 
   // 6. exploded view: every name shows and no two names overlap
   await p.evaluate(() => window.__soul.setExplode(true)); await settle();
