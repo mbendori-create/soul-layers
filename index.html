@@ -1621,7 +1621,9 @@ function fitR(a, wide=1){ const tn = Math.tan(20*Math.PI/180), v = visRect(), as
   return Math.max(a*EGGY*1.06/(tn*.9), a*1.06*wide/(tn*.92*asp)); }
 const crY = () => tierOuter(OUTER)*EGGY*1.22;          // the height of the Creator's two lights, just beyond the outermost envelope
 // the whole model; with the Creator shown, its two lights are in the frame as well
-function fitAll(){ const d = fitR(tierOuter(OUTER), 1.35); return S.creator ? Math.max(d, crY()*1.1/(Math.tan(20*Math.PI/180)*.9)) : d; }
+function fitAll(){ const d = fitR(tierOuter(OUTER), 1.35); if(!S.creator) return d;
+  const tn = Math.tan(20*Math.PI/180), v = visRect(), top = 8 + 14*S.lab + (sheetMode ? 46 : side ? 44 : 0), m = Math.max(.5, 1 - 2*top/v.h);
+  return Math.max(d, crY()*1.1/(tn*.9), crY()*1.04/(tn*m)); }        // the top light's centre at least `top` px below the picture's top edge
 const fitD = id => id===OUTER ? fitAll() : fitR(tierOuter(id), 1);
 // the Creator from afar: both lights and the whole ring around the model
 function fitCreator(){ const tn = Math.tan(20*Math.PI/180), v = visRect(), asp = v.w/Math.max(1,v.h);
@@ -1643,7 +1645,8 @@ function view(v){
   else if(v==='below'){ fly(null, Math.PI-.14, null, 0); S.auto = false; }
   else if(v==='body'){ fly(.3, 1.48, bodyD(), .02); S.auto = false; }
   else if(v==='hila'){ fly(.4, 1.45, fitD('hila')); }
-  else if(v==='creator'){ S.creator = true; fly(.55, 1.4, fitCreator()); S.auto = true; }
+  else if(v==='creator'){ if(S.explode) setExplode(false); if(S.iso && !(S.sel && S.sel.t==='creator')) S.iso = false;
+    S.creator = true; fly(.55, 1.4, fitCreator()); S.auto = true; }
   else { fly(.55, 1.36, fitD(OUTER)); S.auto = true; }
   sync(); save();
 }
@@ -1657,6 +1660,7 @@ function camStart(m){
   endIntro();
   if(QZ.on) quizEnd(true);
   if(m!=='cine' && S.sel) select(null, false);
+  if(m!=='cine') S.creator = true;                 // "עד הבורא" / "מהבורא": the journey ends (or starts) at the Creator
   CAMA.on = m; CAMA.t = 0; CAMA.uc = userCam; CAMA.sel = S.sel; CAMA.th0 = O.tth; CAMA.auto0 = S.auto; S.auto = false;
   if(m==='cine'){ const lo = Math.log(fitD('yechida')), hi = Math.log(farD()), w = Math.min(1, Math.max(0, (Math.log(O.d)-lo)/(hi-lo))); CAMA.t = Math.acos(1-2*w)/.08; }
   camSync();
@@ -1754,7 +1758,7 @@ function placeLabels(){
   const put = (L, ok, x, y) => {
     if(ok && !L.w) L.w = L.el.offsetWidth || 90;
     const w = L.w, h = 24*S.lab;
-    if(ok && x>VV.l-10 && x+w<W-VV.r+4 && y>VV.t+8+(sheetMode ? 46 : 0) && y<Hh-8 && fits(x, y-h/2, w, h)){ L.el.style.transform = `translate(${x.toFixed(1)}px,${(y-h/2).toFixed(1)}px)`; L.el.style.opacity = 1; L.on = true; L.x0 = x; L.y0 = y-h/2; }
+    if(ok && x>VV.l-10 && x+w<W-VV.r+4 && y>VV.t+8+(sheetMode ? 46 : side ? 44 : 0) && y<Hh-8 && fits(x, y-h/2, w, h)){ L.el.style.transform = `translate(${x.toFixed(1)}px,${(y-h/2).toFixed(1)}px)`; L.el.style.opacity = 1; L.on = true; L.x0 = x; L.y0 = y-h/2; }
     else { L.el.style.opacity = 0; L.on = false; }
   };
   const close = O.d < 7.5;
@@ -1766,7 +1770,7 @@ function placeLabels(){
   vxParts.forEach(L => { const s = scr(o2.set(0,L.y,0).addScaledVector(cR, .06)); put(L, show && S.vortex && (vsel || O.d<4.2) && s[2]<1, s[0]+4, s[1]); });
   markerLabs.forEach(L => { L.o.g.getWorldPosition(o2); const s = scr(o2); const ok = show && !S.hide[L.o.mk.id][0] && s[2]<1; if(ok && !L.w) L.w = L.el.offsetWidth || 90; put(L, ok, L.o.mk.side>0 ? s[0]-L.w+4 : s[0]-4, s[1]); });
   // the Creator: a name beside each of the two lights (beside the right side, or else the left side)
-  { const on = show && crSrc[0].visible && CRE.on > .5;
+  { const on = show && crSrc[0].visible && CRE.on > .5 && Math.sin(O.ph) > .72 && introRev(OUTER_I) > .6;   // from above or below the lights sit over the model
     creatorLabs.forEach(L => {
       if(!on){ put(L, false); return; }
       const s = scr(o2.set(0, L.sg*CRE.y, 0)); if(s[2] >= 1){ put(L, false); return; }
@@ -1774,7 +1778,7 @@ function placeLabels(){
       if(!L.w) L.w = L.el.offsetWidth || 60;
       put(L, true, s[0] + rp + 4, s[1]); if(!L.on) put(L, true, s[0] - rp - 4 - L.w, s[1]);
     }); }
-  const top = VV.t + 8 + (sheetMode ? 46 : 0), bottom = Hh - 8;
+  const top = VV.t + 8 + (sheetMode ? 46 : side ? 44 : 0), bottom = Hh - 8;
   // the 7 hila bodies: a ladder on the left, each pointing at its own body at its own height
   const aura = [];
   if(show && close) auraLabs.forEach(L => {
@@ -1790,7 +1794,7 @@ function placeLabels(){
   // the layers: a ladder on the right, each pointing at its outer envelope
   const tiers = [];
   if(show) tierLabs.forEach((L, k) => {
-    const t = L.t; if(S.hide[t.id].every(Boolean) || introRev(k) < .6) return;
+    const t = L.t; if(S.hide[t.id].every(Boolean) || introRev(k) < .6 || (S.iso && S.sel && S.sel.t!==t.id)) return;
     const sh = shells.filter(s=>s.t===t), last = sh[t.lab ?? sh.length-1];
     if(O.d < last.mesh.scale.x*.92 && !(S.sel && S.sel.t===t.id)) return;   // the camera is inside this layer
     const A = last.mesh.scale.x, Bv = last.mesh.scale.y, th = .3;
@@ -1910,12 +1914,13 @@ function setTorus(on){
   toast(on ? 'שדה טורוס: האור יורד בציר הוורטקס, יוצא למטה, עולה סביב כל הרבדים ונכנס שוב מלמעלה. השדה נושם יחד עם האלוהות הנשמתית.' : 'שדה הטורוס כבוי', on ? 5200 : 0);
 }
 ['bTorus','oTorus','vTorus'].forEach(id => $(id).addEventListener('click', () => setTorus(!S.torus)));
+let exCam = -1;                                     // the camera state the exploded view was framed for
 function setExplode(on){
   if(on === !!S.explode) return;
   if(on){ camStop(true); stopTour(); endIntro(); if(QZ.on) quizEnd(true); S.iso = false; S.sel = null; U.info = false; S.auto = false; }
   S.explode = on; sync(); save(); uiAfterSel();
   $('tExplode').setAttribute('aria-pressed', String(on));
-  if(on){ userCam++; fly(0, Math.PI/2, exFit(), 0); if(sheetMode) ctlSheet.set('peek'); toast('מבט מפורק: כל רובד לחוד, מבפנים החוצה. נגיעה בשם בוחרת אותו.', 4500); }
+  if(on){ userCam++; exCam = userCam; fly(0, Math.PI/2, exFit(), 0); if(sheetMode) ctlSheet.set('peek'); toast('מבט מפורק: כל רובד לחוד, מבפנים החוצה. נגיעה בשם בוחרת אותו.', 4500); }
   else { fly(.55, 1.36, fitD(OUTER)); S.auto = true; sync(); }
 }
 function exFit(){
@@ -2039,7 +2044,8 @@ const srch = $('search'), srchIn = $('srchIn'), srchRes = $('srchRes');
 let srchFrom = null;
 function searchRun(){
   const q = NORM(srchIn.value), terms = q ? q.split(' ') : [];
-  const hits = terms.length ? SIDX.filter(x => terms.every(w => x.key.includes(w))).slice(0, 40) : SIDX.filter(x => !x.sel.b && !x.sel.p).slice(0, 12);
+  const rk = x => { const t = NORM(x.title); return t===q ? 0 : t.startsWith(q) ? 1 : t.includes(q) ? 2 : 3; };   // names that match come before texts that mention them
+  const hits = terms.length ? SIDX.filter(x => terms.every(w => x.key.includes(w))).sort((a, b) => rk(a) - rk(b)).slice(0, 40) : SIDX.filter(x => !x.sel.b && !x.sel.p).slice(0, 12);
   srchRes.innerHTML = hits.length ? hits.map(x => `<li><button data-si="${SIDX.indexOf(x)}" style="--c:${x.col}"><b>${esc(x.title)}</b><small>${esc(String(x.sub).slice(0, 110))}</small></button></li>`).join('')
     : '<li class="none">לא נמצא. נסו מילה אחרת, למשל "רגשי", "שפע" או "כתר".</li>';
 }
@@ -2656,7 +2662,9 @@ function restore(d){
 /* =====================================================================
    LOOP
    ===================================================================== */
-function resize(){ adaptHold = performance.now(); const w = stage.clientWidth, h = stage.clientHeight; applyDpr(); R.setSize(w, h, false); cam.aspect = w/Math.max(1,h); cam.updateProjectionMatrix(); [...tierLabs, ...auraLabs, ...markerLabs, vxLab, earthLab, ...vxParts, ...crownLabs, ...creatorLabs].forEach(L => L.w = 0);
+function resize(){ adaptHold = performance.now(); const w = stage.clientWidth, h = stage.clientHeight; applyDpr(); R.setSize(w, h, false); cam.aspect = w/Math.max(1,h); cam.updateProjectionMatrix();
+  if(S.explode && userCam===exCam) O.td = exFit();     // a new window size or a turned phone: frame the row (or the two columns) again, unless the user zoomed
+  [...tierLabs, ...auraLabs, ...markerLabs, vxLab, earthLab, ...vxParts, ...crownLabs, ...creatorLabs].forEach(L => L.w = 0);
   if(typeof ctlSheet!=='undefined'){ ctlSheet.invalidate(); infoSheet.invalidate(); ctlSheet.apply(false); infoSheet.apply(false); } }
 new ResizeObserver(resize).observe(stage);
 
@@ -2825,7 +2833,7 @@ function frame(now){
       va.set(0, 0, 0).applyMatrix4(mi); const z0 = -va.z, y0 = va.y;
       vb3.set(0, Yc, 0).applyMatrix4(mi); const zt = -vb3.z, yt = vb3.y;
       vb3.set(0, -Yc, 0).applyMatrix4(mi); const zb = -vb3.z, yb = vb3.y;
-      const cy = zt > z0*.2 && zb > z0*.2 ? ((yt*z0/zt + yb*z0/zb)/2 - y0)*sstep(.5, .85, Math.sin(O.ph)) : 0;
+      const wz = sstep(.2, .6, Math.min(zt, zb)/z0), cy = wz > 0 ? ((yt*z0/zt + yb*z0/zb)/2 - y0)*sstep(.5, .85, Math.sin(O.ph))*wz : 0;
       const hu = crHaloMat.uniforms; hu.sz.value = Rt*4.4; hu.rx.value = Rt*1.02; hu.ry.value = Rt*Math.hypot(EGGY*Math.sin(O.ph), Math.cos(O.ph)); hu.cy.value = cy;
       hu.t.value = tm; hu.hi.value = .3*G*rvC*csel*brth*Math.min(1.3, br);
     }
@@ -2889,7 +2897,7 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 
-if(/dbg/.test(location.hash)) window.__soul = {CRE, crSrc, crHalo, crSrcMat, crHaloMat, vxm, CAMA, camStart, camStop, fitAll, fitCreator, creatorLabs, tierLabs, QL, setQ, get dpr(){ return dpr; }, R, labScale, O, S, sync, shells, vm, scene, cam, scr, markerLabs, markerObjs, U, ctlSheet, infoSheet, VV, get mode(){ return {compact, sheetMode, side}; }, get tour(){ return {tourI, tourPaused}; }, INTRO, EX, QZ, CFX, modeA, setExplode, quizStart, protObjs, fibMat, TOR, torObjs, setTorus, select, view, EXl:() => exLayout(), qMake, tourStep, TOUR};
+if(/dbg/.test(location.hash)) window.__soul = {CRE, crSrc, crHalo, crSrcMat, crHaloMat, vxm, CAMA, camStart, camStop, fitAll, fitCreator, creatorLabs, tierLabs, QL, setQ, get dpr(){ return dpr; }, R, labScale, O, S, sync, shells, vm, scene, cam, scr, markerLabs, markerObjs, U, ctlSheet, infoSheet, VV, get mode(){ return {compact, sheetMode, side}; }, get tour(){ return {tourI, tourPaused}; }, INTRO, EX, QZ, CFX, modeA, setExplode, exFit, quizStart, protObjs, fibMat, TOR, torObjs, setTorus, select, view, EXl:() => exLayout(), qMake, tourStep, TOUR};
 function start(d){
   restore(d);
   dpr = qStart(S.q); labScale();
