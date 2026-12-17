@@ -1,5 +1,5 @@
 // Offline copy for the home-screen app. Serve this file next to index.html (same folder, https).
-const CACHE = 'soul-layers-v4';
+const CACHE = 'soul-layers-v5';
 const FILES = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon-64.png'];
 const PAGE = new URL('./', self.registration.scope).href;
 
