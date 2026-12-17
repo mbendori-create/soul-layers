@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="/*__ICON180__*/" data-own>
 <link rel="manifest" id="mf" href="/*__MANIFEST__*/" data-own>
 <title data-own>רבדי הנשמה · מודל תלת-ממדי 360</title>
-<meta name="claude:search" data-own content="מודל תלת-ממדי אינטראקטיבי של כל רבדי הנשמה: הילה ושבעת גופי הנפש, רוח (שדות 8–12), נשמה, חיה ויחידה עם 12 רבדים כל אחת, 7 שדות הגורל, 12 שדות הנשמה האלוהית ואלוהות נשמתית, סביב דמות אדם מפורטת עם ורטקס, צ׳קרות, מרידיאנים, כתרי הנשמה וכדור הארץ. כל רובד בנוי כגוף עם מעטפת שדה משלו, עם כפתור הכל ביחד, חתך עומק, מרווח בין שכבות, הגנות (מגן אברהם, מרכבת אליהו ועוד), מצב מציג נקי והורדת המודל כקובץ אחד. בטלפון המודל ממלא את המסך: ההסבר נפתח בגיליון תחתון שלא מסתיר את הגוף, עם מעבר בין גופים, סיור מודרך, נגיעה בתווית לבחירה ושמירת תמונה.">
+<meta name="claude:search" data-own content="מודל תלת-ממדי אינטראקטיבי של כל רבדי הנשמה: הילה ושבעת גופי הנפש, רוח (שדות 8–12), נשמה, חיה ויחידה עם 12 רבדים כל אחת, 7 שדות הגורל, 12 שדות הנשמה האלוהית, והאלוהות הנשמתית שנמשכת עד אין-סוף ובתוכה 12 שדות העתיד ו-7 שדות הברכה, סביב דמות אדם מפורטת עם ורטקס, צ׳קרות, מרידיאנים, כתרי הנשמה וכדור הארץ. כל רובד בנוי כגוף עם מעטפת שדה משלו (שדות הגורל, העתיד והברכה הם מעטפות בלבד), עם כפתור הכל ביחד, שדה טורוס נושם של אור, חתך עומק, מרווח בין שכבות, הגנות (מגן אברהם, מרכבת אליהו ועוד), מצב מציג נקי והורדת המודל כקובץ אחד. בטלפון המודל ממלא את המסך: ההסבר נפתח בגיליון תחתון שלא מסתיר את הגוף, עם מעבר בין גופים, סיור מודרך, נגיעה בתווית לבחירה ושמירת תמונה.">
 <style data-own>
 /*__FONTS__*/
 :root{color-scheme:dark;--bg:#060a22;--panel:#0c1236;--panel2:#121a48;--ink:#f4efdd;--mute:#aab2dc;--gold:#f5c542;--line:#262f6a}
@@ -188,6 +188,10 @@ body.pres #presExit{display:grid}
 .hero2 small{font-weight:400;font-size:12.5px;color:var(--mute)}
 .hero2[aria-pressed=true]{background:#f5c542;color:#16110a}
 .hero2[aria-pressed=true] small{color:#3a2a06}
+.hero2.tor{border-color:#8fd0ff;color:#cfeaff}
+.hero2.tor[aria-pressed=true]{background:linear-gradient(135deg,#d9f1ff,#8fd0ff 55%,#ffd98c);color:#08142a}
+.hero2.tor[aria-pressed=true] small{color:#102a44}
+.ib[aria-pressed=true]{background:#8fd0ff;color:#08142a;border-color:#cfeaff}
 @media (display-mode:standalone){.inst{display:none!important}}
 #sab{position:absolute;width:0;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none}
 #presExit.show{opacity:.9}
@@ -293,13 +297,14 @@ body.pres #presExit{display:grid}
  </nav>
  <div class="shb">
  <h1>רבדי הנשמה</h1>
- <p class="sub">כל גופי הנשמה במודל אחד, וכל גוף עם מעטפת השדה שלו: הילה ושבעת גופי הנפש, הרוח, הנשמה, החיה והיחידה, שדות הגורל, הנשמה האלוהית והאלוהות הנשמתית. כולם סביב ציר הוורטקס, עם כתר עליון מעל הראש וכתר תחתון מתחת לכפות הרגליים.</p>
- <div class="total"><strong>60</strong><small>גופים · 7 הילה · 5 רוח · 12 נשמה · 12 חיה · 12 יחידה · 12 נשמה אלוהית</small></div>
+ <p class="sub">כל גופי הנשמה במודל אחד, וכל גוף עם מעטפת השדה שלו: הילה ושבעת גופי הנפש, הרוח, הנשמה, החיה והיחידה, הנשמה האלוהית והאלוהות הנשמתית. שדות הגורל, ובתוך האלוהות הנשמתית שדות העתיד ושדות הברכה, הם מעטפות בלבד. כולם סביב ציר הוורטקס, עם כתר עליון מעל הראש וכתר תחתון מתחת לכפות הרגליים.</p>
+ <div class="total"><strong id="totN">60</strong><small id="totT">גופים · 7 הילה · 5 רוח · 12 נשמה · 12 חיה · 12 יחידה · 12 נשמה אלוהית<br>ועוד 26 שדות שהם מעטפות בלבד (7 גורל · 12 עתיד · 7 ברכה), והאלוהות הנשמתית עד ∞</small></div>
  <div class="bar" id="bar"></div>
  <div class="barl" id="barl"></div>
 
  <button class="hero" id="bAll">✦ הכל ביחד ✦<small>כל הרבדים · גופים ומעטפות · ציר, כתרים ודמות</small></button>
  <button class="hero2" id="bTour" aria-pressed="false">▶ סיור מודרך<small>שלב אחרי שלב, עם הסבר לכל רובד</small></button>
+ <button class="hero2 tor" id="bTorus" aria-pressed="false">◎ שדה טורוס נושם<small>אור שיורד בציר, יוצא למטה, עולה סביב הרבדים ונכנס מלמעלה</small></button>
  <div class="two">
   <button class="btn" id="bPres">מצב מציג נקי</button>
   <button class="btn" id="bDl" hidden>הורדת המודל כקובץ</button>
@@ -343,6 +348,7 @@ body.pres #presExit{display:grid}
  <div class="row">
   <button class="btn" data-tg="auto" aria-pressed="true">סיבוב 360°</button>
   <button class="btn" data-tg="breath" aria-pressed="true">נשימה</button>
+  <button class="btn" id="vTorus" aria-pressed="false">טורוס נושם</button>
   <button class="btn" data-tg="flow" aria-pressed="true">זרימת אור</button>
   <button class="btn" data-tg="labels" aria-pressed="true">תוויות</button>
   <button class="btn" data-tg="vortex" aria-pressed="true">ורטקס וצ׳קרות</button>
@@ -374,7 +380,7 @@ body.pres #presExit{display:grid}
  <label class="namein" for="crownName">אותיות השם על הכתר העליון, באש כחולה
   <input id="crownName" maxlength="12" placeholder="כתבו שם" autocomplete="off"></label>
 
- <p class="src">מבוסס על "המדריך השלם לרפואה רוחנית רב-תחומית" ועל טקסט הגופים והרבדים: השדה הראשון, גופי האור 1–7, שדות הרוח 8–12, 12 הרבדים של נשמה, חיה ויחידה, 7 שדות הגורל, 12 שדות הנשמה האלוהית, הוורטקס, כתרי הנשמה וכרטיסי ההגנות. המרחקים במודל אינם בקנה מידה: גופים 5–7 מצוירים קרוב יותר לגוף מהמרחקים שבטקסט, והרבדים העליונים מוקטנים בהדרגה (כל רובד רחוק יותר מוקטן יותר), כדי שכל הגופים ייראו יחד. התכנים מתארים את תפיסת השיטה כפי שהיא מופיעה במקורות, ואינם מידע רפואי.</p>
+ <p class="src">מבוסס על "המדריך השלם לרפואה רוחנית רב-תחומית" ועל טקסט הגופים והרבדים: השדה הראשון, גופי האור 1–7, שדות הרוח 8–12, 12 הרבדים של נשמה, חיה ויחידה, 7 שדות הגורל, 12 שדות הנשמה האלוהית, האלוהות הנשמתית עד אין-סוף, 12 שדות העתיד, 7 שדות הברכה, הוורטקס, כתרי הנשמה וכרטיסי ההגנות. המרחקים במודל אינם בקנה מידה: גופים 5–7 מצוירים קרוב יותר לגוף מהמרחקים שבטקסט, והרבדים העליונים מוקטנים בהדרגה (כל רובד רחוק יותר מוקטן יותר), כדי שכל הגופים ייראו יחד. התכנים מתארים את תפיסת השיטה כפי שהיא מופיעה במקורות, ואינם מידע רפואי.</p>
  </div>
 </aside>
 
@@ -385,7 +391,7 @@ body.pres #presExit{display:grid}
  <div id="labels" aria-hidden="true"></div>
  <div id="info" role="region" aria-labelledby="infoTitle" hidden></div>
  <div id="cmpTitle">רבדי הנשמה</div>
- <div class="ov" id="ovTop"><button class="ib wide" id="oPres" aria-label="מצב מציג נקי"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>מצב מציג</span></button><button class="ib" id="oShot" aria-label="שמירת תמונה של המודל"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div>
+ <div class="ov" id="ovTop"><button class="ib" id="oTorus" aria-label="שדה טורוס נושם" aria-pressed="false"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9.5" ry="6.2"/><path d="M7.2 11.4c2.8 2.3 6.8 2.3 9.6 0M8.9 12.8c1.9-1.5 4.3-1.5 6.2 0"/></svg></button><button class="ib wide" id="oPres" aria-label="מצב מציג נקי"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>מצב מציג</span></button><button class="ib" id="oShot" aria-label="שמירת תמונה של המודל"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div>
  <div id="legend" role="group" aria-label="מקרא הרבדים" hidden></div>
  <div id="quiz" role="dialog" aria-labelledby="qzQ" hidden></div>
  <div id="cap" role="status" hidden><span></span><button class="btn" id="capSkip">דילוג</button></div>
@@ -475,17 +481,25 @@ const TIERS = [
   txt:'החלק המנטלי של הנשמה. 12 רבדים: מעטפת חיצונית, רחבה וצלולה יותר. לכל רובד תפקיד משלו.'},
  {id:'yechida', name:'יחידה', world:'עולם אדם קדמון · החלק הרוחני', count:12, col:'#ff80d2', r0:19.5, r1:33, op:.32, M:40,P:24,th:.011, roles:1,
   txt:'החלק הרוחני של הנשמה. 12 רבדים: מעטפת גבוהה, מעל עולם האצילות. לכל רובד תפקיד משלו.'},
- {id:'goral', name:'שדות הגורל', world:'עולמות אור אין-סוף · 7 שדות', count:7, col:'#e0a868', r0:35.5, r1:40.5, op:.3, M:48,P:28,th:.01,
-  txt:'מעטפת בעולמות אור אין-סוף, בין היחידה לנשמה האלוהית. בספר: "7 שדות הגורל".'},
- {id:'elohit', name:'נשמה אלוהית', world:'עולמות אור אין-סוף · 12 שדות', count:12, col:'#ffe7a0', r0:44, r1:68, op:.28, M:48,P:28,th:.009,
+ {id:'goral', name:'שדות הגורל', world:'עולמות אור אין-סוף · 7 שדות', count:7, col:'#e0a868', r0:35.5, r1:40.5, op:.3, M:48,P:28,th:.01, field:1, shellOnly:1,
+  txt:'שבעה שדות בעולמות אור אין-סוף, בין היחידה לנשמה האלוהית. לשדות הגורל אין גוף: כל שדה הוא מעטפת בלבד. בספר: "7 שדות הגורל".'},
+ {id:'elohit', name:'נשמה אלוהית', world:'עולמות אור אין-סוף · 12 שדות', count:12, col:'#ffe7a0', r0:44, r1:68, op:.28, M:48,P:28,th:.009, field:1,
   txt:'מעטפת בעולמות אור אין-סוף, מעל שדות הגורל. 12 שדות, ולכל שדה תפקיד משלו.'},
- {id:'elohut', name:'אלוהות נשמתית', world:'עולמות אור אין-סוף · המעטפת העליונה', count:1, col:'#ffffff', r:[77], op:.5, M:72,P:40,th:.006, breath:1,
-  txt:'המעטפת החיצונית והעליונה ביותר, בעולמות אור אין-סוף. לצידה נמצאים שדות העתיד ושדות הבחירה. במודל היא נושמת: המעטפת מתרחבת ומתכווצת, וגל אור יוצא מהגוף ועובר החוצה דרך כל הרבדים.'}
+ {id:'elohut', name:'אלוהות נשמתית', world:'עולמות אור אין-סוף · ∞', count:7, single:1, cntTxt:'∞', col:'#ffffff', r:[74,140,156,175,197,222,250], rf:140, lab:1, far:2,
+  ops:[.55,1,.6,.38,.24,.15,.09], op:.5, M:72,P:40,th:.006, breath:1, shellOnly:1,
+  txt:'האלוהות הנשמתית מתחילה מעל הנשמה האלוהית, בעולמות אור אין-סוף, ונמשכת עד אין-סוף. היא לא גוף אחד, ולכן המספר שלה הוא ∞. בתוכה נמצאים שדות העתיד, ושדות הברכה שעוטפים אותם. לצידה מסומנים שדות הבחירה. במודל: מעטפת לבנה בתחילתה, מעטפת לבנה סביב שדות הברכה, ומעבר לה מעטפות שהולכות ונמוגות החוצה, כסימן לאין-סוף. היא נושמת: המעטפות מתרחבות ומתכווצות יחד עם שדות העתיד והברכה, וגל אור יוצא מהגוף ועובר החוצה דרך כל הרבדים.'},
+ {id:'atid', name:'שדות העתיד', world:'באלוהות הנשמתית · 12 שדות', count:12, col:'#9fd6ff', r0:98, r1:116, op:.24, M:56,P:32,th:.007, breath:1, field:1, shellOnly:1,
+  txt:'12 שדות בתוך האלוהות הנשמתית, בעולמות אור אין-סוף. לשדות העתיד אין גוף: כל שדה הוא מעטפת בלבד. מבחוץ עוטפים אותם שדות הברכה.'},
+ {id:'bracha', name:'שדות הברכה', world:'באלוהות הנשמתית · 7 שדות', count:7, col:'#ffcbe9', r0:121, r1:133, op:.26, M:64,P:36,th:.006, breath:1, field:1, shellOnly:1,
+  txt:'שבעה שדות של כוחות ברכה, בתוך האלוהות הנשמתית. הם עוטפים את שדות העתיד, והם השדות החיצוניים ביותר במודל. במודל כל שדה ברכה מצויר כמעטפת, בלי גוף.'}
 ];
 const MARKERS = [
- {id:'atid', name:'שדות העתיד', col:'#9fd6ff', side:1, txt:'שדות העתיד נמצאים לצד האלוהות הנשמתית, בעולמות אור אין-סוף. במקור אין עליהם פירוט נוסף.'},
- {id:'bechira', name:'שדות הבחירה', col:'#ffc4ec', side:-1, txt:'שדות הבחירה נמצאים לצד האלוהות הנשמתית, בעולמות אור אין-סוף. במקור אין עליהם פירוט נוסף.'}
+ {id:'bechira', name:'שדות הבחירה', col:'#a6f0cf', side:-1, txt:'שדות הבחירה נמצאים לצד האלוהות הנשמתית, בעולמות אור אין-סוף. במקור אין עליהם פירוט נוסף.'}
 ];
+const OUTER = 'elohut';     // the soul-divinity wraps everything: the camera frames its envelope for "the whole model"
+const tierR = t => t.rf ?? t.r[t.r.length-1];     // the radius that frames a layer (the soul-divinity fades on past it)
+const unitOf = t => t.roles ? 'רבדים' : t.field ? 'שדות' : 'גופים';
+const unit1 = t => t.roles ? 'רובד' : t.field ? 'שדה' : 'גוף';
 const VORTEX = {name:'ציר הוורטקס · צינור האור המרכזי', col:'#fff3c4'};
 const CROWNS = {name:'כתרי הנשמה', col:'#7fd8ff'};
 const CHAKRAS = [['1 · בסיס האגן','#ff3b3b',-.02],['2','#ff8a1f',.12],['3','#ffd21f',.28],['4 · הלב','#3ddc6a',.44],['5 · הגרון','#36c6ff',.61],['6 · המצח','#6a6cff',.77],['7 · קודקוד הראש','#c06bff',.9]];
@@ -520,6 +534,8 @@ function subName(t,i){
   if(t.roles) return ROLES_S[i];
   if(t.id==='elohit') return ELOHIT_S[i];
   if(t.id==='goral') return 'שדה גורל '+(i+1);
+  if(t.id==='atid') return 'שדה עתיד '+(i+1);
+  if(t.id==='bracha') return 'שדה ברכה '+(i+1);
   return t.name;
 }
 
@@ -527,7 +543,7 @@ function subName(t,i){
    STATE
    ===================================================================== */
 const S = {auto:true, breath:true, flow:true, labels:true, vortex:true, mer:true, crowns:true, earth:true, fig:true,
-  mode:'both', fmode:1, sep:1, cut:0, bright:1, hide:{}, sel:null, prot:{}, name:'', open:{}, legend:false, hc:false, hq:false, iso:false};
+  mode:'both', fmode:1, sep:1, cut:0, bright:1, hide:{}, sel:null, prot:{}, name:'', open:{}, legend:false, hc:false, hq:false, iso:false, torus:false};
 TIERS.forEach(t => S.hide[t.id] = Array(t.count).fill(false));
 MARKERS.forEach(m => S.hide[m.id] = [false]);
 PROT.forEach(p => S.prot[p.id] = false);
@@ -719,14 +735,14 @@ TIERS.forEach((t, ti) => t.r.forEach((a, i) => {
   let c = t.col;
   if(t.id==='hila') c = ['#ffd65a','#f0a91f','#ffc04d'][i];
   const m = new T.ShaderMaterial({
-    uniforms:{col:{value:new T.Color(c)}, op:{value:t.op}, M:{value:t.M}, P:{value:t.P}, th:{value:t.th}, hat:{value:t.hat||0},
+    uniforms:{col:{value:new T.Color(c)}, op:{value:t.op*(t.ops ? t.ops[i] : 1)}, M:{value:t.M}, P:{value:t.P}, th:{value:t.th}, hat:{value:t.hat||0},
       hi:{value:1}, cutc:{value:2}, a0:{value:1}, gw:{value:t.gw}, cf:{value:1}, sc:{value:new T.Vector3(1,1,1)}, egg:{value:EGG}, rot:{value:(i*.137)%1}},
     vertexShader:SVS, fragmentShader:SFS, transparent:true, depthWrite:false, blending:T.AdditiveBlending,
     side:T.DoubleSide, extensions:{derivatives:true}});
   const mesh = new T.Mesh(sph, m);
   mesh.renderOrder = 2; mesh.frustumCulled = false; scene.add(mesh);
   let env = null;
-  if(t.id!=='hila' || i===1){
+  if((t.id!=='hila' || i===1) && !t.shellOnly){
     const em = new T.ShaderMaterial({
       uniforms:{col:{value:new T.Color(t.id==='hila'?'#ffcf4a':t.col)}, hi:{value:1}, cf:{value:1}, cutc:{value:2}, a0:{value:1},
         k:{value:1}, morph:{value:0}, infl:{value:.004*(i%4)}, cy:{value:envGeo.userData.cy}, lines:{value:22}, ph:{value:(i*.29)%1}, time:{value:0}, flow:{value:1}},
@@ -736,7 +752,7 @@ TIERS.forEach((t, ti) => t.r.forEach((a, i) => {
     em2.renderOrder = 3; em2.frustumCulled = false; scene.add(em2);
     env = {mesh:em2, m:em, op:Math.min(1, t.op*1.15)};
   }
-  shells.push({mesh, m, t, ti, i, a, hi:1, env});
+  shells.push({mesh, m, t, ti, i, a, hi:1, env, far: t.far!=null && i >= t.far});
 }));
 
 /* =====================================================================
@@ -991,7 +1007,7 @@ function billboard(){ const g = new T.Group(); BBS.push(g); return g; }
 /* =====================================================================
    VORTEX — a straight light column of 12 longitudinal tubes; light flows in a spiral, top to bottom
    ===================================================================== */
-const H = 77*EGGY*1.35;
+const H = tierR(TIERS.find(t => t.id===OUTER))*EGGY*1.35;
 const VXV = `uniform float H; varying float vy; varying vec3 vN; varying vec3 vW;
 float rad(float y){ return .016+.0036*abs(y); }
 void main(){ vec3 p=position; float y=p.y*H; vy=y; p.xz*=rad(y); p.y=y;
@@ -1107,6 +1123,72 @@ const spg = new T.BufferGeometry();
 spg.setAttribute('position', new T.Float32BufferAttribute(sp,3)); spg.setAttribute('color', new T.Float32BufferAttribute(spc,3));
 const spm = new T.LineBasicMaterial({vertexColors:true, transparent:true, opacity:.22, blending:T.AdditiveBlending, depthWrite:false});
 const spokes = new T.LineSegments(spg, spm); spokes.renderOrder = 1; scene.add(spokes);
+
+/* =====================================================================
+   TORUS FIELD (button) — a breathing torus of light. The light runs down the vortex axis, fountains out below,
+   rises round the outside and pours back in at the top. One torus wraps each group of layers, from the body
+   out to the blessing fields; the camera distance picks the ones that show, so there is a torus at every zoom.
+   ===================================================================== */
+const TOR_A = ['hila','ruach','neshama','chaya','yechida','elohit',OUTER].map(id => tierR(TIERS.find(x => x.id===id)));
+const TOR = {on:0, ph:0};
+let torObjs = [];
+{
+  const NAZ = 26, SEG = 150, SHAPES = [{L:1.1, tw:.17}, {L:1.34, tw:.29}], EY = 1.22, C = .92;
+  // one loop in the meridian plane (rho, y), unit size, resampled to equal steps of arc length
+  const loop = L => {
+    const raw = [], N = 500, yp = EY*C;
+    for(let j=0;j<=N;j++){ const th = Math.PI*(1-j/N), sn = Math.sin(th), s2 = sn*sn; raw.push([L*sn*s2, EY*Math.cos(th)*(L*s2 + C), 1]); }
+    for(let j=1;j<N;j++){ const y = yp*(1-2*j/N); raw.push([.035*(1-(y/yp)**2), y, 0]); }   // down the axis: a thin spindle
+    raw.push(raw[0]);
+    const cum = [0]; for(let i=1;i<raw.length;i++) cum.push(cum[i-1] + Math.hypot(raw[i][0]-raw[i-1][0], raw[i][1]-raw[i-1][1]));
+    const tot = cum[cum.length-1], out = []; let k = 0;
+    for(let i=0;i<=SEG;i++){ const d = i/SEG*tot; while(k < cum.length-2 && cum[k+1] < d) k++;
+      const f = (d-cum[k])/Math.max(1e-9, cum[k+1]-cum[k]), a = raw[k], b = raw[k+1];
+      out.push([a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f, a[2]+(b[2]-a[2])*f, i/SEG]); }
+    return out;
+  };
+  const LP = [], LS = [], LL = [], LW = [], PP = [], PS = [], PL = [], PW = [];
+  let ln = 0;
+  SHAPES.forEach((sh, n) => {
+    const pts = loop(sh.L);
+    for(let m=0;m<NAZ;m++, ln++){
+      const p0 = (m + n*.5)/NAZ*Math.PI*2;
+      const P = pts.map(([r, y, out, s]) => { const ph = p0 + sh.tw*Math.PI*2*s; return [r*Math.cos(ph), y, r*Math.sin(ph), s, .3 + .7*out]; });
+      for(let i=0;i<P.length-1;i++){ const a = P[i], b = P[i+1];
+        LP.push(a[0],a[1],a[2], b[0],b[1],b[2]); LS.push(a[3], b[3]); LL.push(ln, ln); LW.push(a[4], b[4]); }
+      for(let i=0;i<P.length-1;i++){ const a = P[i]; PP.push(a[0],a[1],a[2]); PS.push(a[3]); PL.push(ln); PW.push(a[4]); }
+    }
+  });
+  const attrs = (g, P, Sv, Lv, Wv) => { g.setAttribute('position', new T.Float32BufferAttribute(P,3)); g.setAttribute('s', new T.Float32BufferAttribute(Sv,1));
+    g.setAttribute('ln', new T.Float32BufferAttribute(Lv,1)); g.setAttribute('w', new T.Float32BufferAttribute(Wv,1)); return g; };
+  const lg = attrs(new T.BufferGeometry(), LP, LS, LL, LW), pg = attrs(new T.BufferGeometry(), PP, PS, PL, PW);
+  // a comet of light runs along every line: a bright head and a tail behind it; gold by the axis, blue-white round the outside
+  const HEAD = `float d=fract(ph - s*3. + ln*.382 + off);`;
+  const lm = new T.ShaderMaterial({
+    uniforms:{ph:{value:0}, hi:{value:0}, off:{value:0}, c1:{value:new T.Color('#ffd98c')}, c2:{value:new T.Color('#a8dcff')}},
+    vertexShader:`attribute float s; attribute float ln; attribute float w; uniform float ph,off; varying float vd; varying float vw; varying float vr;
+     void main(){ ${HEAD} vd=d; vw=w; vr=length(position.xz); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+    fragmentShader:`uniform vec3 c1,c2; uniform float hi; varying float vd; varying float vw; varying float vr;
+     void main(){ float head=exp(-vd*7.)+.6*exp(-(1.-vd)*45.); vec3 c=mix(c1,c2,smoothstep(.15,1.1,vr));
+      gl_FragColor=vec4(mix(c,vec3(1.),head*.45),hi*vw*(.13+.87*head)); }`,
+    transparent:true, depthWrite:false, depthTest:false, blending:T.AdditiveBlending});
+  const pm = new T.ShaderMaterial({
+    uniforms:{ph:{value:0}, hi:{value:0}, off:{value:0}, pr:{value:1}, c1:{value:new T.Color('#fff0c8')}, c2:{value:new T.Color('#cfeeff')}},
+    vertexShader:`attribute float s; attribute float ln; attribute float w; uniform float ph,off,pr,hi; varying float va; varying float vr;
+     void main(){ ${HEAD} float head=exp(-d*16.); va=head*w*hi; vr=length(position.xz);
+      vec4 mv=modelViewMatrix*vec4(position,1.); gl_PointSize=va>.01 ? (1.2+4.6*head)*pr : 0.; gl_Position=projectionMatrix*mv; }`,
+    fragmentShader:`uniform vec3 c1,c2; varying float va; varying float vr;
+     void main(){ float r=length(gl_PointCoord-.5); if(r>.5) discard; gl_FragColor=vec4(mix(c1,c2,smoothstep(.15,1.1,vr)),va*exp(-r*r*14.)); }`,
+    transparent:true, depthWrite:false, depthTest:false, blending:T.AdditiveBlending});
+  torObjs = TOR_A.map((a0, k) => {
+    const g = new T.Group(), l = lm.clone(), p = pm.clone();
+    l.uniforms.off.value = p.uniforms.off.value = k*.29;
+    const ls = new T.LineSegments(lg, l), ps = new T.Points(pg, p);
+    ls.renderOrder = 7; ps.renderOrder = 7; ls.frustumCulled = ps.frustumCulled = false;
+    g.add(ls, ps); g.rotation.y = k*.61; g.visible = false; scene.add(g);
+    return {a0, g, l, p};
+  });
+}
 
 /* =====================================================================
    CROWNS OF THE SOUL — upper crown above the head, lower crown under the feet, 12 fibres each
@@ -1434,7 +1516,7 @@ cv.addEventListener('keydown', e => {
 function describe(){
   const d = $('cvDesc'); if(!d) return;
   const shown = TIERS.filter(t => !S.hide[t.id].every(Boolean)).map(t => t.name).join(', ');
-  d.textContent = (S.sel ? 'נבחר: ' + selLabel(S.sel)[0] + '. ' : '') + 'מוצגים: ' + shown + '. מקשי החיצים מסובבים את המודל, פלוס ומינוס מקרבים ומרחיקים, ומקשי Page Up ו-Page Down עוברים בין גופים.';
+  d.textContent = (S.sel ? 'נבחר: ' + selLabel(S.sel)[0] + '. ' : '') + 'מוצגים: ' + shown + '.' + (S.torus ? ' שדה טורוס של אור זורם סביב המודל ונושם.' : '') + ' מקשי החיצים מסובבים את המודל, פלוס ומינוס מקרבים ומרחיקים, ומקשי Page Up ו-Page Down עוברים בין גופים.';
 }
 const buzz = () => { try{ if(navigator.vibrate) navigator.vibrate(8); }catch(e){} };
 // a touch tap: a label chip selects its layer; two quick taps reset the view (mouse clicks keep the desktop behaviour)
@@ -1448,13 +1530,14 @@ function onTap(x, y, type, ts){
   if(lastTap && now-lastTap.t < 380 && Math.hypot(px-lastTap.x, py-lastTap.y) < 44){ lastTap = null; touchDbl = now; if(S.sel){ userCam++; frameSel(S.sel); } else view('all'); return; }
   lastTap = {x:px, y:py, t:now};
 }
-function zoom(f){ O.td = Math.min(700, Math.max(.9, O.td*f)); }
+function zoom(f){ O.td = Math.min(Math.max(700, fitD(OUTER)*1.8), Math.max(.9, O.td*f)); }
 function fly(th, ph, d, ty){ if(th!=null){ const tw = Math.PI*2; O.tth = O.th + ((((th-O.th)%tw)+tw*1.5)%tw - tw/2); } if(ph!=null) O.tph = ph; if(d!=null) O.td = d; O.tty = ty ?? 0; }
 const sepR = a => a<1.2 ? a : 1.2*Math.pow(a/1.2, S.sep);
-function tierOuter(id){ const t = TIERS.find(x=>x.id===id); return sepR(t.r[t.r.length-1]); }
+const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x-a)/(b-a))); return t*t*(3-2*t); };
+function tierOuter(id){ const t = TIERS.find(x=>x.id===id); return sepR(tierR(t)); }
 function fitR(a, wide=1){ const tn = Math.tan(20*Math.PI/180), v = visRect(), asp = v.w/Math.max(1,v.h);
   return Math.max(a*EGGY*1.06/(tn*.9), a*1.06*wide/(tn*.92*asp)); }
-const fitD = id => fitR(tierOuter(id), id==='elohut' ? 1.35 : 1);
+const fitD = id => fitR(tierOuter(id), id===OUTER ? 1.35 : 1);
 function view(v){
   stopTour(); userCam++;
   if(v==='front'){ fly(0, Math.PI/2, null, O.tty); S.auto = false; }
@@ -1463,7 +1546,7 @@ function view(v){
   else if(v==='top'){ fly(null, .12, null, 0); S.auto = false; }
   else if(v==='body'){ const vr = visRect(), asp = vr.w/Math.max(1,vr.h); fly(.3, 1.48, Math.max(2.55, 1.0/(Math.tan(20*Math.PI/180)*Math.min(1,asp*1.8))), .02); S.auto = false; }
   else if(v==='hila'){ fly(.4, 1.45, fitD('hila')); }
-  else { fly(.55, 1.36, fitD('elohut')); S.auto = true; }
+  else { fly(.55, 1.36, fitD(OUTER)); S.auto = true; }
   sync(); save();
 }
 
@@ -1472,7 +1555,7 @@ function view(v){
    ===================================================================== */
 function mkLab(text, c, chip){ const el = document.createElement('div'); el.className = 'lab'+(chip?' chip':''); el.style.setProperty('--c', c);
   el.innerHTML = '<i></i><em></em><span></span>'; el.querySelector('span').textContent = text; labRoot.appendChild(el); return {el, w:0}; }
-const tierLabs = TIERS.map(t => Object.assign(mkLab(t.name+' · '+t.count, t.col), {t}));
+const tierLabs = TIERS.map(t => Object.assign(mkLab(t.name+' · '+(t.cntTxt ?? t.count), t.col), {t}));
 const markerLabs = markerObjs.map(o => { const L = Object.assign(mkLab(o.mk.name, o.mk.col), {o}); if(o.mk.side>0) L.el.classList.add('flip'); return L; });
 const AURA_SHORT = ['פיזי','רגשי','מנטלי','יחסים','רצון','מתאם','נפש'];
 const auraLabs = AURA.map((a,i) => { const L = Object.assign(mkLab((i+1)+' · '+AURA_SHORT[i], a.col, 1), {i}); L.el.classList.add('flip','ld'); return L; });
@@ -1514,10 +1597,13 @@ function placeLabels(){
     const ef = EX.f*EX.f*(3-2*EX.f), exL = exLayout();
     tierLabs.forEach((L, k) => {
       off(L); if(!show || S.hide[L.t.id].every(Boolean)) return;
-      const up = exL[k].y===0 && k%2===1;         // in a single row, every second name goes above its egg so names never collide
+      const up = exL[k].one && k%2===1;           // in a single row, every second name goes above its egg so names never collide
       const q = scr(o2.set(exL[k].x*ef, exL[k].y*ef + (up ? 1.1*EGGY + .2 : -1.1*EGGY - .2), 0)); if(q[2] >= 1) return;
       if(!L.w) L.w = L.el.offsetWidth || 90;
-      const x = Math.max(4, Math.min(W - L.w - 4, q[0] - L.w/2)), y = q[1];
+      let x = q[0] - L.w/2; const y = q[1];
+      if(exL[k].col != null){ const cx = scr(o2.set(0, exL[k].y*ef, 0))[0];   // two columns: each name stays in its own half
+        x = exL[k].col===0 ? Math.max(cx + 3, x) : Math.min(cx - 3 - L.w, x); }
+      x = Math.max(4, Math.min(W - L.w - 4, x));
       if(q[0] > -30 && q[0] < W + 30 && y > 8 && y < Hh - 8){ L.el.style.transform = `translate(${x.toFixed(1)}px,${(y-12).toFixed(1)}px)`; L.el.style.opacity = 1; L.on = true; L.x0 = x; L.y0 = y-12; }
     });
     return;
@@ -1526,6 +1612,7 @@ function placeLabels(){
   const c0 = scr(o2.set(0,0,0));
   const fits = (x,y,w,h) => { for(const r of placed){ if(x<r[0]+r[2]&&x+w>r[0]&&y<r[1]+r[3]&&y+h>r[1]) return false; } placed.push([x,y,w,h]); return true; };
   if(!sheetMode && QZ.on && !quizEl.hidden){ const ir = quizEl.getBoundingClientRect(), cr = cv.getBoundingClientRect(); placed.push([ir.left-cr.left-6, ir.top-cr.top-6, ir.width+12, ir.height+12]); }
+  if(!legendEl.hidden){ const ir = legendEl.getBoundingClientRect(), cr = cv.getBoundingClientRect(); if(ir.width > 0) placed.push([ir.left-cr.left-6, ir.top-cr.top-6, ir.width+12, ir.height+12]); }
   if(!sheetMode && !infoEl.hidden && S.sel){ const ir = infoEl.getBoundingClientRect(), cr = cv.getBoundingClientRect();
     if(ir.width > 0 && ir.left < cr.right && ir.right > cr.left) placed.push([ir.left-cr.left-6, ir.top-cr.top-6, ir.width+12, ir.height+12]); }
   const put = (L, ok, x, y) => {
@@ -1559,7 +1646,7 @@ function placeLabels(){
   const tiers = [];
   if(show) tierLabs.forEach((L, k) => {
     const t = L.t; if(S.hide[t.id].every(Boolean) || introRev(k) < .6) return;
-    const sh = shells.filter(s=>s.t===t), last = sh[sh.length-1];
+    const sh = shells.filter(s=>s.t===t), last = sh[t.lab ?? sh.length-1];
     if(O.d < last.mesh.scale.x*.92 && !(S.sel && S.sel.t===t.id)) return;   // the camera is inside this layer
     const A = last.mesh.scale.x, Bv = last.mesh.scale.y, th = .5 - k*.045;
     const s = scr(o2.copy(cR).multiplyScalar(A*Math.cos(th)*(1+EGG*Math.sin(th))).addScaledVector(cU, Bv*Math.sin(th)));
@@ -1601,7 +1688,7 @@ function ladder(items, side, W, top, bottom, fits){
 /* =====================================================================
    UI
    ===================================================================== */
-const tot = TIERS.filter(t=>['hila','ruach','neshama','chaya','yechida','elohit'].includes(t.id));
+const tot = TIERS.filter(t => !t.shellOnly);
 $('bar').innerHTML = tot.map(t=>`<b style="--c:${t.col};flex:${t.count}"></b>`).join('');
 $('barl').innerHTML = tot.map(t=>`<span style="flex:${t.count}">${t.count}</span>`).join('');
 const eyeSvg = '<svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle class="pu" cx="12" cy="12" r="3"/></svg>';
@@ -1609,10 +1696,10 @@ const chev = '<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const tierHtml = t => `<li class="tier" id="t-${t.id}" style="--c:${t.col}">
  <div class="th"><button class="nm" data-sel="${t.id}"><b>${t.name}</b><small>${t.world}</small></button>
- <span class="ct">${t.count}</span>
- ${t.count>1?`<button class="exp" data-exp="${t.id}" aria-expanded="false" aria-label="פירוט הרבדים של ${t.name}">${chev}</button>`:''}
+ <span class="ct">${t.cntTxt ?? t.count}</span>
+ ${t.count>1 && !t.single?`<button class="exp" data-exp="${t.id}" aria-expanded="false" aria-label="פירוט הרבדים של ${t.name}">${chev}</button>`:''}
  <button class="eye" data-eye="${t.id}" aria-pressed="true" aria-label="הצגה או הסתרה של ${t.name}">${eyeSvg}</button></div>
- ${t.count>1?`<div class="bodies">${Array.from({length:t.count}).map((_,i)=>`<button class="bd" data-b="${t.id}:${i}" aria-label="${t.name} ${subNum(t,i)}">${subNum(t,i)}</button>`).join('')}</div>
+ ${t.count>1 && !t.single?`<div class="bodies">${Array.from({length:t.count}).map((_,i)=>`<button class="bd" data-b="${t.id}:${i}" aria-label="${t.name} ${subNum(t,i)}">${subNum(t,i)}</button>`).join('')}</div>
  <ol class="subs" id="subs-${t.id}" hidden>${Array.from({length:t.count}).map((_,i)=>`<li><button class="sb" data-b="${t.id}:${i}"><i>${subNum(t,i)}</i><span>${subName(t,i)}</span></button><button class="mini" data-hide="${t.id}:${i}" aria-pressed="true" aria-label="הצגה או הסתרה">${eyeSvg}</button></li>`).join('')}</ol>`:''}
 </li>`;
 const simpleLi = (id, col, name, small, ct) => `<li class="tier" id="t-${id}" style="--c:${col}">
@@ -1661,23 +1748,31 @@ $('sCut').addEventListener('input', e => { S.cut = +e.target.value; syncOut(); s
 $('sBright').addEventListener('input', e => { S.bright = +e.target.value; syncOut(); save(); });
 $('crownName').addEventListener('input', e => { S.name = e.target.value; setCrownName(S.name); if(S.name && !S.crowns){ S.crowns = true; sync(); } if(S.name && !reduce && (CFX.t < 0 || CFX.t > 2.3)) CFX.t = 2.0; save(); });
 $('bAll').addEventListener('click', allTogether);
+function setTorus(on){
+  S.torus = on;
+  if(on){ if(S.explode) setExplode(false); S.iso = false; }
+  sync(); save();
+  toast(on ? 'שדה טורוס: האור יורד בציר הוורטקס, יוצא למטה, עולה סביב כל הרבדים ונכנס שוב מלמעלה. השדה נושם יחד עם האלוהות הנשמתית.' : 'שדה הטורוס כבוי', on ? 5200 : 0);
+}
+['bTorus','oTorus','vTorus'].forEach(id => $(id).addEventListener('click', () => setTorus(!S.torus)));
 function setExplode(on){
   if(on === !!S.explode) return;
   if(on){ stopTour(); endIntro(); if(QZ.on) quizEnd(true); S.iso = false; S.sel = null; U.info = false; S.auto = false; }
   S.explode = on; sync(); save(); uiAfterSel();
   $('tExplode').setAttribute('aria-pressed', String(on));
   if(on){ userCam++; fly(0, Math.PI/2, exFit(), 0); if(sheetMode) ctlSheet.set('peek'); toast('מבט מפורק: כל רובד לחוד, מבפנים החוצה. נגיעה בשם בוחרת אותו.', 4500); }
-  else { fly(.55, 1.36, fitD('elohut')); S.auto = true; sync(); }
+  else { fly(.55, 1.36, fitD(OUTER)); S.auto = true; sync(); }
 }
 function exFit(){
   const v = visRect(), asp = v.w/Math.max(1, v.h), tn = Math.tan(20*Math.PI/180), portrait = cv.clientHeight > cv.clientWidth*1.05;
-  if(portrait){ const hh = 1.5*3.35 + 1.1*EGGY + .45, ww = 2.75/2 + 1.25; return Math.max(hh/tn, ww/(tn*asp))*1.04; }
-  const ww = 3.5*2.55 + 1.35, hh = 1.1*EGGY + .5; return Math.max(hh/tn, ww/(tn*asp))*1.1;
+  const n = TIERS.length, rows = Math.ceil(n/2);
+  if(portrait){ const hh = (rows-1)/2*3.35 + 1.1*EGGY + .8, ww = 2.75/2 + 1.25; return Math.max(hh/tn, ww/(tn*asp))*1.04; }
+  const ww = (n-1)/2*2.55 + 1.35, hh = 1.1*EGGY + .5; return Math.max(hh/tn, ww/(tn*asp))*1.1;
 }
 $('tExplode').addEventListener('click', () => setExplode(!S.explode));
 const QZ = {on:false, n:0, score:0, cur:null, total:8, seen:new Set()};
 const quizEl = $('quiz');
-const DEF = {hila:'ההילה', ruach:'הרוח', neshama:'הנשמה', chaya:'החיה', yechida:'היחידה', goral:'שדות הגורל', elohit:'הנשמה האלוהית', elohut:'האלוהות הנשמתית'};
+const DEF = {hila:'ההילה', ruach:'הרוח', neshama:'הנשמה', chaya:'החיה', yechida:'היחידה', goral:'שדות הגורל', elohit:'הנשמה האלוהית', elohut:'האלוהות הנשמתית', atid:'שדות העתיד', bracha:'שדות הברכה'};
 const rnd = n => Math.floor(Math.random()*n);
 function shuf(a){ for(let i=a.length-1;i>0;i--){ const j = rnd(i+1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function four(ans, pool){ const o = shuf([...new Set(pool)].filter(x => x!==ans)).slice(0, 3); o.push(ans); return shuf(o); }
@@ -1686,9 +1781,11 @@ function qMake(){
     const ty = rnd(7); let q;
     if(ty===0){ const i = rnd(7); q = {q:`מה המספר של "${AURA[i].name}" בהילה?`, ans:'גוף '+(i+1), pool:[1,2,3,4,5,6,7].map(n => 'גוף '+n), sel:{t:'hila', b:i}}; }
     else if(ty===1){ const i = rnd(12); q = {q:`מה התפקיד של רובד ${i+1} בנשמה, בחיה וביחידה?`, ans:ROLES_S[i], pool:ROLES_S, sel:{t:['neshama','chaya','yechida'][rnd(3)], b:i}}; }
-    else if(ty===2){ const t = TIERS[[0,1,2,5,6][rnd(5)]], w = t.roles ? 'רבדים' : (t.id==='goral' || t.id==='elohit') ? 'שדות' : 'גופים';
-      q = {q:`כמה ${w} יש ${IN_T[t.id]}?`, ans:String(t.count), pool:['1','5','7','12','3'], sel:{t:t.id}}; }
-    else if(ty===3){ const k = rnd(7); q = {q:`איזה רובד עוטף מבחוץ את ${DEF[TIERS[k].id]}?`, ans:TIERS[k+1].name, pool:TIERS.map(t => t.name), sel:{t:TIERS[k+1].id}}; }
+    else if(ty===2){ const ids = ['hila','ruach','neshama','goral','elohit','atid','bracha'], id = ids[rnd(ids.length)], t = TIERS.find(x => x.id===id);
+      q = {q:`כמה ${unitOf(t)} יש ${IN_T[t.id]}?`, ans:String(t.count), pool:['1','5','7','12','3'], sel:{t:t.id}}; }
+    else if(ty===3){ // pairs where one layer wraps the next one from outside (the future and blessing fields are inside the soul-divinity, so it is not asked about them)
+      const ks = TIERS.map((t, k) => k).filter(k => k < TIERS.length-1 && TIERS[k].id!=='elohut'), k = ks[rnd(ks.length)];
+      q = {q:`מהו הרובד הבא, שעוטף מבחוץ את ${DEF[TIERS[k].id]}?`, ans:TIERS[k+1].name, pool:TIERS.filter(t => t.id!==TIERS[k].id && !(TIERS[k].id==='atid' && t.id===OUTER)).map(t => t.name), sel:{t:TIERS[k+1].id}}; }
     else if(ty===4){ const i = rnd(5); q = {q:`מה שמו של גוף ${8+i} ברוח?`, ans:RUACH[i].s, pool:RUACH.map(r => r.s), sel:{t:'ruach', b:i}}; }
     else if(ty===5){ const i = rnd(12); q = {q:`על מה אחראי שדה ${i+1} בנשמה האלוהית?`, ans:ELOHIT_S[i], pool:ELOHIT_S, sel:{t:'elohit', b:i}}; }
     else { const t = TIERS[1+rnd(4)]; q = {q:`לאיזה עולם שייכת ${DEF[t.id]}?`, ans:t.world.split(' · ')[0], pool:['עולם היצירה','עולם הבריאה','עולם האצילות','עולם אדם קדמון'], sel:{t:t.id}}; }
@@ -1714,13 +1811,13 @@ function quizStart(){
   stopTour(); endIntro(); if(S.explode) setExplode(false);
   Object.assign(QZ, {on:true, n:0, score:0, cur:null}); QZ.seen.clear();
   S.iso = false; S.sel = null; U.info = false; sync(); uiAfterSel(); infoEl.hidden = true;
-  fly(.55, 1.36, fitD('elohut'));
+  fly(.55, 1.36, fitD(OUTER));
   qNext();
 }
 function quizEnd(quiet){
   QZ.on = false; quizEl.hidden = true; quizEl.innerHTML = ''; infoW = 0;
   S.sel = null; U.info = false; sync(); uiAfterSel(); if(sheetMode && ctlSheet.det==='hidden') ctlSheet.set('peek');
-  if(!quiet) fly(.55, 1.36, fitD('elohut'));
+  if(!quiet) fly(.55, 1.36, fitD(OUTER));
 }
 $('tQuiz').addEventListener('click', quizStart);
 quizEl.addEventListener('click', e => {
@@ -1745,11 +1842,11 @@ $('capSkip').addEventListener('click', () => { if(tourI>=0) tourStep(1); else en
 addEventListener('pointerdown', e => { if(INTRO.on && !INTRO.tour && !e.target.closest('#cap')) endIntro(); }, true);
 addEventListener('keydown', () => { if(INTRO.on && !INTRO.tour) endIntro(); }, true);
 const legendEl = $('legend');
-legendEl.innerHTML = TIERS.map(t => `<button data-lg="${t.id}" style="--c:${t.col}"><i></i><span>${t.name}</span><b>${t.count}</b></button>`).join('');
+legendEl.innerHTML = TIERS.map(t => `<button data-lg="${t.id}" style="--c:${t.col}"><i></i><span>${t.name}</span><b>${t.cntTxt ?? t.count}</b></button>`).join('');
 legendEl.addEventListener('click', e => { const b = e.target.closest('[data-lg]'); if(!b) return; stopTour(); const id = b.dataset.lg;
   if(compact && S.sel && S.sel.t===id && S.sel.b==null){ openInfo(); return; } select({t:id}, true); });
 function legendSync(){
-  legendEl.hidden = !S.legend;
+  legendEl.hidden = !S.legend || !!S.explode; $('hint').hidden = !legendEl.hidden || !!S.explode;
   legendEl.querySelectorAll('[data-lg]').forEach(b => { if(S.sel && S.sel.t===b.dataset.lg) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
 }
 $('tLegend').addEventListener('click', () => { S.legend = !S.legend; sync(); save(); if(sheetMode && S.legend) ctlSheet.set('peek'); });
@@ -1768,10 +1865,10 @@ const SIDX = (() => {
   const L = [];
   TIERS.forEach(t => {
     L.push({sel:{t:t.id}, title:t.name, sub:t.world, col:t.col});
-    for(let i=0;i<t.count && t.count>1;i++){
+    for(let i=0;i<t.count && t.count>1 && !t.single;i++){
       const [title] = selLabel({t:t.id, b:i});
       const sub = t.id==='hila' ? AURA[i].txt : t.id==='ruach' ? RUACH[i].t : t.roles ? ROLES[i] : t.id==='elohit' ? ELOHIT[i] : t.world;
-      L.push({sel:{t:t.id, b:i}, title: t.id==='hila' || t.id==='ruach' ? title : title + ' · ' + subName(t, i), sub, col:t.col});
+      L.push({sel:{t:t.id, b:i}, title: t.roles || t.id==='elohit' ? title + ' · ' + subName(t, i) : title, sub, col:t.col});
     }
   });
   MARKERS.forEach(m => L.push({sel:{t:m.id}, title:m.name, sub:m.txt, col:m.col}));
@@ -1812,7 +1909,7 @@ function allTogether(){
   Object.assign(S, {mode:'both', vortex:true, mer:true, crowns:true, earth:true, fig:true, labels:true, flow:true, breath:true, auto:true, cut:0, sep:1, bright:1});
   S.sel = null; U.info = false;
   sync(); save(); uiAfterSel();
-  fly(.55, 1.36, fitD('elohut'));
+  fly(.55, 1.36, fitD(OUTER));
   toast('כל הרבדים, הגופים והמעטפות מוצגים יחד');
 }
 
@@ -2040,7 +2137,7 @@ function selLabel(s){
   if(s.b==null) return [t.name, t.col];
   if(t.id==='hila') return [`גוף ${s.b+1} · ${AURA[s.b].name}`, t.col];
   if(t.id==='ruach') return [`גוף ${t.nums[s.b]} · ${RUACH[s.b].s}`, t.col];
-  return [`${t.name} · ${t.roles ? 'רובד' : 'שדה'} ${s.b+1}`, t.col];
+  return [`${t.name} · ${unit1(t)} ${s.b+1}`, t.col];
 }
 function chipSync(){
   const c = $('selChip'), on = compact && !!S.sel && !U.info && !isPres() && !QZ.on && !(sheetMode && (ctlSheet.det==='half' || ctlSheet.det==='full'));
@@ -2083,7 +2180,7 @@ function uiAfterSel(){
 }
 function leaveSel(){
   const s = S.sel; U.info = false; select(null, false);
-  if(s && !s.p){ if(s.b!=null && TIERS.some(t => t.id===s.t)) fly(null, null, fitD(s.t)); else fly(null, 1.36, fitD('elohut')); }
+  if(s && !s.p){ if(s.b!=null && TIERS.some(t => t.id===s.t)) fly(null, null, fitD(s.t)); else fly(null, 1.36, fitD(OUTER)); }
   chipSync();
 }
 $('selChip').addEventListener('click', e => {
@@ -2160,16 +2257,16 @@ function frameSel(sel){
   if(sel.p){ const g = ensureProt(sel.p); if(g.userData.scaleTo) fly(null, 1.32, fitD(g.userData.scaleTo)*1.35); else fly(null, 1.4, fitR(1.75)*1.05); return; }
   if(sel.t==='vortex') fly(null, 1.42, fitD('ruach'));
   else if(sel.t==='crowns') fly(null, 1.38, fitR(1.25));
-  else if(sel.t==='atid' || sel.t==='bechira') fly(null, 1.36, fitD('elohut'));
+  else if(MARKERS.some(m => m.id===sel.t)) fly(null, 1.36, fitD(OUTER));
   else if(sel.t==='hila') fly(null, 1.42, fitD('hila')*.95);
   else { const t = TIERS.find(x=>x.id===sel.t); const a = sel.b!=null ? sepR(t.r[sel.b]) : tierOuter(sel.t); fly(null, 1.36, fitR(a)*1.05); }
 }
-const hideBtn = (id,i) => `<button class="btn" data-hide="${id}:${i}">${S.hide[id][i]?'הצג גוף זה':'הסתר גוף זה'}</button>`;
+const hideBtn = (id,i) => { const t = TIERS.find(x => x.id===id), u = t ? unit1(t) : 'גוף'; return `<button class="btn" data-hide="${id}:${i}">${S.hide[id][i] ? 'הצג '+u+' זה' : 'הסתר '+u+' זה'}</button>`; };
 const allBtn = '<button class="btn" data-all>הכל ביחד</button>';
 const isoBtn = () => `<button class="btn" data-iso aria-pressed="${!!S.iso}">${S.iso ? 'להציג הכל' : 'בידוד'}</button>`;
-const IN_T = {hila:'בהילה', ruach:'ברוח', neshama:'בנשמה', chaya:'בחיה', yechida:'ביחידה', goral:'בשדות הגורל', elohit:'בנשמה האלוהית', elohut:'באלוהות הנשמתית'};
-const ALL_T = {hila:'כל ההילה', ruach:'כל הרוח', neshama:'כל הנשמה', chaya:'כל החיה', yechida:'כל היחידה', goral:'כל שדות הגורל', elohit:'כל הנשמה האלוהית'};
-const countLbl = t => t.count===1 ? 'מעטפת אחת' : t.roles ? t.count+' רבדים' : (t.id==='goral' || t.id==='elohit') ? t.count+' שדות' : t.count+' גופים';
+const IN_T = {hila:'בהילה', ruach:'ברוח', neshama:'בנשמה', chaya:'בחיה', yechida:'ביחידה', goral:'בשדות הגורל', elohit:'בנשמה האלוהית', elohut:'באלוהות הנשמתית', atid:'בשדות העתיד', bracha:'בשדות הברכה'};
+const ALL_T = {hila:'כל ההילה', ruach:'כל הרוח', neshama:'כל הנשמה', chaya:'כל החיה', yechida:'כל היחידה', goral:'כל שדות הגורל', elohit:'כל הנשמה האלוהית', elohut:'כל האלוהות הנשמתית', atid:'כל שדות העתיד', bracha:'כל שדות הברכה'};
+const countLbl = t => t.single ? 'עד אין-סוף' : t.count===1 ? 'מעטפת אחת' : t.count+' '+unitOf(t);
 const upBtn = t => `<button class="btn mo" data-up="${t.id}">${ALL_T[t.id] || t.name}</button>`;
 const ARR_R = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>', ARR_L = '<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
 const PAUSE = '<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>', PLAY = '<svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" style="fill:currentColor"/></svg>';
@@ -2223,7 +2320,7 @@ function info(){
      <p>על הכתר העליון מצויות אותיות שם האדם, אותן הוא מקבל לאחר הלידה מהוריו. הן מוארות באור אלוהי ובוערות באש החיים של הבורא, לרוב בגוונים של כחול ותכלת. <span class="meta">במודל: כתבו שם בשדה "אותיות השם" בלוח.</span></p>
      <h4>תפקוד הכתרים</h4><p>כדי שהכתרים יפעלו בצורה תקינה הם צריכים להיות שלמים ותקינים. כדי לאפשר תפקודי תקשור רוחני גבוה, הכוללים ראייה ושמיעה רוחניות, הכתר חייב להיות מחובר אל הבורא בכל 12 הסיבים שלו, ולאורך כל המערכת הרוחנית הכוללת, עם זרימת אור אלוהי קבועה בו.</p>
      `;
-  } else if(s.t==='atid' || s.t==='bechira'){
+  } else if(MARKERS.some(m => m.id===s.t)){
     const m = MARKERS.find(x=>x.id===s.t); ic = m.col;
     html = `<h2>${m.name}</h2><p class="meta">עולמות אור אין-סוף</p><p>${m.txt}</p>`;
   } else {
@@ -2240,15 +2337,15 @@ function info(){
         html = `<h2>${t.name} · רובד ${i+1}</h2><p class="meta">${t.world}</p><p><b>${ROLES[i]}</b></p><p>${t.txt}</p>
          <p class="meta">בכל אחד משלושת העולמות העליונים של הנשמה (נשמה, חיה ויחידה) יש 12 רבדים. במקור מופיעה רשימת תפקידים אחת לשלושתם.</p>`; }
       else if(t.id==='elohit') html = `<h2>נשמה אלוהית · שדה ${i+1}</h2><p class="meta">${t.world}</p><p><b>${ELOHIT[i]}</b></p><p>${t.txt}</p>`;
-      else html = `<h2>${t.name} · שדה ${i+1} מתוך ${t.count}</h2><p class="meta">${t.world}</p><p>${t.txt}</p>`;
-      html += `<p class="meta">במודל: ${t.id==='ruach' ? `גוף ${t.nums[i]}, ${['הראשון','השני','השלישי','הרביעי','החמישי'][i]} מבפנים החוצה` : `${t.roles ? 'רובד' : 'שדה'} ${i+1} מבפנים החוצה`} ${IN_T[t.id] || ''}, עם מעטפת השדה שלו.</p><div class="acts">${isoBtn()}${hideBtn(t.id,i)}${upBtn(t)}${allBtn}</div>`;
+      else html = `<h2>${t.name} · ${unit1(t)} ${i+1} מתוך ${t.count}</h2><p class="meta">${t.world}</p><p>${t.txt}</p>`;
+      html += `<p class="meta">במודל: ${t.id==='ruach' ? `גוף ${t.nums[i]}, ${['הראשון','השני','השלישי','הרביעי','החמישי'][i]} מבפנים החוצה` : `${unit1(t)} ${i+1} מבפנים החוצה`} ${IN_T[t.id] || ''}, ${t.shellOnly ? 'מצויר כמעטפת בלבד, בלי גוף' : 'עם מעטפת השדה שלו'}.</p><div class="acts">${isoBtn()}${hideBtn(t.id,i)}${upBtn(t)}${allBtn}</div>`;
     } else {
       let list = '';
       if(t.id==='hila') list = `<ol>${AURA.map((a,i)=>`<li><b style="color:${a.col}">${a.name}</b> · ${a.dist}</li>`).join('')}</ol>`;
       else if(t.id==='ruach') list = `<ul>${RUACH.map((r,i)=>`<li><b>גוף ${t.nums[i]}</b> · ${r.s}</li>`).join('')}</ul>`;
       else if(t.roles) list = `<h4>12 הרבדים ותפקידם</h4><ol>${ROLES.map(r=>`<li>${r}</li>`).join('')}</ol>`;
       else if(t.id==='elohit') list = `<h4>12 השדות</h4><ol>${ELOHIT.map(r=>`<li>${r}</li>`).join('')}</ol>`;
-      html = `<h2>${t.name}</h2><p class="meta">${t.world}${t.count===1 || t.world.includes(String(t.count)) ? '' : ' · '+countLbl(t)}</p><p>${t.txt}</p>${list}<div class="acts">${isoBtn()}${allBtn}</div>`;
+      html = `<h2>${t.name}</h2><p class="meta">${t.world}${t.single || t.count===1 || t.world.includes(String(t.count)) ? '' : ' · '+countLbl(t)}</p><p>${t.txt}</p>${list}<div class="acts">${isoBtn()}${allBtn}</div>`;
     }
   }
   el.style.setProperty('--ic', ic);
@@ -2317,6 +2414,7 @@ function sync(){
   document.documentElement.classList.toggle('hc', !!S.hc);
   $('tLegend').setAttribute('aria-pressed', String(!!S.legend)); $('tContrast').setAttribute('aria-pressed', String(!!S.hc));
   $('tHQ').setAttribute('aria-pressed', String(!!S.hq)); $('tIso').setAttribute('aria-pressed', String(iso));
+  ['bTorus','oTorus','vTorus'].forEach(id => $(id).setAttribute('aria-pressed', String(!!S.torus)));
   legendSync();
   document.querySelectorAll('[data-tg]').forEach(b => b.setAttribute('aria-pressed', String(!!S[b.dataset.tg] && !(b.dataset.tg==='auto' && reduce))));
   document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode===S.mode)));
@@ -2336,7 +2434,7 @@ function sync(){
 
 /* guided tour */
 const TOUR = [{intro:true},{t:'hila'},{t:'hila',b:0},{t:'hila',b:1},{t:'hila',b:2},{t:'hila',b:3},{t:'hila',b:4},{t:'hila',b:5},{t:'hila',b:6},{t:'vortex'},{t:'crowns'},
-  {t:'ruach'},{t:'neshama'},{t:'chaya'},{t:'yechida'},{t:'goral'},{t:'elohit'},{t:'elohut'},{t:'atid'},{t:'bechira'},null];
+  {t:'ruach'},{t:'neshama'},{t:'chaya'},{t:'yechida'},{t:'goral'},{t:'elohit'},{t:'elohut'},{t:'atid'},{t:'bracha'},{t:'bechira'},null];
 let tourI = -1, tourT = 0, tourPaused = false;
 let tourD = 5.2;
 const tourDur = () => tourD;
@@ -2355,7 +2453,7 @@ function go(step){
   capHide(); INTRO.tour = false;
   if(step && step.intro){ select(null, false); if(startIntro()){ INTRO.tour = true; capShow('פתיחה: הרבדים נפתחים מהגוף החוצה, אחד אחרי השני'); } return; }
   if(INTRO.on) endIntro();
-  if(!step){ select(null,false); fly(null, 1.36, fitD('elohut')); toast('סוף הסיור. אפשר לבחור כל רובד מהרשימה או מהמקרא.', 4000); return; }
+  if(!step){ select(null,false); fly(null, 1.36, fitD(OUTER)); toast('סוף הסיור. אפשר לבחור כל רובד מהרשימה או מהמקרא.', 4000); return; }
   select(step, true);
 }
 
@@ -2363,7 +2461,7 @@ function go(step){
 function save(){ try{ window.claude?.hot?.snapshot?.(() => JSON.parse(JSON.stringify(S))); }catch(e){} }
 function restore(d){
   if(!d || typeof d!=='object') return;
-  for(const k of ['auto','breath','flow','labels','vortex','mer','crowns','earth','fig','legend','hc','hq']) if(typeof d[k]==='boolean') S[k] = d[k];
+  for(const k of ['auto','breath','flow','labels','vortex','mer','crowns','earth','fig','legend','hc','hq','torus']) if(typeof d[k]==='boolean') S[k] = d[k];
   for(const k of ['sep','cut','bright']) if(typeof d[k]==='number' && isFinite(d[k])) S[k] = d[k];
   if(['both','bodies','shells'].includes(d.mode)) S.mode = d.mode;
   if([0,1,2].includes(d.fmode)) S.fmode = d.fmode;
@@ -2391,17 +2489,19 @@ const VV = {l:0, r:0, t:0, b:0};   // stage edges covered by phone UI, smoothed 
 const cssV = {sb:-1, vb:-1};
 const modeA = {sh:1, env:1};                        // animated bodies / envelopes
 const EX = {f:0};                                   // exploded view, 0..1
+const WAVE_MAX = Math.log(Math.max(...TIERS.map(t => t.r[t.r.length-1]))*1.08);   // the breathing wave runs out past the last fading envelope
 const INTRO = {on:false, t:0};                      // the opening: layers inflate from the body outward
-const INTRO_T0 = .8, INTRO_STEP = .62, INTRO_RISE = .85, INTRO_END = INTRO_T0 + 7*INTRO_STEP + INTRO_RISE + .4;
+const INTRO_T0 = .8, INTRO_STEP = .58, INTRO_RISE = .85, INTRO_END = INTRO_T0 + (TIERS.length-1)*INTRO_STEP + INTRO_RISE + .4;
 function introRev(ti){ if(!INTRO.on) return 1; const x = (INTRO.t - (INTRO_T0 + ti*INTRO_STEP))/INTRO_RISE; return x <= 0 ? 0 : x >= 1 ? 1 : x*x*(3-2*x); }
 function startIntro(){ if(reduce) return false; INTRO.on = true; INTRO.t = 0; if(O.d > 4) O.d = 4; O.td = 2.8; S.auto = true; return true; }
-function endIntro(){ if(!INTRO.on) return; INTRO.on = false; capHide(); if(!S.sel && !S.explode) O.td = fitD('elohut'); }
+function endIntro(){ if(!INTRO.on) return; INTRO.on = false; capHide(); if(!S.sel && !S.explode) O.td = fitD(OUTER); }
 function exLayout(){
   const portrait = cv.clientHeight > cv.clientWidth*1.05;
+  const n = TIERS.length, rows = Math.ceil(n/2);
   return TIERS.map((t, k) => {
     const f = 1.1/tierOuter(t.id);
-    if(portrait){ const col = k%2, row = Math.floor(k/2); return {x:(.5-col)*2.75, y:(1.5-row)*3.35, f}; }
-    return {x:(3.5-k)*2.55, y:0, f};      // right to left, like Hebrew reading order
+    if(portrait){ const col = k%2, row = Math.floor(k/2); return {x:(.5-col)*2.75, y:((rows-1)/2-row)*3.35, f, col}; }
+    return {x:((n-1)/2-k)*2.55, y:0, f, one:1};      // right to left, like Hebrew reading order
   });
 }
 let skipN = 0;
@@ -2452,19 +2552,19 @@ function frame(now){
   const tm = reduce ? 0 : clock, ft2 = S.flow ? tm : 0;
   const near = Math.min(1, (5.5/O.d)**1.5);
   const cyc = 9, ph = (tm % cyc)/cyc;
-  const wave = Math.log(.85) + ph*(Math.log(110)-Math.log(.85));
+  const wave = Math.log(.85) + ph*(WAVE_MAX-Math.log(.85));
   const br = S.bright;
   // bodies <-> envelopes fade, and the bodies swell into the egg while they fade out
   const kM = reduce ? 1 : 1-Math.exp(-dt*3);
   modeA.sh += ((S.mode==='bodies' ? 0 : 1) - modeA.sh)*kM; modeA.env += ((S.mode==='shells' ? 0 : 1) - modeA.env)*kM;
   const shellMul = modeA.sh < .003 ? 0 : modeA.sh, envMul = modeA.env < .003 ? 0 : modeA.env, morphV = 1 - modeA.env;
-  // exploded view: each layer moves to its own place in a row (or a 2x4 grid on a tall screen)
+  // exploded view: each layer moves to its own place in a row (or two columns on a tall screen)
   EX.f += ((S.explode ? 1 : 0) - EX.f)*(reduce ? 1 : 1-Math.exp(-dt*2.6)); if(Math.abs(EX.f-(S.explode?1:0)) < .001) EX.f = S.explode ? 1 : 0;
   const ef = EX.f*EX.f*(3-2*EX.f), exL = ef > .0005 ? exLayout() : null;
   const cutc = ef > .01 ? 2 : 1.15 - 2*S.cut;
   if(INTRO.on){ INTRO.t += dt;
-    const kk = Math.min(7, Math.max(0, (INTRO.t-INTRO_T0)/INTRO_STEP)), k0 = Math.floor(kk), k1 = Math.min(7, k0+1), fr = kk-k0;
-    const d0 = fitD(TIERS[k0].id)*1.1, d1 = fitD(TIERS[k1].id)*1.1;
+    const kL = TIERS.length-1, kk = Math.min(kL, Math.max(0, (INTRO.t-INTRO_T0)/INTRO_STEP)), k0 = Math.floor(kk), k1 = Math.min(kL, k0+1), fr = kk-k0;
+    const dUp = k => { let m = 0; for(let j=0;j<=k;j++) m = Math.max(m, fitD(TIERS[j].id)); return m*1.1; }, d0 = dUp(k0), d1 = dUp(k1);
     if(INTRO.t > .5) O.td = Math.exp(Math.log(d0) + (Math.log(d1)-Math.log(d0))*fr);
     if(INTRO.t > INTRO_END) endIntro(); }
   const pr = R.getPixelRatio();
@@ -2484,7 +2584,7 @@ function frame(now){
     // C) a layer that surrounds the camera covers the whole screen at almost no visible strength: skip it (unless selected)
     const inside = O.d < a*.92 && !(S.sel && S.sel.t===sh.t.id);
     if(sh.t.id==='hila') u.op.value = sh.t.op*(.5 + .5*hilaNear);   // seen from outside, the hila stays gold instead of white
-    u.hi.value = inside ? 0 : sh.hi*w*br*shellMul*rv;
+    u.hi.value = inside ? 0 : sh.hi*w*br*shellMul*rv*(sh.far ? 1-ef : 1);
     u.cf.value = .05 + .95*Math.min(1, Math.max(0, (O.d/a-1.05)/1.3));
     sh.mesh.visible = u.hi.value > .002;
     if(sh.env){
@@ -2534,11 +2634,25 @@ function frame(now){
   crowns.visible = S.crowns && (!isoF || isoT==='crowns');
   crownRingMat.uniforms.op.value = (S.sel && S.sel.t==='crowns' ? 1.4 : .9);
   earth.visible = S.earth && !isoF;
+  // torus field: fades in and out, breathes in the rhythm of the soul-divinity, and shows the tori that suit the camera distance
+  const torT = S.torus && ef < .02 && !isoF ? 1 : 0;
+  TOR.on += (torT - TOR.on)*(reduce ? 1 : 1-Math.exp(-dt*2.4)); if(!torT && TOR.on < .003) TOR.on = 0;
+  const tb = Math.sin(tm*2*Math.PI/cyc);
+  if(!reduce) TOR.ph += dt*.1*(1 + .45*tb);
+  torObjs.forEach(o => {
+    if(!TOR.on){ o.g.visible = false; return; }
+    const a = sepR(o.a0)*(1 + .055*tb), q = a*1.34/O.d;
+    const hi = TOR.on*sstep(.045, .12, q)*(1 - sstep(.62, 1.05, q))*br*(.68 + .32*(.5 + .5*tb));
+    o.g.visible = hi > .004; if(!o.g.visible) return;
+    o.g.scale.setScalar(a);
+    o.l.uniforms.hi.value = hi*.6; o.l.uniforms.ph.value = TOR.ph;
+    o.p.uniforms.hi.value = hi; o.p.uniforms.ph.value = TOR.ph; o.p.uniforms.pr.value = pr;
+  });
   // markers beside the outermost envelope
-  const eA = shells.find(s=>s.t.id==='elohut').mesh.scale.x;
-  markerObjs.forEach(o => { o.g.position.set(o.mk.side*eA*1.13, 0, 0); o.g.scale.setScalar(eA*.035);
+  const eA = shells.find(s => s.t.id===OUTER && s.i===TIERS.find(t => t.id===OUTER).lab).mesh.scale.x;
+  markerObjs.forEach(o => { o.g.position.set(o.mk.side*eA*1.1, 0, 0); o.g.scale.setScalar(eA*.03);
     const hi = S.hide[o.mk.id][0] || (isoF && isoT!==o.mk.id) || ef > .02 ? 0 : (S.sel ? (S.sel.t===o.mk.id ? 1.6 : .4) : 1); o.g.visible = hi>0;
-    o.s.material.uniforms.op.value = .85*hi*br*introRev(7); o.r.material.uniforms.op.value = .7*hi*br*introRev(7); });
+    o.s.material.uniforms.op.value = .85*hi*br*introRev(TIERS.length-1); o.r.material.uniforms.op.value = .7*hi*br*introRev(TIERS.length-1); });
   BBS.forEach(g => g.rotation.y = O.th);
   // protections
   for(const id in protObjs){ const g = protObjs[id];
@@ -2566,7 +2680,7 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 
-if(/dbg/.test(location.hash)) window.__soul = {O, S, sync, shells, vm, scene, cam, scr, markerLabs, markerObjs, U, ctlSheet, infoSheet, VV, get mode(){ return {compact, sheetMode, side}; }, get tour(){ return {tourI, tourPaused}; }, INTRO, EX, QZ, CFX, modeA, setExplode, quizStart, protObjs, fibMat};
+if(/dbg/.test(location.hash)) window.__soul = {O, S, sync, shells, vm, scene, cam, scr, markerLabs, markerObjs, U, ctlSheet, infoSheet, VV, get mode(){ return {compact, sheetMode, side}; }, get tour(){ return {tourI, tourPaused}; }, INTRO, EX, QZ, CFX, modeA, setExplode, quizStart, protObjs, fibMat, TOR, torObjs, setTorus, select, view, EXl:() => exLayout(), qMake, tourStep, TOUR};
 function start(d){
   restore(d);
   if(S.hq){ dpr = HQMAX; R.setPixelRatio(dpr); }
