@@ -1,0 +1,33 @@
+{
+ "name": "רבדי הנשמה · מודל תלת-ממדי",
+ "short_name": "רבדי הנשמה",
+ "description": "מודל תלת-ממדי אינטראקטיבי של כל רבדי הנשמה: הילה, רוח, נשמה, חיה, יחידה, נשמה אלוהית ואלוהות נשמתית.",
+ "lang": "he",
+ "dir": "rtl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#060a22",
+ "theme_color": "#060a22",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
