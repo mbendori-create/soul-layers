@@ -10,7 +10,8 @@
 | `src/build.py` | בונה מ-`app.html` את הקבצים הסופיים |
 | `app/` | קובצי האפליקציה לאתר: `sw.js` לעבודה בלי אינטרנט, `manifest.webmanifest` והאייקונים |
 | `vendor/` | three.js r147 והגופנים Assistant ו-Frank Ruhl Libre, עם הרישיונות שלהם |
-| `tools/make_icon.py` | יוצר את האייקונים (צריך Pillow) |
+| `tools/apply_icon.py` | כותב את אייקוני האפליקציה מלוגו הוורטקס שב-`tools/icon/` (צריך Pillow) |
+| `tools/make_icon.py` | האייקון הקודם (ביצת הרבדים), לשמירה |
 | `tests/` | בדיקות אוטומטיות בדפדפן (Playwright), ראו `tests/README.md` |
 | `docs/` | דוח הדירוג המעמיק, ואפיון התצוגה בטלפון |
 
