@@ -75,14 +75,15 @@ html.hc .btn,html.hc .seg,html.hc .tier,html.hc .pb,html.hc .ib,html.hc .qbar bu
 html.hc .lab span{background:#000;border-color:#fff;color:#fff}
 html.hc #hint,html.hc #toast{background:#000;color:#fff;border:1px solid #fff}
 html.hc .bd.off,html.hc .sb.off{opacity:.85}
+html.hc #stage{background:radial-gradient(ellipse at 50% 45%,#0f1550 0%,#050828 45%,#000 100%)}
 #leaders{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .lab.ld em{display:none}
 .lab{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;direction:ltr;white-space:nowrap;will-change:transform;opacity:0}
 .lab i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);flex:none}
 .lab em{width:18px;height:1px;background:var(--c);opacity:.7;flex:none}
-.lab span{direction:rtl;font-size:14px;font-weight:700;color:#fff;text-shadow:0 1px 4px #000c;background:#060a22b8;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);padding:1px 8px;border-radius:20px}
+.lab span{direction:rtl;font-size:calc(14px*var(--ls,1));font-weight:700;color:#fff;text-shadow:0 1px 4px #000c;background:#060a22b8;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);padding:1px 8px;border-radius:20px}
 .lab.flip{flex-direction:row-reverse}
-.lab.chip span{font-size:13px;padding:0 6px;min-width:22px;text-align:center}
+.lab.chip span{font-size:calc(13px*var(--ls,1));padding:0 6px;min-width:22px;text-align:center}
 #hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--mute);background:#060a22b8;padding:4px 12px;border-radius:20px;white-space:nowrap;pointer-events:none}
 #load{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font:700 18px Assistant,sans-serif;color:var(--gold);z-index:8}
 #load.err{color:#ffe2d6;font-weight:400;line-height:1.7;background:#060a22}
@@ -115,6 +116,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
 .seg button[aria-pressed=true]{background:var(--gold);color:#16110a}
 .sl{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3.2em;align-items:center;gap:8px;margin:6px 0;font-size:15px}
 .sl output{font-size:13px;color:var(--mute);text-align:end;font-variant-numeric:tabular-nums}
+#tReset{display:block;width:100%;margin:8px 0 2px}
 input[type=range]{width:100%;accent-color:var(--gold);height:30px}
 #tiers{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .tier{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:6px;border-inline-start:4px solid var(--c)}
@@ -207,7 +209,7 @@ body.pres #presExit{display:grid}
  #hint{display:none}
  .cmp-only{display:grid}
  #oShot{display:flex}
- .lab span{font-size:12.5px;padding:0 7px}
+ .lab span{font-size:calc(12.5px*var(--ls,1));padding:0 7px}
  #toast{z-index:7;white-space:normal;max-width:calc(100% - 24px);text-align:center;line-height:1.35}
  #info .ibd p,#info .ibd li{font-size:16px;line-height:1.6}
  html,body{overscroll-behavior:none}
@@ -328,8 +330,14 @@ body.pres #presExit{display:grid}
   <button class="btn" id="tIso" aria-pressed="false">בידוד</button>
   <button class="btn" id="tExplode" aria-pressed="false">מבט מפורק</button>
   <button class="btn" id="tQuiz">מצא את הרובד</button>
-  <button class="btn" id="tContrast" aria-pressed="false">ניגודיות</button>
-  <button class="btn" id="tHQ" aria-pressed="false">איכות גבוהה</button>
+  <button class="btn" id="tContrast" aria-pressed="false">ניגודיות גבוהה</button>
+ </div>
+
+ <h3 id="secQ">איכות תמונה</h3>
+ <div class="seg" role="group" aria-label="איכות תמונה">
+  <button data-ql="0" aria-pressed="true">רגילה</button>
+  <button data-ql="1" aria-pressed="false">גבוהה</button>
+  <button data-ql="2" aria-pressed="false">גבוהה במיוחד</button>
  </div>
 
  <h3 id="secMode">מבנה כל רובד</h3>
@@ -344,11 +352,20 @@ body.pres #presExit{display:grid}
   <button class="btn" data-view="front">חזית</button>
   <button class="btn" data-view="q34">מבט אלכסוני</button>
   <button class="btn" data-view="side">צד</button>
+  <button class="btn" data-view="back">מאחור</button>
   <button class="btn" data-view="top">מלמעלה</button>
+  <button class="btn" data-view="below">מלמטה</button>
   <button class="btn" data-view="body">תקריב גוף</button>
   <button class="btn" data-view="hila">הילה מקרוב</button>
   <button class="btn" data-view="all">מבט כולל</button>
+  <button class="btn" data-view="creator">הבורא · מרחוק</button>
   <button class="btn" id="vTour" aria-pressed="false">סיור מודרך</button>
+ </div>
+ <h3>תנועות מצלמה</h3>
+ <div class="row">
+  <button class="btn" data-view="cine" data-cam aria-pressed="false">סיבוב קולנועי</button>
+  <button class="btn" data-view="out" data-cam aria-pressed="false">מסע מהגוף החוצה</button>
+  <button class="btn" data-view="in" data-cam aria-pressed="false">מסע מבחוץ פנימה</button>
  </div>
 
  <h3>תצוגה</h3>
@@ -358,6 +375,7 @@ body.pres #presExit{display:grid}
   <button class="btn" id="vTorus" aria-pressed="false">טורוס נושם</button>
   <button class="btn" data-tg="flow" aria-pressed="true">זרימת אור</button>
   <button class="btn" data-tg="labels" aria-pressed="true">תוויות</button>
+  <button class="btn" data-tg="creator" aria-pressed="true">הבורא</button>
   <button class="btn" data-tg="vortex" aria-pressed="true">ורטקס וצ׳קרות</button>
   <button class="btn" data-tg="mer" aria-pressed="true">מרידיאנים</button>
   <button class="btn" data-tg="crowns" aria-pressed="true">כתרים</button>
@@ -374,6 +392,12 @@ body.pres #presExit{display:grid}
  <label class="sl" for="sSep"><span>מרווח בין שכבות</span><input type="range" id="sSep" min="0.8" max="1.3" step="0.01" value="1"><output id="oSep"></output></label>
  <label class="sl" for="sCut"><span>חתך עומק תלת-ממדי</span><input type="range" id="sCut" min="0" max="1" step="0.01" value="0"><output id="oCut"></output></label>
  <label class="sl" for="sBright"><span>עוצמת בהירות</span><input type="range" id="sBright" min="0.3" max="2" step="0.05" value="1"><output id="oBright"></output></label>
+ <label class="sl" for="sShell"><span>עוצמת מעטפות</span><input type="range" id="sShell" min="0.2" max="1.8" step="0.05" value="1"><output id="oShell"></output></label>
+ <label class="sl" for="sBody"><span>עוצמת גופים</span><input type="range" id="sBody" min="0.2" max="1.8" step="0.05" value="1"><output id="oBody"></output></label>
+ <label class="sl" for="sSpeed"><span>מהירות תנועה</span><input type="range" id="sSpeed" min="0.25" max="2" step="0.05" value="1"><output id="oSpeed"></output></label>
+ <label class="sl" for="sRot"><span>מהירות סיבוב</span><input type="range" id="sRot" min="0.2" max="3" step="0.05" value="1"><output id="oRot"></output></label>
+ <label class="sl" for="sLab"><span>גודל תוויות</span><input type="range" id="sLab" min="0.8" max="1.5" step="0.05" value="1"><output id="oLab"></output></label>
+ <button class="btn" id="tReset">איפוס כוונון</button>
 
  <h3 id="secTiers">רבדים · לחיצה לבחירה, החץ פותח את הרבדים, העין מסתירה</h3>
  <ul id="tiers"></ul>
@@ -500,21 +524,20 @@ const TIERS = [
   txt:'מעטפת בעולמות אור אין-סוף, מעל שדות הגורל. 12 שדות, ולכל שדה תפקיד משלו.'},
  {id:'elohut', name:'אלוהות נשמתית', world:'עולמות אור אין-סוף · ∞', count:7, single:1, cntTxt:'∞', col:'#ffffff', r:[74,140,156,175,197,222,250], rf:140, lab:1, far:2,
   ops:[.55,1,.6,.38,.24,.15,.09], op:.5, M:72,P:40,th:.006, breath:1, shellOnly:1,
-  txt:'האלוהות הנשמתית מתחילה מעל הנשמה האלוהית, בעולמות אור אין-סוף, ונמשכת עד אין-סוף. היא לא גוף אחד, ולכן המספר שלה הוא ∞. בתוכה נמצאים שדות העתיד, ושדות הברכה שעוטפים אותם. לצידה מסומנים שדות הבחירה. במודל: מעטפת לבנה בתחילתה, מעטפת לבנה סביב שדות הברכה, ומעבר לה מעטפות שהולכות ונמוגות החוצה, כסימן לאין-סוף. היא נושמת: המעטפות מתרחבות ומתכווצות יחד עם שדות העתיד והברכה, וגל אור יוצא מהגוף ועובר החוצה דרך כל הרבדים.'},
+  txt:'האלוהות הנשמתית מתחילה מעל הנשמה האלוהית, בעולמות אור אין-סוף, ונמשכת עד אין-סוף. היא לא גוף אחד, ולכן המספר שלה הוא ∞. בתוכה נמצאים שדות העתיד, ושדות הברכה שעוטפים אותם. במודל: מעטפת לבנה בתחילתה, מעטפת לבנה סביב שדות הברכה, ומעבר לה מעטפות שהולכות ונמוגות החוצה, כסימן לאין-סוף. היא נושמת: המעטפות מתרחבות ומתכווצות יחד עם שדות העתיד והברכה, וגל אור יוצא מהגוף ועובר החוצה דרך כל הרבדים.'},
  {id:'atid', name:'שדות העתיד', world:'באלוהות הנשמתית · 12 שדות', count:12, col:'#9fd6ff', r0:98, r1:116, op:.24, M:56,P:32,th:.007, breath:1, field:1, shellOnly:1,
   txt:'12 שדות בתוך האלוהות הנשמתית, בעולמות אור אין-סוף. לשדות העתיד אין גוף: כל שדה הוא מעטפת בלבד. מבחוץ עוטפים אותם שדות הברכה.'},
  {id:'bracha', name:'שדות הברכה', world:'באלוהות הנשמתית · 7 שדות', count:7, col:'#ffcbe9', r0:121, r1:133, op:.26, M:64,P:36,th:.006, breath:1, field:1, shellOnly:1,
   txt:'שבעה שדות של כוחות ברכה, בתוך האלוהות הנשמתית. הם עוטפים את שדות העתיד, והם השדות החיצוניים ביותר במודל. במודל כל שדה ברכה מצויר כמעטפת, בלי גוף.'}
 ];
-const MARKERS = [
- {id:'bechira', name:'שדות הבחירה', col:'#a6f0cf', side:-1, txt:'שדות הבחירה נמצאים לצד האלוהות הנשמתית, בעולמות אור אין-סוף. במקור אין עליהם פירוט נוסף.'}
-];
+const MARKERS = [];     // side markers beside the outermost envelope (none at the moment)
 const OUTER = 'elohut';     // the soul-divinity wraps everything: the camera frames its envelope for "the whole model"
 const tierR = t => t.rf ?? t.r[t.r.length-1];     // the radius that frames a layer (the soul-divinity fades on past it)
 const unitOf = t => t.roles ? 'רבדים' : t.field ? 'שדות' : 'גופים';
 const unit1 = t => t.roles ? 'רובד' : t.field ? 'שדה' : 'גוף';
 const VORTEX = {name:'ציר הוורטקס · צינור האור המרכזי', col:'#fff3c4'};
 const CROWNS = {name:'כתרי הנשמה', col:'#7fd8ff'};
+const CREATOR = {name:'הבורא', col:'#ffe9a8'};
 const CHAKRAS = [['1 · בסיס האגן','#ff3b3b',-.02],['2','#ff8a1f',.12],['3','#ffd21f',.28],['4 · הלב','#3ddc6a',.44],['5 · הגרון','#36c6ff',.61],['6 · המצח','#6a6cff',.77],['7 · קודקוד הראש','#c06bff',.9]];
 
 const PROT = [
@@ -555,8 +578,8 @@ function subName(t,i){
 /* =====================================================================
    STATE
    ===================================================================== */
-const S = {auto:true, breath:true, flow:true, labels:true, vortex:true, mer:true, crowns:true, earth:true, fig:true,
-  mode:'both', fmode:1, sep:1, cut:0, bright:1, hide:{}, sel:null, prot:{}, name:'', open:{}, legend:false, hc:false, hq:false, iso:false, torus:false};
+const S = {auto:true, breath:true, flow:true, labels:true, vortex:true, mer:true, crowns:true, earth:true, fig:true, creator:true,
+  mode:'both', fmode:1, sep:1, cut:0, bright:1, shellOp:1, bodyOp:1, speed:1, rot:1, lab:1, hide:{}, sel:null, prot:{}, name:'', open:{}, legend:false, hc:false, q:0, iso:false, torus:false};
 TIERS.forEach(t => S.hide[t.id] = Array(t.count).fill(false));
 MARKERS.forEach(m => S.hide[m.id] = [false]);
 PROT.forEach(p => S.prot[p.id] = false);
@@ -565,11 +588,25 @@ const TIERS_AND_MARKERS = [...TIERS.map(t=>t.id), ...MARKERS.map(m=>m.id)];
 /* =====================================================================
    RENDERER + SHARED GLSL
    ===================================================================== */
-const HQ = /(^|[#&])hq\b/.test(location.hash);
+const HQ = /(^|[#&])hq\b/.test(location.hash);              // #hq pins the sharpness of the chosen level (no automatic steps)
 const TOUCHPTR = matchMedia('(pointer: coarse)').matches;
-const MAXDPR = Math.min(devicePixelRatio || 1, TOUCHPTR && !HQ ? 1.5 : 2);
-let dpr = TOUCHPTR && !HQ ? Math.min(MAXDPR, 1.15) : MAXDPR;
-R.setPixelRatio(dpr);
+const DPR0 = devicePixelRatio || 1;
+// picture quality: pixel ratio range per level, and the smoothed frame time (ms) that counts as slow / as room to sharpen
+const QL = [
+  {max:Math.min(DPR0, 2),          min:Math.min(DPR0, TOUCHPTR ? 1.35 : 1), slow:TOUCHPTR ? 40 : 34, up:22},   // normal: sharp, steps down only on a really slow device
+  {max:Math.min(DPR0, 3),          min:Math.min(DPR0, 1.75),               slow:50, up:24},                    // high: the screen's full resolution
+  {max:Math.min(DPR0*1.75, 3.5),   min:Math.min(DPR0*1.25, 3),             slow:60, up:30},                    // extra high: drawn above the screen's resolution
+];
+const QPIX = TOUCHPTR ? 5e6 : 12e6;                          // never more pixels than this in the drawing buffer
+const QDIM = (() => { try{ const g = R.getContext(), v = g.getParameter(g.MAX_VIEWPORT_DIMS); return Math.min(g.getParameter(g.MAX_RENDERBUFFER_SIZE), v[0], v[1], 8192); }catch(e){ return 4096; } })();
+const qStart = q => HQ || q || !TOUCHPTR ? QL[q].max : Math.min(QL[0].max, 1.75);
+let dpr = qStart(0);
+function applyDpr(){                                          // the pixel ratio in use: dpr, kept inside the pixel and size limits
+  const w = Math.max(1, stage.clientWidth), h = Math.max(1, stage.clientHeight);
+  const d = Math.max(.5, Math.min(dpr, Math.sqrt(QPIX/(w*h)), QDIM/Math.max(w, h)));
+  if(Math.abs(d - R.getPixelRatio()) > .001) R.setPixelRatio(d);
+}
+R.setPixelRatio(Math.min(dpr, 2));
 R.setClearColor(0x000000, 0);
 const scene = new T.Scene();
 const cam = new T.PerspectiveCamera(40, 1, .02, 5000);
@@ -1021,17 +1058,18 @@ function billboard(){ const g = new T.Group(); BBS.push(g); return g; }
    VORTEX — a straight light column of 12 longitudinal tubes; light flows in a spiral, top to bottom
    ===================================================================== */
 const H = tierR(TIERS.find(t => t.id===OUTER))*EGGY*1.35;
-const VXV = `uniform float H; varying float vy; varying vec3 vN; varying vec3 vW;
-float rad(float y){ return .016+.0036*abs(y); }
+let HC = H;                                   // the column's half-length now: with the Creator shown it ends in the Creator's lights
+const VXV = `uniform float H,F; varying float vy; varying vec3 vN; varying vec3 vW;
+float rad(float y){ return .016+.0036*abs(y)+F*H*pow(smoothstep(.72,1.,abs(y)/H),2.2); }
 void main(){ vec3 p=position; float y=p.y*H; vy=y; p.xz*=rad(y); p.y=y;
  vN=normalize(vec3(normal.x,0.,normal.z)); vec4 w=modelMatrix*vec4(p,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`;
-const VXF = `uniform float time,flow,H,hi; varying float vy; varying vec3 vN; varying vec3 vW;
+const VXF = `uniform float time,flow,H,hi,F; varying float vy; varying vec3 vN; varying vec3 vW;
 void main(){ vec3 V=normalize(cameraPosition-vW); float nv=abs(dot(vN,V));
  float s=sign(vy)*log(1.+abs(vy)*3.);
  float f=.55+.6*flow*pow(.5+.5*sin(s*9.+time*2.4),6.);
- float end=1.-smoothstep(.82,1.,abs(vy)/H);
+ float e=abs(vy)/H, G=F*20., end=(1.-smoothstep(.82+.12*G,1.,e))*(1.+1.3*G*smoothstep(.7,1.,e));
  gl_FragColor=vec4(vec3(1.,.93,.66),pow(nv,1.4)*f*end*.85*hi); }`;
-const vxm = new T.ShaderMaterial({uniforms:{H:{value:H}, time:{value:0}, flow:{value:1}, hi:{value:1}},
+const vxm = new T.ShaderMaterial({uniforms:{H:{value:H}, F:{value:0}, time:{value:0}, flow:{value:1}, hi:{value:1}},
   vertexShader:VXV, fragmentShader:VXF, transparent:true, depthWrite:false, depthTest:false, blending:T.AdditiveBlending});
 const vcol = new T.Mesh(new T.CylinderGeometry(1,1,2,28,600,true), vxm);
 vcol.renderOrder = 8; vcol.frustumCulled = false; scene.add(vcol);
@@ -1072,6 +1110,37 @@ const spM = new T.ShaderMaterial({uniforms:{time:{value:0}, hi:{value:1}, ps:{va
   fragmentShader:`uniform float hi; varying float va; void main(){ float r=length(gl_PointCoord-.5); if(r>.5) discard; gl_FragColor=vec4(1.,.92,.62,exp(-r*r*16.)*va*hi); }`,
   transparent:true, depthWrite:false, depthTest:false, blending:T.AdditiveBlending});
 const spiral = new T.Points(spG, spM); spiral.renderOrder = 22; spiral.frustumCulled = false; scene.add(spiral);
+
+/* =====================================================================
+   THE CREATOR — the vortex flows from the Creator and returns to the Creator: a light at the top end and at the
+   bottom end of the vortex, and a ring of light around the whole model, on all sides. Drawn unlike any layer:
+   no envelope and no grid, so it is never taken for one more layer.
+   ===================================================================== */
+const CRE = {on:0, y:0, sz:0}, OUTER_I = TIERS.findIndex(t => t.id===OUTER), cv3 = [new T.Vector3(), new T.Vector3()];
+const CRQ = new T.PlaneGeometry(2, 2);
+const crSrcMat = new T.ShaderMaterial({uniforms:{sz:{value:40}, hi:{value:0}, rot:{value:0}},
+  vertexShader:`uniform float sz; varying vec2 vu;
+   void main(){ vu=position.xy; vec4 c=modelViewMatrix*vec4(0.,0.,0.,1.); c.xy+=position.xy*sz; gl_Position=projectionMatrix*c; }`,
+  fragmentShader:`uniform float hi,rot; varying vec2 vu;
+   void main(){ float r=length(vu); if(r>1.) discard; float a=atan(vu.y,vu.x);
+    float core=exp(-r*r*150.), glow=exp(-r*6.5)*.75+exp(-r*2.3)*.2;
+    float rays=pow(max(0.,cos(8.*(a+rot))),40.)*exp(-r*2.5)+pow(max(0.,-cos(8.*(a-rot*.6))),80.)*exp(-r*4.2)*.55;
+    float v=(core*2.4+glow+rays*.85)*(1.-smoothstep(.72,1.,r));
+    gl_FragColor=vec4(mix(vec3(1.,.8,.42),vec3(1.,.98,.93),clamp(core*1.6+glow*.7,0.,1.)),v*hi); }`,
+  transparent:true, depthWrite:false, depthTest:false, blending:T.AdditiveBlending});
+const crSrc = [1, -1].map(sg => { const m = new T.Mesh(CRQ, crSrcMat); m.userData.sg = sg; m.renderOrder = 10; m.frustumCulled = false; m.visible = false; scene.add(m); return m; });
+// the ring: an ellipse in the plane of the model's centre that hugs the outline of the outermost envelope and passes through both lights
+const crHaloMat = new T.ShaderMaterial({uniforms:{sz:{value:800}, hi:{value:0}, t:{value:0}, rx:{value:140}, ry:{value:190}, cy:{value:0}, pk:{value:1.22}},
+  vertexShader:`uniform float sz; varying vec2 vp;
+   void main(){ vp=position.xy*sz; vec4 c=modelViewMatrix*vec4(0.,0.,0.,1.); c.xy+=vp; gl_Position=projectionMatrix*c; }`,
+  fragmentShader:`uniform float hi,t,rx,ry,cy,pk; varying vec2 vp;
+   void main(){ vec2 q=vec2(vp.x/rx,(vp.y-cy)/ry); float r=length(q), a=atan(q.y,q.x);
+    float ring=smoothstep(pk-.2,pk,r)*exp(-max(0.,r-pk)*2.1);
+    float st=.88+.12*sin(a*44.+2.6*sin(a*5.+t*.06));
+    float pole=.85+.35*pow(abs(sin(a)),6.);
+    gl_FragColor=vec4(1.,.86,.56,ring*st*pole*hi); }`,
+  transparent:true, depthWrite:false, depthTest:false, blending:T.AdditiveBlending});
+const crHalo = new T.Mesh(CRQ, crHaloMat); crHalo.renderOrder = -5; crHalo.frustumCulled = false; crHalo.visible = false; scene.add(crHalo);
 
 /* chakras 1–7 + the anchor point at the centre of the first field */
 const chg = new T.BufferGeometry();
@@ -1293,7 +1362,7 @@ const earth = new T.Group(); earth.position.y = EARTH_Y; scene.add(earth);
   const at = new T.Mesh(new T.SphereGeometry(EARTH_R*1.14, 48, 32), glowMat('#5fa8ff', {rim:2.2, fill:0, op:.9})); at.renderOrder = 15; earth.add(at); }
 TM.push(earthMat);
 
-/* fields of the future / fields of choice: markers beside the outermost envelope */
+/* side markers beside the outermost envelope (MARKERS is empty at the moment) */
 const markerBB = billboard(); scene.add(markerBB);
 const markerObjs = MARKERS.map(mk => {
   const g = new T.Group();
@@ -1482,11 +1551,11 @@ function ensureProt(id){
    CAMERA ORBIT
    ===================================================================== */
 const O = {th:.55, ph:1.36, d:3.6, ty:0, tth:.55, tph:1.36, td:24, tty:0};
-const ptrs = new Map(); let pinch0 = 0, mid0 = null, lastInteract = -10, clock = 0, userCam = 0;
+const ptrs = new Map(); let pinch0 = 0, mid0 = null, lastInteract = -10, clock = 0, animT = 0, userCam = 0;
 let tap0 = null, lastTap = null, touchDbl = -1e9, lastPtr = 'mouse';
 const TAP_MS = /dbg/.test(location.hash) ? 1e9 : 700;   // the debug hash is for slow software-rendered tests
 cv.addEventListener('pointerdown', e => {
-  cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY}); userCam++; lastPtr = e.pointerType;
+  try{ cv.setPointerCapture(e.pointerId); }catch(err){} camStop(); ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY}); userCam++; lastPtr = e.pointerType;
   if(tourI>=0 && !(TOUR[tourI] && TOUR[tourI].intro)){ if(!tourPaused){ tourPaused = true; info(); } }   // touching the model pauses the tour
   tap0 = ptrs.size===1 ? {x:e.clientX, y:e.clientY, t:e.timeStamp, id:e.pointerId, type:e.pointerType, moved:0} : null;
 });
@@ -1512,7 +1581,7 @@ const up = e => {
 };
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 cv.addEventListener('pointermove', e => { if(e.pointerType!=='mouse' || ptrs.size) return; const r = cv.getBoundingClientRect(); cv.style.cursor = labelAt(e.clientX-r.left, e.clientY-r.top) ? 'pointer' : ''; }, {passive:true});
-cv.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(e.deltaY*.0012)); lastInteract = clock; stopTour(); userCam++; }, {passive:false});
+cv.addEventListener('wheel', e => { e.preventDefault(); camStop(); zoom(Math.exp(e.deltaY*.0012)); lastInteract = clock; stopTour(); userCam++; }, {passive:false});
 cv.addEventListener('dblclick', () => { if(lastPtr!=='mouse') return; view('all'); });
 cv.addEventListener('keydown', e => {
   const k = e.key; let used = true;
@@ -1523,13 +1592,13 @@ cv.addEventListener('keydown', e => {
   else if(k==='PageDown' && S.sel) stepSel(1); else if(k==='PageUp' && S.sel) stepSel(-1);
   else if(k==='Enter' && S.sel && compact && !U.info) openInfo('half');
   else used = false;
-  if(used){ e.preventDefault(); stopTour(); userCam++; lastInteract = clock; if(S.auto && k.startsWith('Arrow')){ S.auto = false; sync(); } }
+  if(used){ e.preventDefault(); stopTour(); camStop(); userCam++; lastInteract = clock; if(S.auto && k.startsWith('Arrow')){ S.auto = false; sync(); } }
 });
 // a short text version of what the model shows, for screen readers
 function describe(){
   const d = $('cvDesc'); if(!d) return;
   const shown = TIERS.filter(t => !S.hide[t.id].every(Boolean)).map(t => t.name).join(', ');
-  d.textContent = (S.sel ? 'נבחר: ' + selLabel(S.sel)[0] + '. ' : '') + 'מוצגים: ' + shown + '.' + (S.torus ? ' שדה טורוס של אור זורם סביב המודל ונושם.' : '') + ' מקשי החיצים מסובבים את המודל, פלוס ומינוס מקרבים ומרחיקים, ומקשי Page Up ו-Page Down עוברים בין גופים.';
+  d.textContent = (S.sel ? 'נבחר: ' + selLabel(S.sel)[0] + '. ' : '') + 'מוצגים: ' + shown + '.' + (S.creator ? ' הבורא: אור בקצה העליון ובקצה התחתון של הוורטקס, וטבעת אור סביב כל המודל.' : '') + (S.torus ? ' שדה טורוס של אור זורם סביב המודל ונושם.' : '') + ' מקשי החיצים מסובבים את המודל, פלוס ומינוס מקרבים ומרחיקים, ומקשי Page Up ו-Page Down עוברים בין גופים.';
 }
 const buzz = () => { try{ if(navigator.vibrate) navigator.vibrate(8); }catch(e){} };
 // a touch tap: a label chip selects its layer; two quick taps reset the view (mouse clicks keep the desktop behaviour)
@@ -1550,17 +1619,64 @@ const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x-a)/(b-a))); re
 function tierOuter(id){ const t = TIERS.find(x=>x.id===id); return sepR(tierR(t)); }
 function fitR(a, wide=1){ const tn = Math.tan(20*Math.PI/180), v = visRect(), asp = v.w/Math.max(1,v.h);
   return Math.max(a*EGGY*1.06/(tn*.9), a*1.06*wide/(tn*.92*asp)); }
-const fitD = id => fitR(tierOuter(id), id===OUTER ? 1.35 : 1);
+const crY = () => tierOuter(OUTER)*EGGY*1.22;          // the height of the Creator's two lights, just beyond the outermost envelope
+// the whole model; with the Creator shown, its two lights are in the frame as well
+function fitAll(){ const d = fitR(tierOuter(OUTER), 1.35); return S.creator ? Math.max(d, crY()*1.1/(Math.tan(20*Math.PI/180)*.9)) : d; }
+const fitD = id => id===OUTER ? fitAll() : fitR(tierOuter(id), 1);
+// the Creator from afar: both lights and the whole ring around the model
+function fitCreator(){ const tn = Math.tan(20*Math.PI/180), v = visRect(), asp = v.w/Math.max(1,v.h);
+  return Math.max(crY()*1.28/(tn*.9), tierOuter(OUTER)*2.05/(tn*.92*asp)); }
+const bodyD = () => { const vr = visRect(), asp = vr.w/Math.max(1,vr.h); return Math.max(2.55, 1.0/(Math.tan(20*Math.PI/180)*Math.min(1,asp*1.8))); };
+const farD = () => S.creator ? fitCreator() : fitD(OUTER)*1.05;
 function view(v){
-  stopTour(); userCam++;
+  if(CAMA.on && CAMA.on===v){ camStop(); return; }          // a second press stops a camera journey
+  stopTour(); userCam++; camStop();
+  if(v==='cine' || v==='out' || v==='in'){
+    if(reduce){ toast('תנועות מצלמה כבויות כשהמכשיר מוגדר להפחתת תנועה.'); if(v==='out') view('creator'); else if(v==='in') view('body'); return; }
+    camStart(v); sync(); save(); return;
+  }
   if(v==='front'){ fly(0, Math.PI/2, null, O.tty); S.auto = false; }
   else if(v==='q34'){ fly(.75, 1.25, null, O.tty); S.auto = false; }
   else if(v==='side'){ fly(Math.PI/2, Math.PI/2, null, O.tty); S.auto = false; }
+  else if(v==='back'){ fly(Math.PI, Math.PI/2, null, O.tty); S.auto = false; }
   else if(v==='top'){ fly(null, .12, null, 0); S.auto = false; }
-  else if(v==='body'){ const vr = visRect(), asp = vr.w/Math.max(1,vr.h); fly(.3, 1.48, Math.max(2.55, 1.0/(Math.tan(20*Math.PI/180)*Math.min(1,asp*1.8))), .02); S.auto = false; }
+  else if(v==='below'){ fly(null, Math.PI-.14, null, 0); S.auto = false; }
+  else if(v==='body'){ fly(.3, 1.48, bodyD(), .02); S.auto = false; }
   else if(v==='hila'){ fly(.4, 1.45, fitD('hila')); }
+  else if(v==='creator'){ S.creator = true; fly(.55, 1.4, fitCreator()); S.auto = true; }
   else { fly(.55, 1.36, fitD(OUTER)); S.auto = true; }
   sync(); save();
+}
+/* camera journeys: a slow cinematic orbit, a journey from the body out to the Creator, and back in.
+   Any camera action of the user (drag, wheel, keys, a view button, a selection, the tour) ends them. */
+const CAMA = {on:null, t:0, uc:0, sel:null, th0:0, auto0:true};
+function camSync(){ document.querySelectorAll('[data-cam]').forEach(b => b.setAttribute('aria-pressed', String(CAMA.on===b.dataset.view))); }
+function camStop(){ if(!CAMA.on) return; CAMA.on = null; S.auto = CAMA.auto0; camSync(); sync(); }     // the rotation comes back as it was
+function camStart(m){
+  if(S.explode) setExplode(false);
+  endIntro();
+  if(QZ.on) quizEnd(true);
+  if(m!=='cine' && S.sel) select(null, false);
+  CAMA.on = m; CAMA.t = 0; CAMA.uc = userCam; CAMA.sel = S.sel; CAMA.th0 = O.tth; CAMA.auto0 = S.auto; S.auto = false;
+  if(m==='cine'){ const lo = Math.log(fitD('yechida')), hi = Math.log(farD()), w = Math.min(1, Math.max(0, (Math.log(O.d)-lo)/(hi-lo))); CAMA.t = Math.acos(1-2*w)/.08; }
+  camSync();
+  toast(m==='cine' ? 'סיבוב קולנועי: המצלמה מקיפה, עולה ויורדת, מתקרבת ומתרחקת. נגיעה במסך עוצרת.'
+    : m==='out' ? 'מסע מהגוף החוצה: רובד אחרי רובד, עד הבורא. נגיעה במסך עוצרת.' : 'מסע מבחוץ פנימה: מהבורא, דרך כל הרבדים, עד הגוף. נגיעה במסך עוצרת.', 4200);
+}
+function camRun(dt){
+  const m = CAMA.on; CAMA.t += dt;
+  if(m==='cine'){
+    O.tth += dt*.1*S.rot;
+    O.tph = 1.32 + .2*Math.sin(CAMA.t*.13);
+    const lo = Math.log(fitD('yechida')), hi = Math.log(farD()), w = .5 - .5*Math.cos(CAMA.t*.08);
+    O.td = Math.exp(lo + (hi-lo)*w); O.tty = 0;
+    return;
+  }
+  const dur = 22/Math.max(.25, S.speed), u = Math.min(1, Math.max(0, CAMA.t - 1.2)/dur), e = u*u*u*(u*(u*6-15)+10);
+  const f = m==='out' ? e : 1-e;                       // 0: at the body, 1: far out, with the Creator
+  const lo = Math.log(bodyD()), hi = Math.log(farD());
+  O.td = Math.exp(lo + (hi-lo)*f); O.tth = CAMA.th0 + 1.3*e; O.tph = 1.48 - .14*f; O.tty = .02*(1-f);
+  if(u >= 1){ CAMA.on = null; S.auto = true; camSync(); sync(); save(); }
 }
 
 /* =====================================================================
@@ -1587,8 +1703,9 @@ const vxLab = mkLab('ורטקס', '#fff3c4');
 const vxParts = [['הוורטקס העליון · מעל הגוף', 1.5], ['הוורטקס המרכזי · בתוך הגוף', .3], ['הוורטקס התחתון · מתחת לגוף', -1.5]].map(([n,y]) => Object.assign(mkLab(n, '#fff3c4'), {y}));
 const crownLabs = [['הכתר העליון', CY+.06], ['הכתר התחתון', -CY-.05]].map(([n,y]) => Object.assign(mkLab(n, '#7fd8ff'), {y}));
 const earthLab = mkLab('כדור הארץ', '#6fb6ff');
+const creatorLabs = [1, -1].map(sg => Object.assign(mkLab(CREATOR.name, CREATOR.col), {sg}));
 // what a tap on each label selects
-const TAPLABS = [...crownLabs.map(L => [L, {t:'crowns'}]), ...auraLabs.map(L => [L, {t:'hila', b:L.i}]), ...vxParts.map(L => [L, {t:'vortex'}]),
+const TAPLABS = [...creatorLabs.map(L => [L, {t:'creator'}]), ...crownLabs.map(L => [L, {t:'crowns'}]), ...auraLabs.map(L => [L, {t:'hila', b:L.i}]), ...vxParts.map(L => [L, {t:'vortex'}]),
   [vxLab, {t:'vortex'}], ...markerLabs.map(L => [L, {t:L.o.mk.id}]), ...tierLabs.map(L => [L, {t:L.t.id}])];
 function labelAt(px, py){
   let best = null, bd = 1e9;
@@ -1606,7 +1723,7 @@ function placeLabels(){
   const W = cv.clientWidth, Hh = cv.clientHeight - VV.b, placed = [], show = S.labels;
   if(EX.f > .3){
     const off = L => { L.el.style.opacity = 0; L.on = false; if(L.ln){ L.ln.setAttribute('opacity', 0); L.dot.setAttribute('opacity', 0); } };
-    [...crownLabs, earthLab, ...auraLabs, ...vxParts, vxLab, ...markerLabs].forEach(off);
+    [...crownLabs, earthLab, ...auraLabs, ...vxParts, vxLab, ...markerLabs, ...creatorLabs].forEach(off);
     const ef = EX.f*EX.f*(3-2*EX.f), exL = exLayout();
     tierLabs.forEach((L, k) => {
       off(L); if(!show || S.hide[L.t.id].every(Boolean)) return;
@@ -1630,7 +1747,7 @@ function placeLabels(){
     if(ir.width > 0 && ir.left < cr.right && ir.right > cr.left) placed.push([ir.left-cr.left-6, ir.top-cr.top-6, ir.width+12, ir.height+12]); }
   const put = (L, ok, x, y) => {
     if(ok && !L.w) L.w = L.el.offsetWidth || 90;
-    const w = L.w, h = 24;
+    const w = L.w, h = 24*S.lab;
     if(ok && x>VV.l-10 && x+w<W-VV.r+4 && y>VV.t+8+(sheetMode ? 46 : 0) && y<Hh-8 && fits(x, y-h/2, w, h)){ L.el.style.transform = `translate(${x.toFixed(1)}px,${(y-h/2).toFixed(1)}px)`; L.el.style.opacity = 1; L.on = true; L.x0 = x; L.y0 = y-h/2; }
     else { L.el.style.opacity = 0; L.on = false; }
   };
@@ -1642,6 +1759,15 @@ function placeLabels(){
   const vsel = S.sel && S.sel.t==='vortex';
   vxParts.forEach(L => { const s = scr(o2.set(0,L.y,0).addScaledVector(cR, .06)); put(L, show && S.vortex && (vsel || O.d<4.2) && s[2]<1, s[0]+4, s[1]); });
   markerLabs.forEach(L => { L.o.g.getWorldPosition(o2); const s = scr(o2); const ok = show && !S.hide[L.o.mk.id][0] && s[2]<1; if(ok && !L.w) L.w = L.el.offsetWidth || 90; put(L, ok, L.o.mk.side>0 ? s[0]-L.w+4 : s[0]-4, s[1]); });
+  // the Creator: a name beside each of the two lights (beside the right side, or else the left side)
+  { const on = show && crSrc[0].visible && CRE.on > .5;
+    creatorLabs.forEach(L => {
+      if(!on){ put(L, false); return; }
+      const s = scr(o2.set(0, L.sg*CRE.y, 0)); if(s[2] >= 1){ put(L, false); return; }
+      const rp = Math.abs(scr(o2.set(0, L.sg*CRE.y, 0).addScaledVector(cR, CRE.sz*.18))[0] - s[0]);
+      if(!L.w) L.w = L.el.offsetWidth || 60;
+      put(L, true, s[0] + rp + 4, s[1]); if(!L.on) put(L, true, s[0] - rp - 4 - L.w, s[1]);
+    }); }
   const top = VV.t + 8 + (sheetMode ? 46 : 0), bottom = Hh - 8;
   // the 7 hila bodies: a ladder on the left, each pointing at its own body at its own height
   const aura = [];
@@ -1661,14 +1787,14 @@ function placeLabels(){
     const t = L.t; if(S.hide[t.id].every(Boolean) || introRev(k) < .6) return;
     const sh = shells.filter(s=>s.t===t), last = sh[t.lab ?? sh.length-1];
     if(O.d < last.mesh.scale.x*.92 && !(S.sel && S.sel.t===t.id)) return;   // the camera is inside this layer
-    const A = last.mesh.scale.x, Bv = last.mesh.scale.y, th = .5 - k*.045;
+    const A = last.mesh.scale.x, Bv = last.mesh.scale.y, th = .3;
     const s = scr(o2.copy(cR).multiplyScalar(A*Math.cos(th)*(1+EGG*Math.sin(th))).addScaledVector(cU, Bv*Math.sin(th)));
     const px = Math.hypot(s[0]-c0[0], s[1]-c0[1]);
-    if(s[2] < 1 && px > 3 && s[0] > -20 && s[0] < W+20 && s[1] > top-20 && s[1] < bottom+20) tiers.push({L, ax:Math.min(W-4, s[0]), ay:s[1]});
+    if(s[2] < 1 && px > 3 && s[0] > -20 && s[0] < W+20 && s[1] > top-20 && s[1] < bottom+20) tiers.push({L, ax:Math.min(W-4, s[0]), ay:s[1], rk:-A});
   });
   ladder(tiers, 1, W, top, bottom, fits);
   [...auraLabs, ...tierLabs].forEach(L => { if(!L.lad){ L.el.style.opacity = 0; L.on = false; L.ln.setAttribute('opacity', 0); L.dot.setAttribute('opacity', 0); } L.lad = false; });
-  const vb = Math.min(H*.6, O.d*.42);
+  const vb = Math.min(HC*.6, O.d*.42);
   const sv = scr(o2.set(0, vb, 0));
   put(vxLab, show && S.vortex && !close && sv[2]<1, sv[0]-4, sv[1]);
 }
@@ -1676,13 +1802,13 @@ function placeLabels(){
 function ladder(items, side, W, top, bottom, fits){
   if(!items.length) return;
   for(const it of items){ if(!it.L.w) it.L.w = it.L.el.offsetWidth || 90; }
-  items.sort((a,b) => a.ay - b.ay);
-  const gap = 27; let y = top + 12 - gap;
+  items.sort((a,b) => (a.rk ?? a.ay) - (b.rk ?? b.ay));      // layer names: by nesting, outermost first; the rest: by height
+  const gap = 27*S.lab; let y = top + 12 - gap;
   for(const it of items){ it.ly = Math.max(it.ay, y + gap); y = it.ly; }
   const over = items[items.length-1].ly - (bottom - 12);
   if(over > 0){ let yy = bottom - 12 + gap; for(let i=items.length-1;i>=0;i--){ items[i].ly = Math.min(items[i].ly - over, yy - gap); yy = items[i].ly; } }
   for(const it of items){
-    const L = it.L, w = L.w, h = 24;
+    const L = it.L, w = L.w, h = 24*S.lab;
     let lx = side > 0 ? it.ax + 18 : it.ax - 18 - w;
     lx = Math.max(6, Math.min(W - w - 6, lx));
     let ok = false;
@@ -1720,6 +1846,7 @@ const simpleLi = (id, col, name, small, ct) => `<li class="tier" id="t-${id}" st
  <span class="ct">${ct}</span><button class="eye" data-eye="${id}" aria-pressed="true" aria-label="הצגה או הסתרה של ${name}">${eyeSvg}</button></div></li>`;
 $('tiers').innerHTML = TIERS.map(tierHtml).join('')
   + MARKERS.map(m => simpleLi(m.id, m.col, m.name, 'מוקד סימון לצד האלוהות הנשמתית', '·')).join('')
+  + simpleLi('creator', CREATOR.col, 'הבורא', 'מעל הכול, מתחת לכול ומכל הצדדים · הוורטקס נובע ממנו', '✦')
   + simpleLi('vortex', '#fff3c4', 'ורטקס, צ׳קרות ומרידיאנים', 'צינור האור המרכזי · 12 צינורות', 12)
   + simpleLi('crowns', '#7fd8ff', 'כתרי הנשמה', 'כתר עליון וכתר תחתון · 12 סיבים', 2);
 $('prots').innerHTML = PROT.map(p => `<button class="pb" data-prot="${p.id}" style="--c:${p.col}" aria-pressed="false"><i></i><span>${p.name}<small>${p.tag}</small></span></button>`).join('');
@@ -1731,7 +1858,7 @@ $('tiers').addEventListener('click', e => {
   else if(hd){ const [id,i] = hd.dataset.hide.split(':'); S.hide[id][+i] = !S.hide[id][+i]; sync(); save(); }
   else if(sel){ stopTour(); const id = sel.dataset.sel; if(compact && S.sel && S.sel.t===id && S.sel.b==null){ openInfo(); return; } select(S.sel && S.sel.t===id && S.sel.b==null ? null : {t:id}, true); }
   else if(eye){ const id = eye.dataset.eye;
-    if(id==='vortex') S.vortex = !S.vortex; else if(id==='crowns') S.crowns = !S.crowns;
+    if(id==='vortex') S.vortex = !S.vortex; else if(id==='crowns') S.crowns = !S.crowns; else if(id==='creator') S.creator = !S.creator;
     else { const all = S.hide[id].every(Boolean); S.hide[id] = S.hide[id].map(()=>!all); }
     sync(); save(); }
   else if(bd){ stopTour(); const [id,i] = bd.dataset.b.split(':'); const b = +i; if(compact && S.sel && S.sel.t===id && S.sel.b===b){ openInfo(); return; } select(S.sel&&S.sel.t===id&&S.sel.b===b ? {t:id} : {t:id,b}, true); }
@@ -1756,9 +1883,16 @@ document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click'
 document.querySelectorAll('[data-tg]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.tg; S[k] = !S[k]; sync(); save(); }));
 document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { S.mode = b.dataset.mode; sync(); save(); }));
 document.querySelectorAll('[data-fm]').forEach(b => b.addEventListener('click', () => { S.fmode = +b.dataset.fm; S.fig = true; sync(); save(); }));
-$('sSep').addEventListener('input', e => { S.sep = +e.target.value; syncOut(); save(); });
-$('sCut').addEventListener('input', e => { S.cut = +e.target.value; syncOut(); save(); });
-$('sBright').addEventListener('input', e => { S.bright = +e.target.value; syncOut(); save(); });
+// tuning sliders: [state key, slider, readout]
+const SLD = [['sep','sSep','oSep'], ['cut','sCut','oCut'], ['bright','sBright','oBright'], ['shellOp','sShell','oShell'], ['bodyOp','sBody','oBody'], ['speed','sSpeed','oSpeed'], ['rot','sRot','oRot'], ['lab','sLab','oLab']];
+const SLD0 = {sep:1, cut:0, bright:1, shellOp:1, bodyOp:1, speed:1, rot:1, lab:1};
+function labScale(){ labRoot.style.setProperty('--ls', S.lab); [...tierLabs, ...auraLabs, ...markerLabs, vxLab, earthLab, ...vxParts, ...crownLabs, ...creatorLabs].forEach(L => L.w = 0); }
+SLD.forEach(([k, id]) => $(id).addEventListener('input', e => {
+  S[k] = +e.target.value; syncOut(); save();
+  if(k==='lab') labScale();
+  if(k==='rot' && !S.auto && !reduce){ S.auto = true; sync(); }          // moving the rotation speed turns the rotation on
+}));
+$('tReset').addEventListener('click', () => { Object.assign(S, SLD0); labScale(); sync(); save(); toast('הכוונון חזר לברירת המחדל'); });
 $('crownName').addEventListener('input', e => { S.name = e.target.value; setCrownName(S.name); if(S.name && !S.crowns){ S.crowns = true; sync(); } if(S.name && !reduce && (CFX.t < 0 || CFX.t > 2.3)) CFX.t = 2.0; save(); });
 $('bAll').addEventListener('click', allTogether);
 function setTorus(on){
@@ -1855,7 +1989,8 @@ $('capSkip').addEventListener('click', () => { if(tourI>=0) tourStep(1); else en
 addEventListener('pointerdown', e => { if(INTRO.on && !INTRO.tour && !e.target.closest('#cap')) endIntro(); }, true);
 addEventListener('keydown', () => { if(INTRO.on && !INTRO.tour) endIntro(); }, true);
 const legendEl = $('legend');
-legendEl.innerHTML = TIERS.map(t => `<button data-lg="${t.id}" style="--c:${t.col}"><i></i><span>${t.name}</span><b>${t.cntTxt ?? t.count}</b></button>`).join('');
+legendEl.innerHTML = TIERS.map(t => `<button data-lg="${t.id}" style="--c:${t.col}"><i></i><span>${t.name}</span><b>${t.cntTxt ?? t.count}</b></button>`).join('')
+  + `<button data-lg="creator" style="--c:${CREATOR.col}"><i></i><span>${CREATOR.name}</span><b>✦</b></button>`;
 legendEl.addEventListener('click', e => { const b = e.target.closest('[data-lg]'); if(!b) return; stopTour(); const id = b.dataset.lg;
   if(compact && S.sel && S.sel.t===id && S.sel.b==null){ openInfo(); return; } select({t:id}, true); });
 function legendSync(){
@@ -1863,15 +1998,15 @@ function legendSync(){
   legendEl.querySelectorAll('[data-lg]').forEach(b => { if(S.sel && S.sel.t===b.dataset.lg) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
 }
 $('tLegend').addEventListener('click', () => { S.legend = !S.legend; sync(); save(); if(sheetMode && S.legend) ctlSheet.set('peek'); });
-$('tContrast').addEventListener('click', () => { S.hc = !S.hc; sync(); save(); toast(S.hc ? 'ניגודיות גבוהה: טקסט בהיר, רקעים כהים ופחות ערפל סביב הדמות' : 'ניגודיות רגילה'); });
+$('tContrast').addEventListener('click', () => { S.hc = !S.hc; sync(); save(); toast(S.hc ? 'ניגודיות גבוהה: צבעים חזקים וחדים יותר, רקע כהה יותר, טקסט בהיר ופחות ערפל סביב הדמות' : 'ניגודיות רגילה'); });
 $('tIso').addEventListener('click', () => {
   if(!S.sel){ toast('בחרו קודם גוף, רובד או הגנה, ואז "בידוד" ישאיר רק אותו.'); return; }
   S.iso = !S.iso; sync(); if(sheetMode) ctlSheet.set(U.info ? 'hidden' : 'peek'); });
-const HQMAX = Math.min(devicePixelRatio || 1, 3);
-$('tHQ').addEventListener('click', () => {
-  S.hq = !S.hq; dpr = S.hq ? HQMAX : Math.min(dpr, MAXDPR); R.setPixelRatio(dpr); resize(); sync(); save();
-  toast(S.hq ? 'איכות גבוהה: חדות מלאה. בטלפון זה עלול לחמם ולהאט.' : 'איכות אוטומטית: החדות מותאמת לקצב המכשיר.');
-});
+function setQ(q){ S.q = q; dpr = qStart(q); good = 0; ft = 16.7; resize(); }
+const QTOAST = ['איכות רגילה: תמונה חדה, שמותאמת אוטומטית לקצב המכשיר.',
+  'איכות גבוהה: החדות המלאה של המסך. בטלפון זה עלול לחמם ולהאט.',
+  TOUCHPTR ? 'איכות גבוהה במיוחד מיועדת למחשב. בטלפון היא עלולה להאט ולחמם.' : 'איכות גבוהה במיוחד: התמונה מחושבת ברזולוציה גבוהה מהמסך, לקווים דקים וחלקים במיוחד.'];
+document.querySelectorAll('[data-ql]').forEach(b => b.addEventListener('click', () => { const q = +b.dataset.ql; if(q===S.q) return; setQ(q); sync(); save(); toast(QTOAST[q]); }));
 // search over every layer, body, field and protection
 const NORM = s => String(s).replace(/<[^>]+>/g, ' ').replace(/[\u0591-\u05C7]/g, '').replace(/[״׳"'().,:;·\-–]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
 const SIDX = (() => {
@@ -1885,6 +2020,7 @@ const SIDX = (() => {
     }
   });
   MARKERS.forEach(m => L.push({sel:{t:m.id}, title:m.name, sub:m.txt, col:m.col}));
+  L.push({sel:{t:'creator'}, title:CREATOR.name, sub:'מקור הוורטקס · מעל הכול, מתחת לכול ומכל הצדדים', col:CREATOR.col});
   L.push({sel:{t:'vortex'}, title:'ורטקס, צ׳קרות ומרידיאנים', sub:'צינור האור המרכזי · 12 צינורות · הצ׳קרות לאורך הציר', col:VORTEX.col});
   L.push({sel:{t:'crowns'}, title:CROWNS.name, sub:'כתר עליון מעל הראש וכתר תחתון מתחת לכפות הרגליים · 12 סיבים', col:CROWNS.col});
   PROT.forEach(p => L.push({sel:{p:p.id}, title:p.name, sub:p.tag, col:p.col}));
@@ -1912,14 +2048,14 @@ srch.addEventListener('click', e => {
   if(x.sel.p){ S.prot[x.sel.p] = true; ensureProt(x.sel.p); }
   select({...x.sel}, true);
 });
-$('zIn').addEventListener('click', () => { zoom(.72); stopTour(); userCam++; });
-$('zOut').addEventListener('click', () => { zoom(1/.72); stopTour(); userCam++; });
+$('zIn').addEventListener('click', () => { camStop(); zoom(.72); stopTour(); userCam++; });
+$('zOut').addEventListener('click', () => { camStop(); zoom(1/.72); stopTour(); userCam++; });
 $('zReset').addEventListener('click', () => view('all'));
 
 function allTogether(){
   stopTour();
   TIERS_AND_MARKERS.forEach(id => S.hide[id] = S.hide[id].map(() => false));
-  Object.assign(S, {mode:'both', vortex:true, mer:true, crowns:true, earth:true, fig:true, labels:true, flow:true, breath:true, auto:true, cut:0, sep:1, bright:1});
+  Object.assign(S, {mode:'both', vortex:true, mer:true, crowns:true, earth:true, fig:true, creator:true, labels:true, flow:true, breath:true, auto:true, cut:0, sep:1, bright:1, shellOp:1, bodyOp:1});
   S.sel = null; U.info = false;
   sync(); save(); uiAfterSel();
   fly(.55, 1.36, fitD(OUTER));
@@ -1981,7 +2117,8 @@ function snapBlob(){
   const rx = Math.max(1, w*.5*Math.SQRT2), ry = Math.max(1, h*.55*Math.SQRT2);   // the stage's CSS ellipse gradient
   g.save(); g.translate(w*.5, h*.45); g.scale(1, ry/rx);
   const grd = g.createRadialGradient(0, 0, 0, 0, 0, rx);
-  grd.addColorStop(0, '#1b2470'); grd.addColorStop(.45, '#0b1140'); grd.addColorStop(1, '#050820');
+  const hc = !!S.hc, stops = hc ? ['#0f1550', '#050828', '#000'] : ['#1b2470', '#0b1140', '#050820'];
+  grd.addColorStop(0, stops[0]); grd.addColorStop(.45, stops[1]); grd.addColorStop(1, stops[2]);
   g.fillStyle = grd; g.fillRect(-rx*2, -rx*2, rx*4, rx*4); g.restore();
   g.drawImage(cv, 0, 0);
   return new Promise(res => c.toBlob(res, 'image/png'));
@@ -2019,7 +2156,7 @@ function navList(s){
   if(s.p) return PROT.map(p => ({p:p.id}));
   const t = TIERS.find(x => x.id===s.t);
   if(t && s.b!=null) return Array.from({length:t.count}, (_,i) => ({t:t.id, b:i}));
-  return [...TIERS.map(x => ({t:x.id})), {t:'vortex'}, {t:'crowns'}, ...MARKERS.map(m => ({t:m.id}))];
+  return [...TIERS.map(x => ({t:x.id})), {t:'creator'}, {t:'vortex'}, {t:'crowns'}, ...MARKERS.map(m => ({t:m.id}))];
 }
 function navPos(s){
   const L = navList(s); if(!L) return null;
@@ -2145,6 +2282,7 @@ function selLabel(s){
   if(s.p){ const p = PROT.find(x => x.id===s.p); return [p.name, p.col]; }
   if(s.t==='vortex') return ['ורטקס וצ׳קרות', VORTEX.col];
   if(s.t==='crowns') return [CROWNS.name, CROWNS.col];
+  if(s.t==='creator') return [CREATOR.name, CREATOR.col];
   const m = MARKERS.find(x => x.id===s.t); if(m) return [m.name, m.col];
   const t = TIERS.find(x => x.id===s.t); if(!t) return ['', '#f5c542'];
   if(s.b==null) return [t.name, t.col];
@@ -2256,6 +2394,7 @@ function select(sel, move){
   if(sel && S.explode){ S.explode = false; $('tExplode').setAttribute('aria-pressed', 'false'); S.auto = true; }
   if(sel && INTRO.on) endIntro();
   if(sel && sel.t==='crowns' && !reduce) CFX.t = 0;
+  if(sel && sel.t==='creator') S.creator = true;
   const a = document.activeElement, fromInfo = a && infoEl.contains(a);
   if(sel && a && a!==document.body && !fromInfo) lastOpener = a;
   S.sel = sel; if(compact) U.info = !!sel;
@@ -2270,6 +2409,7 @@ function frameSel(sel){
   if(sel.p){ const g = ensureProt(sel.p); if(g.userData.scaleTo) fly(null, 1.32, fitD(g.userData.scaleTo)*1.35); else fly(null, 1.4, fitR(1.75)*1.05); return; }
   if(sel.t==='vortex') fly(null, 1.42, fitD('ruach'));
   else if(sel.t==='crowns') fly(null, 1.38, fitR(1.25));
+  else if(sel.t==='creator') fly(null, 1.4, fitCreator());
   else if(MARKERS.some(m => m.id===sel.t)) fly(null, 1.36, fitD(OUTER));
   else if(sel.t==='hila') fly(null, 1.42, fitD('hila')*.95);
   else { const t = TIERS.find(x=>x.id===sel.t); const a = sel.b!=null ? sepR(t.r[sel.b]) : tierOuter(sel.t); fly(null, 1.36, fitR(a)*1.05); }
@@ -2322,9 +2462,17 @@ function info(){
     html = `<h2>${VORTEX.name}</h2><p class="meta">12 צינורות אורכיים · עובר דרך כל השדות</p>
      <p>צינור אור זהוב וישר, שבנוי מ-12 צינורות אורכיים. הוא עובר לאורך כל השדות, במרכזם, דרך כל גופי האור ודרך הגוף הפיזי. הצינור עצמו ישר; האור זורם בו בספירלה, מלמעלה למטה.</p>
      <p>בגוף הפיזי 12 הצינורות הופכים למרידיאנים, המוכרים ברפואה הסינית כערוצי אור אנרגטיים בתוך הגוף. במעברו בתוך שבעת גופי האור שבשדה הראשון הוא מחבר את הצ׳קרה ה-7 שבקודקוד הראש לצ׳קרה ה-1 שבבסיס האגן. כל הצ׳קרות נובעות מהוורטקס ומקבלות ממנו הזנת אור ישירה וקבועה. בהמשכו הוא מחבר את הצ׳קרה התחתונה לקצה התחתון של השדות, בכל הרבדים.</p>
+     <p>הוורטקס נובע מהבורא ומחובר אליו: למעלה, מעל כל הרבדים, ולמטה, מתחת לכולם.</p>
      <h4>שלושת חלקי הוורטקס</h4><ul><li>העליון · מעל הגוף</li><li>המרכזי · בתוך הגוף</li><li>התחתון · מתחת לגוף</li></ul>
      <p>כל החלקים צריכים להיות שלמים, פתוחים וזורמים עם אור כל הזמן, כדי שהגוף והמערכות האנרגטיות יתפקדו היטב.</p>
      <h4>הצ׳קרות לאורך הציר</h4><ul>${CHAKRAS.slice().reverse().map(c=>`<li><b style="color:${c[1]}">●</b> צ׳קרה ${c[0]}</li>`).join('')}</ul>`;
+  } else if(s.t==='creator'){
+    ic = CREATOR.col;
+    html = `<h2>${CREATOR.name}</h2><p class="meta">מעל הכול · מתחת לכול · מכל הצדדים</p>
+     <p>ציר הוורטקס נובע מהבורא ומחובר אליו: בקצה העליון ובקצה התחתון. אור הבורא מקיף את כל הרבדים מכל הצדדים.</p>
+     <p>האור זורם בוורטקס מהבורא שמעל, דרך כל מערכות הנשמה, בכל הרבדים והגוף, ועד לחיבור לאור הבורא שמתחת.</p>
+     <p class="meta">במודל: שני מקורות אור בקצות הוורטקס, למעלה ולמטה, וטבעת אור רכה שעוטפת את כל המודל מבחוץ. הבורא אינו עוד רובד של הנשמה, ולכן הוא מצויר אחרת: בלי מעטפת ובלי קווי רשת.</p>
+     <div class="acts">${isoBtn()}${allBtn}</div>`;
   } else if(s.t==='crowns'){
     ic = CROWNS.col;
     html = `<h2>${CROWNS.name}</h2><p class="meta">כתר עליון מעל הראש · כתר תחתון מתחת לכפות הרגליים · 12 סיבים</p>
@@ -2387,9 +2535,7 @@ function info(){
 }
 
 function syncOut(){
-  $('oSep').textContent = Math.round(S.sep*100)+'%';
-  $('oCut').textContent = Math.round(S.cut*100)+'%';
-  $('oBright').textContent = Math.round(S.bright*100)+'%';
+  SLD.forEach(([k, , o]) => $(o).textContent = Math.round(S[k]*100)+'%');
 }
 function sync(){
   const s = S.sel;
@@ -2404,7 +2550,7 @@ function sync(){
     const ex = li.querySelector('.exp'); if(ex){ ex.setAttribute('aria-expanded', String(!!S.open[t.id])); $('subs-'+t.id).hidden = !S.open[t.id]; }
   });
   MARKERS.forEach(m => { const li = $('t-'+m.id); li.classList.toggle('sel', !!s && s.t===m.id); li.querySelector('.eye').setAttribute('aria-pressed', String(!S.hide[m.id][0])); });
-  [['vortex','vortex'],['crowns','crowns']].forEach(([id,k]) => { const li = $('t-'+id); li.classList.toggle('sel', !!s && s.t===id); li.querySelector('.eye').setAttribute('aria-pressed', String(S[k])); });
+  [['creator','creator'],['vortex','vortex'],['crowns','crowns']].forEach(([id,k]) => { const li = $('t-'+id); li.classList.toggle('sel', !!s && s.t===id); li.querySelector('.eye').setAttribute('aria-pressed', String(S[k])); });
   if(!s) S.iso = false;
   const iso = !!(S.iso && s);
   shells.forEach(sh => {
@@ -2412,7 +2558,7 @@ function sync(){
     if(s){
       if(s.t===sh.t.id) h = s.b==null ? 1.7 : (sh.t.id==='hila' ? (s.b===6?2.4:.7) : (s.b===sh.i?2.8:.45));
       else if(s.p) h = .5;
-      else h = (s.t==='vortex'||s.t==='crowns') ? .35 : .2;
+      else h = (s.t==='vortex'||s.t==='crowns'||s.t==='creator') ? .35 : .2;
     }
     if(sh.t.id==='hila' ? S.hide.hila[6] : S.hide[sh.t.id][sh.i]) h = 0;
     if(iso && !(s.t===sh.t.id && (s.b==null || s.b===sh.i || (sh.t.id==='hila' && s.b===6)))) h = 0;
@@ -2426,7 +2572,7 @@ function sync(){
   }
   document.documentElement.classList.toggle('hc', !!S.hc);
   $('tLegend').setAttribute('aria-pressed', String(!!S.legend)); $('tContrast').setAttribute('aria-pressed', String(!!S.hc));
-  $('tHQ').setAttribute('aria-pressed', String(!!S.hq)); $('tIso').setAttribute('aria-pressed', String(iso));
+  document.querySelectorAll('[data-ql]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.ql===S.q))); $('tIso').setAttribute('aria-pressed', String(iso));
   ['bTorus','oTorus','vTorus'].forEach(id => $(id).setAttribute('aria-pressed', String(!!S.torus)));
   legendSync();
   document.querySelectorAll('[data-tg]').forEach(b => b.setAttribute('aria-pressed', String(!!S[b.dataset.tg] && !(b.dataset.tg==='auto' && reduce))));
@@ -2437,7 +2583,7 @@ function sync(){
     const v = !!S.prot[p.id] && (!iso || (s && s.p===p.id)) && !S.explode;
     if(v && !g.visible && !reduce) g.userData.enter = 0;
     g.visible = v; });
-  $('sSep').value = S.sep; $('sCut').value = S.cut; $('sBright').value = S.bright;
+  SLD.forEach(([k, id]) => $(id).value = S[k]);
   if($('crownName').value !== S.name) $('crownName').value = S.name;
   syncOut();
   info();
@@ -2447,7 +2593,7 @@ function sync(){
 
 /* guided tour */
 const TOUR = [{intro:true},{t:'hila'},{t:'hila',b:0},{t:'hila',b:1},{t:'hila',b:2},{t:'hila',b:3},{t:'hila',b:4},{t:'hila',b:5},{t:'hila',b:6},{t:'vortex'},{t:'crowns'},
-  {t:'ruach'},{t:'neshama'},{t:'chaya'},{t:'yechida'},{t:'goral'},{t:'elohit'},{t:'elohut'},{t:'atid'},{t:'bracha'},{t:'bechira'},null];
+  {t:'ruach'},{t:'neshama'},{t:'chaya'},{t:'yechida'},{t:'goral'},{t:'elohit'},{t:'elohut'},{t:'atid'},{t:'bracha'},{t:'creator'},null];
 let tourI = -1, tourT = 0, tourPaused = false;
 let tourD = 5.2;
 const tourDur = () => tourD;
@@ -2474,8 +2620,9 @@ function go(step){
 function save(){ try{ window.claude?.hot?.snapshot?.(() => JSON.parse(JSON.stringify(S))); }catch(e){} }
 function restore(d){
   if(!d || typeof d!=='object') return;
-  for(const k of ['auto','breath','flow','labels','vortex','mer','crowns','earth','fig','legend','hc','hq','torus']) if(typeof d[k]==='boolean') S[k] = d[k];
-  for(const k of ['sep','cut','bright']) if(typeof d[k]==='number' && isFinite(d[k])) S[k] = d[k];
+  for(const k of ['auto','breath','flow','labels','vortex','mer','crowns','earth','fig','creator','legend','hc','torus']) if(typeof d[k]==='boolean') S[k] = d[k];
+  if([0,1,2].includes(d.q)) S.q = d.q; else if(d.hq===true) S.q = 1;          // older saves had one "high quality" switch
+  SLD.forEach(([k, id]) => { const el = $(id); if(typeof d[k]==='number' && isFinite(d[k])) S[k] = Math.min(+el.max, Math.max(+el.min, d[k])); });
   if(['both','bodies','shells'].includes(d.mode)) S.mode = d.mode;
   if([0,1,2].includes(d.fmode)) S.fmode = d.fmode;
   if(typeof d.name==='string') S.name = d.name.slice(0,12);
@@ -2483,14 +2630,14 @@ function restore(d){
   if(d.prot) for(const p of PROT) S.prot[p.id] = !!d.prot[p.id];
   if(d.open) for(const t of TIERS) S.open[t.id] = !!d.open[t.id];
   const okB = v => v.b==null || (Number.isInteger(v.b) && v.b>=0 && TIERS.some(t => t.id===v.t && v.b < t.count));
-  const okSel = v => v===null || (!!v && typeof v==='object' && ((typeof v.t==='string' && [...TIERS_AND_MARKERS,'vortex','crowns'].includes(v.t) && okB(v)) || (typeof v.p==='string' && PROT.some(p => p.id===v.p) && !!S.prot[v.p])));
+  const okSel = v => v===null || (!!v && typeof v==='object' && ((typeof v.t==='string' && [...TIERS_AND_MARKERS,'vortex','crowns','creator'].includes(v.t) && okB(v)) || (typeof v.p==='string' && PROT.some(p => p.id===v.p) && !!S.prot[v.p])));
   if(okSel(d.sel)) S.sel = d.sel;
 }
 
 /* =====================================================================
    LOOP
    ===================================================================== */
-function resize(){ adaptHold = performance.now(); const w = stage.clientWidth, h = stage.clientHeight; R.setSize(w, h, false); cam.aspect = w/Math.max(1,h); cam.updateProjectionMatrix(); [...tierLabs, ...markerLabs, vxLab, earthLab, ...vxParts, ...crownLabs].forEach(L => L.w = 0);
+function resize(){ adaptHold = performance.now(); const w = stage.clientWidth, h = stage.clientHeight; applyDpr(); R.setSize(w, h, false); cam.aspect = w/Math.max(1,h); cam.updateProjectionMatrix(); [...tierLabs, ...auraLabs, ...markerLabs, vxLab, earthLab, ...vxParts, ...crownLabs, ...creatorLabs].forEach(L => L.w = 0);
   if(typeof ctlSheet!=='undefined'){ ctlSheet.invalidate(); infoSheet.invalidate(); ctlSheet.apply(false); infoSheet.apply(false); } }
 new ResizeObserver(resize).observe(stage);
 
@@ -2525,15 +2672,17 @@ function adapt(dt){
   ft = ft*.9 + dt*1000*.1; dprT += dt;
   if(dprT < 1) return;
   dprT = 0;
-  const maxD = S.hq ? HQMAX : MAXDPR, minD = S.hq ? Math.min(HQMAX, 1.25) : .55;
-  if(ft > (TOUCHPTR ? 24 : 30) && dpr > minD){ dpr = Math.max(minD, dpr - .15); good = 0; R.setPixelRatio(dpr); resize(); }
-  else if(ft*((dpr+.15)/dpr)**2 < 16.5 && dpr < maxD){ if(++good >= 3){ dpr = Math.min(maxD, dpr + .15); good = 0; R.setPixelRatio(dpr); resize(); } }
+  const L = QL[S.q];
+  if(ft > L.slow && dpr > L.min){ dpr = Math.max(L.min, dpr - .15); good = 0; resize(); }
+  else if(ft*((dpr+.15)/dpr)**2 < L.up && dpr < L.max){ if(++good >= 3){ dpr = Math.min(L.max, dpr + .15); good = 0; resize(); } }
   else good = 0;
 }
 function frame(now){
-  const dt = Math.min(.05, (now-last)/1000); last = now; clock += dt;
+  const dt = Math.min(.05, (now-last)/1000); last = now; clock += dt; animT += dt*S.speed;
   adapt(dt);
-  if(S.auto && !ptrs.size && !reduce && clock-lastInteract>1.5) O.tth += dt*.16;
+  if(S.auto && !ptrs.size && !reduce && clock-lastInteract>1.5) O.tth += dt*.16*S.rot;
+  if(CAMA.on && (userCam!==CAMA.uc || S.sel!==CAMA.sel || tourI>=0 || S.explode || INTRO.on || QZ.on)) camStop();
+  if(CAMA.on && !reduce) camRun(dt);
   const k = reduce ? 1 : 1-Math.exp(-dt*3.2);
   O.th += (O.tth-O.th)*k; O.ph += (O.tph-O.ph)*k; O.d *= Math.exp((Math.log(O.td)-Math.log(O.d))*k); O.ty += (O.tty-O.ty)*k;
   cam.position.set(O.d*Math.sin(O.ph)*Math.sin(O.th), O.ty + O.d*Math.cos(O.ph), O.d*Math.sin(O.ph)*Math.cos(O.th));
@@ -2562,11 +2711,11 @@ function frame(now){
     if(sb!==cssV.sb){ cssV.sb = sb; stage.style.setProperty('--sb', sb+'px'); }
     if(vb!==cssV.vb){ cssV.vb = vb; stage.style.setProperty('--vb', vb+'px'); } }
 
-  const tm = reduce ? 0 : clock, ft2 = S.flow ? tm : 0;
+  const tm = reduce ? 0 : animT, ft2 = S.flow ? tm : 0;
   const near = Math.min(1, (5.5/O.d)**1.5);
   const cyc = 9, ph = (tm % cyc)/cyc;
   const wave = Math.log(.85) + ph*(WAVE_MAX-Math.log(.85));
-  const br = S.bright;
+  const br = S.bright*(S.hc ? 1.2 : 1);              // high contrast: brighter light on a darker background
   // bodies <-> envelopes fade, and the bodies swell into the egg while they fade out
   const kM = reduce ? 1 : 1-Math.exp(-dt*3);
   modeA.sh += ((S.mode==='bodies' ? 0 : 1) - modeA.sh)*kM; modeA.env += ((S.mode==='shells' ? 0 : 1) - modeA.env)*kM;
@@ -2597,21 +2746,21 @@ function frame(now){
     // C) a layer that surrounds the camera covers the whole screen at almost no visible strength: skip it (unless selected)
     const inside = O.d < a*.92 && !(S.sel && S.sel.t===sh.t.id);
     if(sh.t.id==='hila') u.op.value = sh.t.op*(.5 + .5*hilaNear);   // seen from outside, the hila stays gold instead of white
-    u.hi.value = inside ? 0 : sh.hi*w*br*shellMul*rv*(sh.far ? 1-ef : 1);
+    u.hi.value = inside ? 0 : sh.hi*w*br*shellMul*S.shellOp*rv*(sh.far ? (1-ef)*(1 - .93*CRE.on*sstep(145, 190, sh.a)) : 1);
     u.cf.value = .05 + .95*Math.min(1, Math.max(0, (O.d/a-1.05)/1.3));
     sh.mesh.visible = u.hi.value > .002;
     if(sh.env){
       const e = sh.env.m.uniforms, kk = a*EGGY*.86/ENVH;
       e.k.value = kk; e.a0.value = a; e.cutc.value = cutc; e.time.value = ft2; e.flow.value = S.flow ? 1 : 0; e.morph.value = morphV;
       sh.env.mesh.position.copy(sh.mesh.position);
-      e.hi.value = inside ? 0 : sh.hi*w*br*envMul*sh.env.op*rv*(sh.t.id==='hila' ? .55 + .45*hilaNear : 1);
+      e.hi.value = inside ? 0 : sh.hi*w*br*envMul*S.bodyOp*sh.env.op*rv*(sh.t.id==='hila' ? .55 + .45*hilaNear : 1);
       e.cf.value = Math.min(1, Math.max(0, (O.d/(kk*1.15)-1)/1.2));
       sh.env.mesh.visible = e.hi.value*e.cf.value > .003;
     }
   });
   const wIn = S.breath ? 1 + .35*Math.exp(-((Math.log(.5)-wave)**2)/.15) : 1;
   const vu = vm.uniforms;
-  vu.time.value = tm; vu.cutc.value = cutc; vu.bright.value = br*wIn*(.3+.7*near)*(S.hc ? .65 : 1)*(.3+.7*Math.min(1, Math.max(0, (O.d-.6)/1.5)));
+  vu.time.value = tm; vu.cutc.value = cutc; vu.bright.value = br*wIn*(.3+.7*near)*(S.hc ? .8 : 1)*(.3+.7*Math.min(1, Math.max(0, (O.d-.6)/1.5)));
   vu.on.value = auraOn; vu.fmode.value = S.fmode; vu.figOn.value = S.fig ? 1 : 0;
   vu.brf.value = S.breath && !reduce ? Math.sin(tm*2*Math.PI/5.5) : 0;
   const hx = exL ? exL[0].x*ef : 0, hy = exL ? exL[0].y*ef : 0;
@@ -2626,7 +2775,7 @@ function frame(now){
   fm.uniforms.hi.value = (eggOn?1:0)*(S.flow?1:.25)*Math.min(1,br)*near;
   fountain.visible = !!eggOn && (!isoF || isoT==='hila');
   spokes.visible = !!eggOn && S.cut < .05 && (!isoF || isoT==='hila') && !S.hc; spm.opacity = .07*near*Math.min(1.5,br)*(S.sel&&S.sel.t!=='hila'?.3:1);
-  const vh = S.vortex && (!isoF || isoT==='vortex') ? (S.sel ? (S.sel.t==='vortex'?1.6:.6) : 1) : 0;
+  const vh = S.vortex && (!isoF || isoT==='vortex' || isoT==='creator') ? (S.sel ? (S.sel.t==='vortex' ? 1.6 : S.sel.t==='creator' ? 1.25 : .6) : 1) : 0;
   const vclose = .28 + .72*Math.min(1, Math.max(0, (O.d-.8)/3.2));
   vxm.uniforms.time.value = tm; vxm.uniforms.flow.value = S.flow?1:0; vxm.uniforms.hi.value = vh*vclose;
   tlm.uniforms.time.value = tm; tlm.uniforms.flow.value = S.flow?1:0; tlm.uniforms.hi.value = vh*(.5+.5*vclose);
@@ -2634,6 +2783,29 @@ function frame(now){
   vcol.visible = tubes.visible = vh>0 && ef < .02; chak.visible = vh>0;
   spM.uniforms.time.value = tm; spM.uniforms.ps.value = R.domElement.height/(2*Math.tan(20*Math.PI/180));
   spM.uniforms.hi.value = vh && S.flow && !reduce ? .85*Math.min(1.3, vh+.25)*(.5+.5*vclose) : 0; spiral.visible = spM.uniforms.hi.value > 0;
+  // the Creator: two lights at the ends of the vortex, and a ring of light around everything
+  { const crT = S.creator && ef < .02 && (!isoF || isoT==='creator') ? 1 : 0;
+    CRE.on += (crT - CRE.on)*(reduce ? 1 : 1-Math.exp(-dt*2.2)); if(!crT && CRE.on < .003) CRE.on = 0;
+    const Rt = tierOuter(OUTER), Yc = Rt*EGGY*1.22, G = CRE.on, tbr = Math.sin(tm*2*Math.PI/cyc);
+    HC = H + (Yc - H)*G; CRE.y = Yc; CRE.sz = Rt*EGGY*.2;
+    vxm.uniforms.H.value = HC; vxm.uniforms.F.value = .05*G; tubes.scale.y = HC/H;
+    const vis = G > .003 && O.d > Rt*1.1;
+    crHalo.visible = crSrc[0].visible = crSrc[1].visible = vis;
+    if(vis){
+      const csel = S.sel ? (S.sel.t==='creator' ? 1.45 : .75) : 1, rvC = introRev(OUTER_I), brth = .86 + .14*(.5 + .5*tbr);
+      const pol = .3 + .7*sstep(.3, .75, Math.sin(O.ph));          // seen from straight above or below, the lights would cover the model
+      crSrc.forEach(m => m.position.set(0, m.userData.sg*Yc, 0));
+      const su = crSrcMat.uniforms; su.sz.value = CRE.sz; su.hi.value = G*rvC*csel*pol*brth*Math.min(1.4, br); su.rot.value = tm*.035;
+      // the ring passes through both lights: find where they fall on the plane of the model's centre (perspective)
+      cam.updateMatrixWorld(); const mi = cam.matrixWorldInverse, [va, vb3] = cv3;
+      va.set(0, 0, 0).applyMatrix4(mi); const z0 = -va.z, y0 = va.y;
+      vb3.set(0, Yc, 0).applyMatrix4(mi); const zt = -vb3.z, yt = vb3.y;
+      vb3.set(0, -Yc, 0).applyMatrix4(mi); const zb = -vb3.z, yb = vb3.y;
+      const cy = zt > z0*.2 && zb > z0*.2 ? ((yt*z0/zt + yb*z0/zb)/2 - y0)*sstep(.5, .85, Math.sin(O.ph)) : 0;
+      const hu = crHaloMat.uniforms; hu.sz.value = Rt*4.4; hu.rx.value = Rt*1.02; hu.ry.value = Rt*Math.hypot(EGGY*Math.sin(O.ph), Math.cos(O.ph)); hu.cy.value = cy;
+      hu.t.value = tm; hu.hi.value = .3*G*rvC*csel*brth*Math.min(1.3, br);
+    }
+  }
   // crowns: the 12 fibres light one after another, then the name flares
   if(CFX.t >= 0){ CFX.t += dt;
     const boost = CFX.t < 3.6 ? 1 : Math.max(0, 1-(CFX.t-3.6)/1.2);
@@ -2651,7 +2823,7 @@ function frame(now){
   const torT = S.torus && ef < .02 && !isoF ? 1 : 0;
   TOR.on += (torT - TOR.on)*(reduce ? 1 : 1-Math.exp(-dt*2.4)); if(!torT && TOR.on < .003) TOR.on = 0;
   const tb = Math.sin(tm*2*Math.PI/cyc);
-  if(!reduce) TOR.ph += dt*.1*(1 + .45*tb);
+  if(!reduce) TOR.ph += dt*.1*(1 + .45*tb)*S.speed;
   torObjs.forEach(o => {
     if(!TOR.on){ o.g.visible = false; return; }
     const a = sepR(o.a0)*(1 + .055*tb), q = a*1.34/O.d;
@@ -2693,10 +2865,10 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 
-if(/dbg/.test(location.hash)) window.__soul = {O, S, sync, shells, vm, scene, cam, scr, markerLabs, markerObjs, U, ctlSheet, infoSheet, VV, get mode(){ return {compact, sheetMode, side}; }, get tour(){ return {tourI, tourPaused}; }, INTRO, EX, QZ, CFX, modeA, setExplode, quizStart, protObjs, fibMat, TOR, torObjs, setTorus, select, view, EXl:() => exLayout(), qMake, tourStep, TOUR};
+if(/dbg/.test(location.hash)) window.__soul = {CRE, crSrc, crHalo, crSrcMat, crHaloMat, vxm, CAMA, camStart, camStop, fitAll, fitCreator, creatorLabs, tierLabs, QL, setQ, get dpr(){ return dpr; }, R, labScale, O, S, sync, shells, vm, scene, cam, scr, markerLabs, markerObjs, U, ctlSheet, infoSheet, VV, get mode(){ return {compact, sheetMode, side}; }, get tour(){ return {tourI, tourPaused}; }, INTRO, EX, QZ, CFX, modeA, setExplode, quizStart, protObjs, fibMat, TOR, torObjs, setTorus, select, view, EXl:() => exLayout(), qMake, tourStep, TOUR};
 function start(d){
   restore(d);
-  if(S.hq){ dpr = HQMAX; R.setPixelRatio(dpr); }
+  dpr = qStart(S.q); labScale();
   setCrownName(S.name);
   layoutMode();
   sync(); resize(); uiAfterSel();
