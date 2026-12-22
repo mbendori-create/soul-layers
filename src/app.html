@@ -839,6 +839,7 @@ const UN = {
   pr:{value:1}, ps:{value:1000},           // drawing-buffer pixels per CSS pixel, and per unit of length at distance 1
   qd:{value:0},                            // the chosen quality level
   glow:{value:0}, veil:{value:0},          // the bright look (S.glow), and how much a layer still dims what is behind it there
+  grid:{value:1},                          // the grid lines on the walls: 1, and less when the brightness is above 1, so that they do not wash the colours out
   key:{value:new T.Vector3()}, rimL:{value:new T.Vector3()},     // the light on the walls: from the upper right, and from behind there, always as the camera sees it
 };
 const VIS = {crowns:{value:1}, crownLow:{value:1}, mer:{value:1}};     // the visibility of a whole group, 0..1: groups fade in and out
@@ -1059,7 +1060,7 @@ void main(){ vec3 n=normalize(position), q=n*1.6+seed*17.;
  vec4 w=modelMatrix*vec4(p,1.); vW=w.xyz;
  vN=normalize(mat3(modelMatrix)*nr);
  vUv=uv; gl_Position=projectionMatrix*viewMatrix*w; }`;
-const SFS = `uniform vec3 col,fn; uniform float op,M,P,th,hat,hi,cutc,a0,rot,gw,cf,disp,ix,time,seed,gloss,gn,glow,veil; uniform vec3 key,rimL;
+const SFS = `uniform vec3 col,fn; uniform float op,M,P,th,hat,hi,cutc,a0,rot,gw,cf,disp,ix,time,seed,gloss,gn,grid,glow,veil; uniform vec3 key,rimL;
 varying vec3 vW; varying vec3 vN; varying vec2 vUv; varying vec3 vF;
 ${LN}${LO}${TONE}
 void main(){
@@ -1077,7 +1078,7 @@ void main(){
  float g=max(ln(vUv.y*P,th),ln(u*M,th)*pole)*gf;
  float hz=hat>0.?ln((u*M-vUv.y*P)*2.,th*.45)*hat*(1.-g)*pole*gf:0.;
  float flow=smoothstep(-.8,1.,vF.x+.55*vF.y), wave=1.+.22*sin(vF.z*8.-time*.7+seed*6.2832+2.*vF.x);      // patches of light that drift over the wall, and a phase wave that climbs it
- float t=((.02*path+.2*wide)*wave+1.15*gn*g+.17*hz)*(.4+1.2*flow);
+ float t=(.02*path+.2*wide)*wave*(.4+1.2*flow)+grid*(gn*g+.34*hz)*(.79+.42*flow);      // the grid lines take only a little of the drifting patches: they stay visible all around the wall
  gl_FragColor=wallOf(op*hi*cf*SIDE*((t+1.15*fn*film)*lit+spec)+ed*.85*min(hi,1.5),col,ORDER);
  if(glow>.001){                                                 // the bright look: plain colours and crisp lines, and the light of the layers simply adds up
   float rim=f*f*f, go=1.-smoothstep(.035,.14,fw), gl=max(lo(vUv.y*P,th),lo(u*M,th)*pole)*go, hl=hat>0.?lo((u*M-vUv.y*P)*2.,th*.45)*hat*(1.-gl)*pole*go:0.;
@@ -1089,7 +1090,7 @@ ${SIMPLEX}
 void main(){ vec3 p=position+normal*(infl+morph*.5); p.y-=cy; vL=p; vN=normal;
  vF=snoise(p*vec3(3.4,2.2,3.4)+vec3(ph*13.,-time*.16,time*.05)).x;
  vec4 w=modelMatrix*vec4(p*k,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`;
-const EFS = `uniform vec3 col,key; uniform float hi,cf,cutc,a0,lines,ph,time,flow,ix,glow,veil;
+const EFS = `uniform vec3 col,key; uniform float hi,cf,cutc,a0,lines,ph,time,flow,ix,grid,glow,veil;
 varying vec3 vW; varying vec3 vN; varying vec3 vL; varying float vF;
 ${LN}${LO}${TONE}
 void main(){
@@ -1102,7 +1103,7 @@ void main(){
  float yv=vL.y*lines+ph, g=ln(yv,.035)*(1.-smoothstep(.1,.35,fwidth(yv)));
  float pulse=1.+flow*.8*pow(.5005+.4995*sin(vL.y*6.-time*1.4+ph*6.),10.);
  float lit=SIDE>.5?mix(.65,1.35,dot(normalize(vN),key)*.5+.5):1.;
- float t=hi*cf*lit*((.006*path+.11*wide)*(1.+.5*vF)*pulse+.16*film*pulse+.075*g*(.2+.8*(1.-nv)))+ed*.4*min(hi,1.5);
+ float t=hi*cf*lit*((.006*path+.11*wide)*(1.+.5*vF)*pulse+.16*film*pulse+.15*grid*g*(.2+.8*(1.-nv)))+ed*.4*min(hi,1.5);
  gl_FragColor=wallOf(vec3(t),col,ORDER);
  if(glow>.001){ float rim=pow(1.-nv,2.6), gl=lo(yv,.035)*(1.-smoothstep(.1,.35,fwidth(yv))), a=min(1.,hi*cf*(.001+.2*rim*pulse+.07*gl*(.2+.8*(1.-nv)))+ed*.4*min(hi,1.5));
   gl_FragColor=mix(gl_FragColor,vec4(dither(min(col*(1.+.45*rim),1.)*a,ORDER),veil*a),glow); }
@@ -1128,17 +1129,19 @@ function wall(geo, uniforms, vertexShader, fragmentShader){
   scene.add(g); return g;
 }
 const lod = (g, geo) => { if(g.children[0].geometry !== geo) for(const m of g.children) m.geometry = geo; };
+// the strength of the grid lines on the walls: over all the layers they stand out as they did before the engine was rebuilt (tests/ui/grid_lines.js)
+const GRID = {hila:.2, ruach:.28, elohit:.19, elohut:.22, atid:.22, bracha:.22};
 TIERS.forEach((t, ti) => t.r.forEach((a, i) => {
   let c = t.col;
   if(t.id==='hila') c = ['#ffd65a','#f0a91f','#ffc04d'][i];
   const uniforms = {col:tint(c, t.id==='hila' ? 1.2 : 1.35), op:{value:t.op*(t.ops ? t.ops[i] : 1)}, M:{value:t.M}, P:{value:t.P}, th:{value:t.th}, hat:{value:t.hat||0},
-    hi:{value:1}, cutc:UN.cutc, a0:{value:1}, gw:{value:t.gw}, gn:{value:t.id==='elohit' ? .06 : t.count > 5 ? .085 : t.gw}, glow:UN.glow, veil:UN.veil, cf:{value:1}, sc:{value:new T.Vector3(1,1,1)}, egg:{value:EGG}, rot:{value:(i*.137)%1},
+    hi:{value:1}, cutc:UN.cutc, a0:{value:1}, gw:{value:t.gw}, gn:{value:GRID[t.id] || .26}, grid:UN.grid, glow:UN.glow, veil:UN.veil, cf:{value:1}, sc:{value:new T.Vector3(1,1,1)}, egg:{value:EGG}, rot:{value:(i*.137)%1},
     gloss:{value:t.id==='hila' ? .3 : 0}, dfm:t.id==='hila' ? DFM : DFM0, wvy:WVY, key:UN.key, rimL:UN.rimL, disp:{value:DISP[t.id]||0}, fn:{value:prism(DISP[t.id]||0)}, ix:{value:0}, time:UN.ft, seed:{value:(ti*.37+i*.173)%1}};
   const mesh = wall(SPH[2], uniforms, SVS, SFS);
   let env = null;
   if((t.id!=='hila' || i===1) && !t.shellOnly){
     const eu = {col:tint(t.id==='hila'?'#ffcf4a':t.col, 1.4), hi:{value:1}, cf:{value:1}, cutc:UN.cutc, a0:{value:1},
-      k:{value:1}, morph:{value:0}, infl:{value:.004*(i%4)}, cy:{value:envGeo.userData.cy}, lines:{value:22}, ph:{value:(i*.29)%1}, time:UN.ft, key:UN.key, flow:{value:1}, ix:{value:0}, glow:UN.glow, veil:UN.veil};
+      k:{value:1}, morph:{value:0}, infl:{value:.004*(i%4)}, cy:{value:envGeo.userData.cy}, lines:{value:22}, ph:{value:(i*.29)%1}, time:UN.ft, key:UN.key, flow:{value:1}, ix:{value:0}, grid:UN.grid, glow:UN.glow, veil:UN.veil};
     env = {mesh:wall(envGeo, eu, EVS, EFS), u:eu, op:Math.min(1, t.op*1.15)};
   }
   shells.push({mesh, u:uniforms, t, ti, i, a, hi:1, hv:null, env, far: t.far!=null && i >= t.far});
@@ -4401,7 +4404,7 @@ function frame(now){
   const ef = EX.f*EX.f*(3-2*EX.f), exL = ef > .0005 ? exLayout() : null;
   const cutc = ef > .01 ? 2 : 1.15 - 2*SM.cut;
   const pr = R.getPixelRatio(), px1 = cv.height/(2*Math.tan(20*Math.PI/180));        // px1: pixels per unit of length at distance 1
-  UN.tm.value = tm; UN.ft.value = ft2; UN.cutc.value = cutc; UN.pr.value = pr; UN.ps.value = px1; UN.qd.value = S.q; UN.veil.value = Math.min(.5, .09 + .6*Math.max(0, br-1)); bgMat.uniforms.hc.value = SM.hc;
+  UN.tm.value = tm; UN.ft.value = ft2; UN.cutc.value = cutc; UN.pr.value = pr; UN.ps.value = px1; UN.qd.value = S.q; UN.veil.value = Math.min(.5, .09 + .6*Math.max(0, br-1)); UN.grid.value = Math.pow(Math.max(1, rollB(SM.bright)), -1.5); bgMat.uniforms.hc.value = SM.hc;
   if(INTRO.on){ INTRO.t += dt;
     const kL = TIERS.length-1, kk = Math.min(kL, Math.max(0, (INTRO.t-INTRO_T0)/INTRO_STEP)), k0 = Math.floor(kk), k1 = Math.min(kL, k0+1), fr = kk-k0;
     const dUp = k => { let m = 0; for(let j=0;j<=k;j++) m = Math.max(m, fitD(TIERS[j].id)); return m*1.1; }, d0 = dUp(k0), d1 = dUp(k1);

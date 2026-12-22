@@ -119,8 +119,8 @@ async function light(b){
   const pic = js => p.evaluate(js => new Promise(res => { const s = window.__soul; Object.assign(s.S, {bright:1, hc:false, auto:false, breath:false}); (new Function('s', js))(s); s.S.auto = false; s.sync(); let k = 0;
     const f = () => { Object.assign(s.O, {d:s.O.td, th:s.O.tth, ph:s.O.tph, ty:s.O.tty}); s.CRE.on = 1; s.settle(); if(++k < 4) return requestAnimationFrame(f);
       s.R.render(s.scene, s.cam); const v = s.R.domElement, c = document.createElement('canvas'), w = c.width = v.width, h = c.height = v.height, g = c.getContext('2d'); g.drawImage(v, 0, 0);
-      const d = g.getImageData(0, 0, w, h).data; let wh = 0, sum = 0; for(let i = 0; i < d.length; i += 4){ if(Math.min(d[i], d[i+1], d[i+2]) >= 240) wh++; sum += d[i]*.2126 + d[i+1]*.7152 + d[i+2]*.0722; }
-      res({white:+(400*wh/d.length).toFixed(2), mean:+(4*sum/d.length).toFixed(1)}); }; requestAnimationFrame(f); }), js);
+      const d = g.getImageData(0, 0, w, h).data; let wh = 0, sum = 0, col = 0; for(let i = 0; i < d.length; i += 4){ const hi = Math.max(d[i], d[i+1], d[i+2]), lo = Math.min(d[i], d[i+1], d[i+2]); col += hi ? (hi - lo)/hi : 0; if(Math.min(d[i], d[i+1], d[i+2]) >= 240) wh++; sum += d[i]*.2126 + d[i+1]*.7152 + d[i+2]*.0722; }
+      res({white:+(400*wh/d.length).toFixed(2), mean:+(4*sum/d.length).toFixed(1), depth:+(400*col/d.length).toFixed(1)}); }; requestAnimationFrame(f); }), js);
   const all1 = await pic("s.view('all');"), all2 = await pic("s.S.bright=2; s.view('all');"), hila2 = await pic("s.S.bright=2; s.view('hila');"), hc2 = await pic("s.S.bright=2; s.S.hc=true; s.view('hila');");
   check(all2.white < 6 && hila2.white < 6 && hc2.white < 6, 'brightness 2: the picture does not burn to white, with high contrast too', `whole view ${all2.white}%, hila ${hila2.white}%, hila with high contrast ${hc2.white}% (before the fix about 20%)`);
   check(all2.mean > all1.mean*1.08, 'brightness 2: still clearly brighter than brightness 1', `${all1.mean} -> ${all2.mean}`);
@@ -129,7 +129,9 @@ async function light(b){
   const deep = await pic("s.view('hila');"); await p.evaluate(() => document.getElementById('tGlow').click()); const g1 = await st(), glow = await pic("s.view('hila');"), glow2 = await pic("s.S.bright=2; s.view('hila');");
   await p.evaluate(() => document.getElementById('tGlow').click()); const g0 = await st(), back = await pic("s.view('hila');");
   check(g1.on && g1.btn==='true' && g1.saved===true && g1.name==='צבעים בהירים וזוהרים' && !g0.on && g0.btn==='false' && g0.saved===false, '"bright, glowing colours": the button turns the look on and off, and the choice is kept', JSON.stringify([g1.btn, g1.saved, g0.btn, g0.saved]));
-  check(glow.mean > deep.mean*1.06 && Math.abs(back.mean - deep.mean) < deep.mean*.03, '"bright, glowing colours": the light is brighter with it, and the deep colours come back after it', `${deep.mean} -> ${glow.mean} -> ${back.mean}`);
+  // the grid lines are as strong in both looks, so the light of the two is close; what sets them apart is the depth of the colours
+  check(glow.mean > deep.mean*1.03 && glow.depth < deep.depth*.95 && Math.abs(back.mean - deep.mean) < deep.mean*.03 && Math.abs(back.depth - deep.depth) < deep.depth*.03,
+    '"bright, glowing colours": the light is brighter and the colours are lighter with it, and the deep colours come back after it', `light ${deep.mean} -> ${glow.mean} -> ${back.mean}, depth of colour ${deep.depth}% -> ${glow.depth}% -> ${back.depth}%`);
   check(glow2.white < 9 && glow2.mean > glow.mean*1.04, '"bright, glowing colours" at brightness 2: brighter still, and the colours are not lost in white', `${glow2.white}% white, ${glow.mean} -> ${glow2.mean}`);
   await p.context().close();
   const q = await open(b, 390, 844, {touch:1, sim:true, data:{glow:true}});
