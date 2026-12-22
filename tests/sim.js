@@ -7,7 +7,7 @@ const errs = [];
 const check = (ok, what, extra='') => { if(!ok) failed++; console.log((ok ? 'PASS ' : 'FAIL ') + what + (extra ? '  ' + extra : '')); };
 const launch = () => chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 
-// opens the model with a simulated clock. o.draw: really draw it; o.touch: a phone; o.data: a saved state; o.reduce: reduced motion; o.old: a browser without WebGL2
+// opens the model with a simulated clock. o.draw: really draw it; o.touch: a phone; o.data: a saved state; o.reduce: reduced motion; o.old: a browser without WebGL2; o.adapt: the picture quality follows the speed, as for a visitor
 async function open(b, w, h, o = {}){
   const ctx = await b.newContext({viewport:{width:w, height:h}, isMobile:!!o.touch, hasTouch:!!o.touch, deviceScaleFactor:1, reducedMotion:o.reduce ? 'reduce' : 'no-preference'});
   const p = await ctx.newPage();
@@ -32,7 +32,7 @@ async function open(b, w, h, o = {}){
         on.forEach((a, i) => { if(!want.includes(a.t)) out.push('not a part: ' + a.t); if(a.l < cv.left - .5 || a.r > cv.right + .5 || a.u < cv.top - .5 || a.d > H + .5) out.push('cut: ' + a.t); if(btn.some(x => hit(a, x))) out.push('under a button or the card: ' + a.t);
           on.slice(i + 1).concat(others).forEach(c => { if(hit(a, c)) out.push(a.t + ' over ' + c.t); }); });
         return {n:on.length, of:want.length, out}; }}; });
-  await p.goto('file://' + path.resolve(FILE) + '#dbg&hq', {timeout:180000});
+  await p.goto('file://' + path.resolve(FILE) + (o.adapt ? '#dbg' : '#dbg&hq'), {timeout:180000});
   await p.waitForFunction(() => !document.getElementById('load') && window.__soul, null, {timeout:180000});
   await p.evaluate(() => window.__sim.on()); await p.waitForFunction(() => window.__sim.ready(), null, {polling:20, timeout:60000});      // the last real frame hands the model over to the simulated clock; on a busy computer it can come late
   if(o.touch && h > w) await p.evaluate(() => { window.__soul.ctlSheet.set('peek', false); window.__sim.run(4, 50); });
