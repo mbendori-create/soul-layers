@@ -17,7 +17,7 @@ async function open(b, w, h, o = {}){
   if(!o.draw) await p.addInitScript(() => { let v; Object.defineProperty(window, '__soul', {configurable:true, get:() => v, set:x => { v = x; x.R.render = () => {}; }}); });
   await p.addInitScript(() => { const raf = window.requestAnimationFrame.bind(window), pn = performance.now.bind(performance); let fake = false, now = 0, q = [];
     window.requestAnimationFrame = cb => { if(!fake) return raf(cb); q.push(cb); return q.length; }; performance.now = () => fake ? now : pn();
-    window.__sim = {on(){ now = pn(); fake = true; }, step(ms = 1000/60){ now += ms; const l = q; q = []; for(const f of l) f(now); },
+    window.__sim = {on(){ now = pn(); fake = true; }, ready:() => q.length > 0, step(ms = 1000/60){ now += ms; const l = q; q = []; for(const f of l) f(now); },
       jump(){ const s = window.__soul, O = s.O; Object.assign(O, {d:O.td, th:O.tth, ph:O.tph, ty:O.tty}); s.EX.f = s.S.explode ? 1 : 0; s.CRE.on = s.S.creator && !s.S.explode ? 1 : 0; },
       run(n, ms){ for(let k = 0; k < n; k++){ this.jump(); this.step(ms); } },
       // the picture as it is now, with every glide at its end and no time passing
@@ -34,7 +34,7 @@ async function open(b, w, h, o = {}){
         return {n:on.length, of:want.length, out}; }}; });
   await p.goto('file://' + path.resolve(FILE) + '#dbg&hq', {timeout:180000});
   await p.waitForFunction(() => !document.getElementById('load') && window.__soul, null, {timeout:180000});
-  await p.evaluate(() => window.__sim.on()); await p.waitForTimeout(100);
+  await p.evaluate(() => window.__sim.on()); await p.waitForFunction(() => window.__sim.ready(), null, {polling:20, timeout:60000});      // the last real frame hands the model over to the simulated clock; on a busy computer it can come late
   if(o.touch && h > w) await p.evaluate(() => { window.__soul.ctlSheet.set('peek', false); window.__sim.run(4, 50); });
   return p;
 }
