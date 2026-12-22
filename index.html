@@ -3701,8 +3701,8 @@ $('tIso').addEventListener('click', () => {
   S.iso = !S.iso; sync(); if(sheetMode) ctlSheet.set(U.info ? 'hidden' : 'peek'); });
 function setQ(q){ S.q = q; dpr = qStart(q); good = bad = leanN = 0; lean = false; ft = 16.7; resize(); }
 const QTOAST = ['איכות רגילה: תמונה חדה, שמותאמת אוטומטית לקצב המכשיר.',
-  TOUCHPTR ? 'איכות גבוהה: החדות המלאה של המסך. בטלפון זה עלול לחמם ולהאט.' : 'איכות גבוהה: התמונה מחושבת מעט מעל רזולוציית המסך, לקווים חלקים יותר.',
-  TOUCHPTR ? 'איכות גבוהה במיוחד מיועדת למחשב. בטלפון היא עלולה להאט ולחמם.' : 'איכות גבוהה במיוחד: התמונה מחושבת ברזולוציה גבוהה מהמסך, לקווים דקים וחלקים במיוחד.'];
+  TOUCHPTR ? 'איכות גבוהה: תמונה חדה ומפורטת יותר. בטלפון זה עלול לחמם ולהאט.' : 'איכות גבוהה: יותר פרטים וקווים חלקים יותר.',
+  TOUCHPTR ? 'איכות גבוהה במיוחד מיועדת למחשב. בטלפון היא עלולה להאט ולחמם.' : 'איכות גבוהה במיוחד: הכי הרבה פרטים, וקווים דקים וחלקים במיוחד.'];
 document.querySelectorAll('[data-ql]').forEach(b => b.addEventListener('click', () => { const q = +b.dataset.ql; if(q===S.q) return; setQ(q); sync(); save(); toast(QTOAST[q]); }));
 // search over every layer, body, field and protection
 const NORM = s => String(s).replace(/<[^>]+>/g, ' ').replace(/[\u0591-\u05C7]/g, '').replace(/[״׳"'().,:;·\-–]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
