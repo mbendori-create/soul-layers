@@ -9,6 +9,7 @@
   - ענף `main`: האתר החי, https://mbendori-create.github.io/soul-layers/ . זו אפליקציה שאפשר להתקין (PWA), עם `sw.js` שעובד גם בלי רשת. מטמון: `soul-layers-v5`.
   - ענף `source`: קבצי המקור. עובדים כאן.
 - **ארטיפקט ב-Claude:** slug `cebe0f54-7b04-4c60-b233-2cc62596d6d0`, בשם "רבדי הנשמה · מודל תלת-ממדי 360". מעדכנים את `index.html` מהקובץ `soul_architecture_360_pro.html`.
+- **דף סיכום של הגרסה מ-22.12.2026, פרטי של המשתמש ב-Claude:** slug `48ad255c-c6d0-4283-b291-7332f830a5a7`, בשם "מה חדש ברבדי הנשמה". יש בו תמונות לפני ואחרי, ואיך לבדוק כל תיקון.
 - **הקוד:** `src/app.html`.
 - **בנייה:** `python3 src/build.py vendor`. היא יוצרת שני קבצים:
   - `soul_architecture_360_pro.html`: לארטיפקט.
