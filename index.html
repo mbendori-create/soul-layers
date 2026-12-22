@@ -889,6 +889,7 @@ vec3 dither(vec3 c,float k){ return max(c+(fract(ign(gl_FragCoord.xy)+k*.618034)
 vec4 light(vec3 l,float k){ vec3 e=1.-exp(-1.4*l); return vec4(dither(e,k),max(e.r,max(e.g,e.b))); }
 vec4 wallOf(vec3 t,vec3 c,float k){ return vec4(dither(1.-exp(-1.7*t*c),k),.5*(1.-exp(-dot(t,vec3(.3333))))); }`;
 const OVER = {transparent:true, depthWrite:false, blending:T.CustomBlending, blendSrc:T.OneFactor, blendDst:T.OneMinusSrcAlphaFactor};
+const BEAM = {transparent:true, depthWrite:false, blending:T.AdditiveBlending, premultipliedAlpha:true};      // light that is added in full, in both looks: a beam that has to stay solid white over all the layers
 const SCREEN = {transparent:true, depthWrite:false, blending:T.CustomBlending, blendSrc:T.OneFactor, blendDst:T.OneMinusSrcColorFactor, blendSrcAlpha:T.OneFactor, blendDstAlpha:T.OneMinusSrcAlphaFactor};
 const LIGHT = Object.assign({premultipliedAlpha:true}, SCREEN);      // the same for three.js's own line, mesh and sprite materials
 /* A round point of light with a soft edge: a bright core in a wide halo; a large one, close to the camera, opens into a soft
@@ -1443,14 +1444,15 @@ void main(){ float L=H*(1.+X); vec3 p=position; float y=p.y*L; vy=y; p.xz*=rad(y
  vF=snoise(vec3(normal.x*1.3,sign(y)*log(1.+abs(y)*3.)*2.2+time*.8,normal.z*1.3)).x;                 // streams inside the light
  vN=normalize(vec3(normal.x,0.,normal.z)); vec4 w=modelMatrix*vec4(p,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`;
 const VXF = `uniform float time,flow,H,hi,F,X; varying float vy; varying vec3 vN; varying vec3 vW; varying float vF; varying float vG; ${TONE}${VDMG}
-void main(){ vec3 V=normalize(cameraPosition-vW); float nv=min(1.,abs(dot(vN,V))); if(dot(vN,vN)>1.7) nv=0.;      // (at the rim of a triangle a value can run far out of its range)
+void main(){ vec3 V=normalize(cameraPosition-vW); float vh=max(length(V.xz),1e-4), nv=min(1.,abs(dot(vN.xz,V.xz))/vh);      // vh: from the side 1, along the axis 0. Only the level part of the view tells how far from the axis this ray passes, so the column is as strong from above and from below
+ if(dot(vN,vN)>1.7) nv=0.;      // (at the rim of a triangle a value can run far out of its range)
  float s=sign(vy)*log(1.+abs(vy)*3.);
  float f=.55+.6*flow*pow(.5005+.4995*sin(s*9.+time*2.4),6.);
  float e=abs(vy)/(H*(1.+X)), G=F*20., end=(1.-smoothstep(.82+.12*G,1.,e))*(1.+1.3*G*smoothstep(.7,1.,e));
- float k=mix(HALO,1.3,vG), x=k*k*(1.-nv*nv), core=exp(-1.15*x)*smoothstep(0.,.5,nv), halo=pow(nv,3.)*.13;     // x: the squared distance from the axis, in units of the core's radius
- gl_FragColor=light((mix(vec3(1.,.8,.36),vec3(1.,.97,.84),core*(1.-.8*vG))*core*(1.7+.7*vG)*f*(1.+.3*flow*vF)+vec3(1.,.8,.42)*halo*(.7+.3*f))*end*hi*(vdn>.001?vgap(vy,atan(vN.z,vN.x)):1.),80.); }`;
+ float k=mix(HALO,1.3,vG), x=k*k*(1.-nv*nv), core=exp(-mix(2.6,1.15,vG)*x)*smoothstep(0.,.5,nv), halo=pow(nv,3.)*.13;     // x: the squared distance from the axis, in units of the core's radius
+ gl_FragColor=light((mix(vec3(1.,.8,.36),vec3(1.,.97,.84),core*(1.-.8*vG))*core*(1.7+.7*vG)*f*(1.+.3*flow*vF)+vec3(1.,.8,.42)*halo*(.7+.3*f))*end*hi*pow(vh,2.2)*(vdn>.001?vgap(vy,atan(vN.z,vN.x)):1.),80.); }`;
 const vxm = new T.ShaderMaterial({uniforms:{...VDU, H:{value:H}, F:{value:0}, X:{value:0}, time:UN.tm, flow:{value:1}, hi:{value:1}},
-  vertexShader:VXV, fragmentShader:VXF, defines:{HALO:'3.4'}, depthTest:false, ...SCREEN});
+  vertexShader:VXV, fragmentShader:VXF, defines:{HALO:'3.4'}, depthTest:false, ...BEAM});
 const vcol = new T.Mesh(new T.CylinderGeometry(1,1,2,28,600,true), vxm);
 vcol.renderOrder = 8; vcol.frustumCulled = false; scene.add(vcol);
 const tubeN = 12, seg = 700, tp = [], tk = [];
@@ -1473,7 +1475,7 @@ const tlm = new T.ShaderMaterial({uniforms:{...VDU, time:UN.tm, flow:{value:1}, 
    void main(){ float s=sign(vy)*log(1.+abs(vy)*3.);
     float f=.3+.95*flow*pow(.5005+.4995*sin(s*14.+time*3.+vk*.5236),8.);
     gl_FragColor=light(vec3(1.,.85,.4)*f*.55*hi*(1.-smoothstep(.85,1.,abs(vy)/H))*(vdn>.001?vgap(vw,vk*.5236):1.),81.); }`,
-  depthTest:false, ...SCREEN});
+  depthTest:false, ...BEAM});
 const tubes = new T.LineSegments(tg, tlm); tubes.renderOrder = 9; tubes.frustumCulled = false; scene.add(tubes);
 
 /* light flowing down the vortex in a spiral, from the upper crown to the lower crown */
@@ -1642,35 +1644,32 @@ let torObjs = [];
   // Fresh light is white and settles to the vortex's cream; between pulses the field rests as a faint cream cage.
   const AGE = `float ag(float t){ float d=fract(ph+off-t); return d>.92 ? d-1. : d; }`;
   const COL = `vec3 heat(float x){ return mix(vec3(1.),vec3(1.,.93,.66),smoothstep(0.,.07,max(x,0.))); }`;
-  const U0 = () => ({ph:{value:0}, hi:{value:0}, off:{value:TA}, pulse:{value:0}, dir:{value:new T.Vector2(1, 0)}, time:{value:0}});
-  // the lines sway a little along the curl of a slow noise. On the axis and round the middle, where the pulses meet, they stay in place
-  const SWAY = `${SIMPLEX} vec4 sway(inout vec3 p){ vec4 n=snoise(p*1.7+vec3(0.,-time*.07,time*.03)); p+=.011*smoothstep(.15,.6,length(p.xz))*smoothstep(.05,.45,abs(p.y))*cross(normalize(p+1e-4),n.yzw); return n; }`;
+  const U0 = () => ({ph:{value:0}, hi:{value:0}, off:{value:TA}, pulse:{value:0}, dir:{value:new T.Vector2(1, 0)}});
+  // The shape is exact: every line stays on its loop and no noise moves it, so that from above the twenty lines make a star.
+  // The light is added in full, without the soft shoulder of the layers: thin, sharp and white over any layer, in both looks.
+  const TLIGHT = {transparent:true, depthWrite:false, depthTest:false, blending:T.AdditiveBlending};
   const lm = new T.ShaderMaterial({
     uniforms:U0(),
-    vertexShader:`attribute float td; attribute float tu; attribute float ln; attribute float w; uniform float time; varying float vd; varying float vu; varying float vw; varying float vn; ${SWAY}
-     void main(){ float j=fract(ln*.618)*.015; vd=td+j; vu=tu+j; vw=w; vec3 p=position; vn=sway(p).x; gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.); }`,
-    fragmentShader:`uniform float ph,off,hi,pulse; uniform vec2 dir; varying float vd; varying float vu; varying float vw; varying float vn; ${AGE} ${COL} ${TONE}
+    vertexShader:`attribute float td; attribute float tu; attribute float ln; attribute float w; varying float vd; varying float vu; varying float vw;
+     void main(){ float j=fract(ln*.618)*.015; vd=td+j; vu=tu+j; vw=w; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+    fragmentShader:`uniform float ph,off,hi,pulse; uniform vec2 dir; varying float vd; varying float vu; varying float vw; ${AGE} ${COL}
      float trail(float x){ return x>=0. ? exp(-x*7.) : exp(x*60.); }
      void main(){ float xd=ag(vd), xu=ag(vu), gd=dir.x*trail(xd), gu=dir.y*trail(xu);
       vec3 c=mix(vec3(1.,.93,.66),heat(gd>=gu ? xd : xu),pulse);
-      gl_FragColor=light(c*hi*vw*(.22*(1.+.5*vn)+.78*pulse*min(gd+gu,1.4)),70.); }`,
-    depthTest:false, ...SCREEN});
+      gl_FragColor=vec4(c,hi*vw*(.22+.78*pulse*min(gd+gu,1.4))); }`, ...TLIGHT});
   const pm = new T.ShaderMaterial({
     uniforms:Object.assign(U0(), {pr:{value:1}}),
-    vertexShader:`attribute float td; attribute float tu; attribute float ln; attribute float w; uniform float ph,off,pr,hi,pulse,time; uniform vec2 dir;
-     varying float va; varying float vx; varying float vk; varying float vb; ${AGE} ${SWAY}
+    vertexShader:`attribute float td; attribute float tu; attribute float ln; attribute float w; uniform float ph,off,pr,hi,pulse; uniform vec2 dir;
+     varying float va; varying float vx; varying float vk; ${AGE}
      float pearls(float x){ return x>0. ? exp(-x*6.)*pow(.5005+.4995*cos(6.2832*x/.028),8.)*smoothstep(.004,.02,x) : 0.; }
      void main(){ float j=fract(ln*.618)*.015, xd=ag(td+j), xu=ag(tu+j);
       float hd=dir.x*exp(-xd*xd*16000.), hu=dir.y*exp(-xu*xu*16000.), pd=dir.x*pearls(xd), pu=dir.y*pearls(xu);
       float head=hd+hu, pe=pd+pu;                   // the head of each pulse, and a string of pearls sliding along behind it
       float ax=step(1.5,w); va=pulse*(head+.7*pe)*(ax > .5 ? .45 : w)*hi; vx=hd+pd>=hu+pu ? xd : xu; vk=head/(head+pe+1e-4);
-      if(va<.006){ gl_PointSize=1.; gl_Position=vec4(2.,2.,2.,1.); return; }
-      vec3 p=position; sway(p); vec4 mv=modelViewMatrix*vec4(p,1.); float z0=-modelViewMatrix[3].z, near=clamp(z0/max(-mv.z,.05*z0),.55,1.45);          // larger on the near side, smaller behind
-      float sz=mix(1.8+3.4*min(pe,1.),2.5+13.*min(head,1.),vk)*(.5+.5*min(w,1.))*(1.+1.5*ax)*near; vb=.35*smoothstep(14.,34.,sz); va*=mix(.6,1.,smoothstep(.55,1.,near));
-      gl_PointSize=max(1.5,sz)*pr; gl_Position=projectionMatrix*mv; }`,
-    fragmentShader:`varying float va; varying float vx; varying float vk; varying float vb; ${COL} ${TONE}${BOKEH}
-     void main(){ gl_FragColor=light(heat(vx)*va*bokeh(vb)*mix(1.,1.25,vk),71.); }`,
-    depthTest:false, ...SCREEN});
+      if(va<=.006){ gl_PointSize=1.; gl_Position=vec4(2.,2.,2.,1.); return; }      // no light here: outside the picture
+      gl_PointSize=mix(1.4+2.6*min(pe,1.),2.+11.*min(head,1.),vk)*(.5+.5*min(w,1.))*(1.+1.5*ax)*pr; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+    fragmentShader:`varying float va; varying float vx; varying float vk; ${COL}
+     void main(){ float r=length(gl_PointCoord-.5); if(r>.5) discard; gl_FragColor=vec4(heat(vx),va*mix(exp(-r*r*16.),exp(-r*r*7.)*(1.-r*2.),vk)); }`, ...TLIGHT});
   torObjs = TOR_A.map((a0, k) => {
     const g = new T.Group(), l = lm.clone(), p = pm.clone();
     const ls = new T.LineSegments(lg, l), ps = new T.Points(pg, p);
@@ -4526,15 +4525,16 @@ function frame(now){
   const dnT = S.tdir==='both' ? 1 : 0;              // switching between the two ways fades the downward pulse in or out
   TOR.dn = reduce || torOff ? dnT : TOR.dn + (dnT - TOR.dn)*(1-Math.exp(-dt*2));
   const tsel = S.sel && !S.iso ? .5 : 1, tbr = .75 + .25*Math.cos(TOR.ph*2*Math.PI);
+  const brT = SM.bright*(1 + .2*SM.hc);             // the torus takes the brightness as it is, without the shoulder of the layers: its thin lines do not burn the picture
   const his = torObjs.map(o => { o.a = sepR(o.a0, SM.sep)*(1 + .055*tb); const q = o.a*1.34/O.d;
-    return TOR.on*sstep(.045, .12, q)*(1 - sstep(.62, 1.05, q))*br*tsel*tbr; });
+    return TOR.on*sstep(.045, .12, q)*(1 - sstep(.62, 1.05, q))*brT*tsel*tbr; });
   const rk = torObjs.map(o => { const q = sepR(o.a0, SM.sep)*1.34/O.d; return sstep(.045, .12, q)*(1 - sstep(.62, 1.05, q)); });   // rank without the breath
   const third = [...rk].sort((x, y) => y - x)[2] || 0;
   torObjs.forEach((o, k) => {
     const hi = his[k]; o.g.visible = TOR.on > 0 && hi > .004; if(!o.g.visible) return;
     o.z = (o.z ?? 1) + ((rk[k] < third - 1e-6 ? .3 : 1) - (o.z ?? 1))*(reduce ? 1 : 1 - Math.exp(-dt*2)); const pz = TOR.pulse*o.z;
     o.g.scale.setScalar(o.a);
-    for(const m of [o.l, o.p]){ const u = m.uniforms; u.time.value = ft2; u.ph.value = TOR.ph; u.pulse.value = pz; u.dir.value.set(TOR.dn, 1); }
+    for(const m of [o.l, o.p]){ const u = m.uniforms; u.ph.value = TOR.ph; u.pulse.value = pz; u.dir.value.set(TOR.dn, 1); }
     o.l.uniforms.hi.value = hi*.6; o.p.uniforms.hi.value = hi; o.p.uniforms.pr.value = pr;
   });
   // markers beside the outermost envelope
