@@ -7,13 +7,13 @@ vec3 fields(vec3 p,vec3 n){
   vec3 c=k==1?.55+.45*cos(6.2832*(p.y*.55+vec3(0.,.33,.67)+ftm*.03+.1*w)):cl[k]; F+=c*on[k]*(.16+.84*s*s); }
  return F*.62; }
 vec3 chakras(vec3 p,vec3 n){ vec3 c=vec3(0.); if(chk<.01) return c;
- for(int i=0;i<7;i++){ vec4 k=ck[i]; vec2 d=vec2(p.x,p.y-k.w)*vec2(1.,.92); float q=dot(d,d); c+=k.rgb*(.62*exp(-q*560.)+.16*exp(-q*150.)); }
+ for(int i=0;i<7;i++){ vec4 k=ck[i]; vec2 d=vec2(p.x,p.y-k.w)*vec2(1.,.92); float q=dot(d,d); c+=k.rgb*(i==4?.5:1.)*(.62*exp(-q*560.)+.16*exp(-q*150.)); }
  return c*chk*smoothstep(.0,.8,abs(n.z)); }
 vec3 skin(vec3 p,vec3 n,float mz){                                 // the colour of the skin: warmer where the blood is close to it
  vec3 q=vec3(abs(p.x),p.y+.88,p.z), al=vec3(.80,.575,.455);
  float a=snoise(p*7.).x, b=snoise(p*31.+a).x, R=.10*a+.07*b;
  #define SP(c,r) exp(-dot((q-c)/r,(q-c)/r))
- if(q.y>1.5){ R+=.5*SP(vec3(.043,1.602,.068),vec3(.02,.016,.03))+.6*SP(vec3(0.,1.604,.105),vec3(.013,.012,.014))+.85*smoothstep(.071,.082,q.x)+.25*SP(vec3(.0315,1.638,.075),vec3(.018,.01,.02));
+ if(q.y>1.5){ R+=.5*SP(vec3(.043,1.602,.068),vec3(.02,.016,.03))+.6*SP(vec3(0.,1.604,.105),vec3(.013,.012,.014))+.85*smoothstep(.071,.082,q.x)*smoothstep(1.575,1.59,q.y)+.25*SP(vec3(.0315,1.638,.075),vec3(.018,.01,.02));
   al=mix(al,al*vec3(.93,.88,.88),smoothstep(1.67,1.73,q.y)*.4); }
  else if(q.x>.2&&q.y<.86) R+=.45*smoothstep(.77,.70,q.y)+.22;
  else R+=.45*SP(vec3(.258,1.1,-.045),vec3(.03,.035,.03))+.4*SP(vec3(.1,.5,.06),vec3(.035,.04,.03))+.5*smoothstep(.06,.0,q.y)+.15*SP(vec3(.18,1.42,.0),vec3(.06,.05,.08));
@@ -23,13 +23,13 @@ vec3 skin(vec3 p,vec3 n,float mz){                                 // the colour
   al=mix(al,vec3(.60,.25,.22),.75*lip);
   float ml=mouthL(q), el=lidL(q), px=mz*.6; al*=mix(.35,1.,smoothstep(.0004,.0016+px,ml)); al*=mix(.22,1.,smoothstep(.0003,.0015+px,el));
   float bx=clamp((q.x-.012)/.036,0.,1.), by=1.6625+.0055*sin(bx*2.4)-.002*bx, bw=mix(.0062,.0026,bx), br=(1.-smoothstep(bw*.15,bw*1.1,abs(q.y-by)))*smoothstep(.0,.12,bx)*(1.-smoothstep(.86,1.,bx));
-  float hair=mix(.8,.68+.32*smoothstep(-.4,.5,snoise(vec3(q.x*700.-q.y*260.,q.y*300.+q.x*160.,3.)).x),1.-smoothstep(.0008,.003,mz));
+  float hair=mix(.85,.80+.20*smoothstep(-.6,.6,snoise(vec3(q.x*700.-q.y*260.,q.y*300.+q.x*160.,3.)).x),1.-smoothstep(.0008,.003,mz));
   al=mix(al,vec3(.20,.12,.085),.8*br*hair); }
  return al; }
 vec3 shade(vec3 p,vec3 rd,out float fr){
  vec3 n=nrm(p), V=-rd; float mz=gz*pxa;                            // mz: the size of a pixel on the skin
  float fine=1.-smoothstep(.0010,.0030,mz);
- if(fine>.01&&fmode>.5&&fmode<1.5){ vec3 g=snoise(p*260.).yzw+.7*snoise(p*560.).yzw; n=normalize(n-.013*fine*(g-n*dot(g,n))); }      // fine relief, only from near
+ if(fine>.01&&fmode>.5&&fmode<1.5){ vec3 g=snoise(p*260.).yzw+.7*snoise(p*560.).yzw; n=normalize(n-.009*fine*(g-n*dot(g,n))); }      // fine relief, only from near
  float h1=sdD(p+n*.012), h2=sdD(p+n*.035), h3=sdD(p+n*.09), thin=1.-clamp(-sdD(p-n*.017)/.017,0.,1.);
  float ao=clamp(1.-(.012-h1)*18.-(.035-h2)*8.5-(.09-h3)*2.4,.16,1.);
  vec3 L1=normalize(vec3(.62,.72,.44)), L2=normalize(vec3(-.7,.15,.45));

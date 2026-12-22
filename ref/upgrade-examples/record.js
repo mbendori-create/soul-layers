@@ -3,7 +3,7 @@ const { chromium } = require('playwright'); const fs = require('fs');
 const [,, FILE, OUT, W, H, KIND, A, B, N] = process.argv;
 (async () => { fs.mkdirSync(OUT, {recursive:true});
   const b = await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
-  const p = await b.newPage({viewport:{width:+W,height:+H}}); const errs = []; p.on('pageerror', e => errs.push(e.message));
+  const p = await b.newPage({viewport:{width:+W,height:+H}}); const errs = []; await p.addInitScript(() => { let a = 20261222; Math.random = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; });      // the same points in every run, so that the parts of the film join p.on('pageerror', e => errs.push(e.message));
   await p.goto('file://'+FILE+'#dbg&hq',{timeout:90000}); await p.waitForFunction(() => !document.getElementById('load') && window.__soul, null, {timeout:90000});
   await p.evaluate(() => { const s = window.__soul; Object.assign(s.S,{auto:false,breath:false,creator:true}); s.sync(); s.settle(); document.body.style.fontFamily; return document.fonts.ready.then(() => 1); });
   const t0 = Date.now();
