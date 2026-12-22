@@ -377,6 +377,8 @@ html.hc .torh{color:#fff}
   <button class="btn" id="tQuiz">מצא את הרובד</button>
   <button class="btn" id="tContrast" aria-pressed="false">ניגודיות גבוהה</button>
   <button class="btn" id="tGlow" aria-pressed="false">צבעים בהירים וזוהרים</button>
+  <button class="btn" id="tNoFlow" aria-pressed="false">בלי זרימה</button>
+  <button class="btn" id="tGold" aria-pressed="false">כתר זהב</button>
  </div>
 
  <h3 id="secQ">איכות תמונה</h3>
@@ -607,7 +609,7 @@ const tierR = t => t.rf ?? t.r[t.r.length-1];     // the radius that frames a la
 const unitOf = t => t.roles ? 'רבדים' : t.field ? 'שדות' : 'גופים';
 const unit1 = t => t.roles ? 'רובד' : t.field ? 'שדה' : 'גוף';
 const VORTEX = {name:'ציר הוורטקס · צינור האור המרכזי', col:'#fff3c4'};
-const CROWNS = {name:'כתרי הנשמה', col:'#7fd8ff'};
+const CR_COL = ['#7fd8ff', '#ffce5c'], CROWNS = {name:'כתרי הנשמה', col:CR_COL[0]};      // blue-turquoise, and gold (S.gold)
 const CREATOR = {name:'הבורא', col:'#ffe9a8'};
 const CHAKRAS = [['1 · בסיס האגן','#ff3b3b',-.02],['2','#ff8a1f',.12],['3','#ffd21f',.28],['4 · הלב','#3ddc6a',.44],['5 · הגרון','#36c6ff',.61],['6 · המצח','#6a6cff',.77],['7 · קודקוד הראש','#c06bff',.9]];
 
@@ -810,7 +812,7 @@ function subName(t,i){
    STATE
    ===================================================================== */
 const S = {auto:true, breath:true, flow:true, labels:true, vortex:true, mer:true, crowns:true, earth:true, fig:true, creator:true,
-  mode:'both', fmode:1, sep:1, cut:0, bright:1, shellOp:1, bodyOp:1, speed:1, rot:1, lab:1, hide:{}, sel:null, prot:{}, name:'', open:{}, legend:false, hc:false, glow:false, q:0, iso:false, torus:false, tdir:'up', dmg:{}, dmode:'before', dopen:{}, el:{}};
+  mode:'both', fmode:1, sep:1, cut:0, bright:1, shellOp:1, bodyOp:1, speed:1, rot:1, lab:1, hide:{}, sel:null, prot:{}, name:'', open:{}, legend:false, hc:false, glow:false, noflow:false, gold:false, q:0, iso:false, torus:false, tdir:'up', dmg:{}, dmode:'before', dopen:{}, el:{}};
 TIERS.forEach(t => S.hide[t.id] = Array(t.count).fill(false));
 MARKERS.forEach(m => S.hide[m.id] = [false]);
 PROT.forEach(p => S.prot[p.id] = false);
@@ -848,6 +850,8 @@ const cam = new T.PerspectiveCamera(40, 1, .02, 5000);
 // uniforms shared by many materials: each is one object, updated once a frame
 const UN = {
   tm:{value:0}, ft:{value:0},              // the animation time, and the time of the light's flow (stands still when the flow is off)
+  lt:{value:0}, fl:{value:1},              // the same for the model's own flow: the golden egg, the vortex, the meridians, the crowns and the walls. "No flow" (S.noflow) stops lt where it is and fades fl to 0;
+                                           // the torus field, the elements and all that has a button of its own keep moving
   cutc:{value:2},                          // the open quarter (cross-section)
   pr:{value:1}, ps:{value:1000},           // drawing-buffer pixels per CSS pixel, and per unit of length at distance 1
   qd:{value:0},                            // the chosen quality level
@@ -996,6 +1000,31 @@ function bodyCJ(x,y,z){
   return d;
 }
 
+const V3 = (x, y, z) => new T.Vector3(x, y, z), YUP = V3(0, 1, 0);
+/* The skin of the figure for the browser's side: the same shapes as bodyD() in the shader, without the grooves, the face and the fingers.
+   Whatever lies on the skin (the channels, the forms of damage, the elements) is laid by it; the coarse body above stays the measure of the fields. */
+const jCh = (x,y,z,L,d) => { for(const [c,k] of L){ const e = c.length===2 ? jEl(x-c[0][0], y-c[0][1], z-c[0][2], c[1][0], c[1][1], c[1][2]) : jRC(x,y,z,c[0],c[1],c[2],c[3]); d = d===null ? e : jSmin(d,e,k); } return d; };
+const SK_T = [      // the trunk: x is always the distance from the middle
+ [[[0,1.285,-.006],[.146,.18,.098]],0], [[[0,1.085,.006],[.126,.155,.081]],.055], [[[0,.955,-.006],[.149,.1,.095]],.06],
+ [[[.07,1.325,.052],[.08,.054,.04]],.03], [[[.095,1.375,.034],[.08,.055,.036]],.035], [[[.1,1.25,-.038],[.045,.13,.048]],.06],
+ [[[.034,1.23,.066],[.028,.985,.06],.03,.024],.028], [[[.082,1.345,-.066],[.048,.066,.026]],.045], [[[.033,1.3,-.07],[.03,1.,-.066],.03,.026],.03], [[[.03,1.5,-.04],[.158,1.425,-.016],.034,.032],.045]],
+ SK_N = [[[[0,1.43,-.014],[0,1.57,-.018],.053,.049],0]],
+ SK_H = [[[[0,1.66,-.014],[.0735,.0875,.0935]],0], [[[0,1.612,.018],[.0605,.084,.066]],.035], [[[.046,1.571,.002],[.013,1.537,.062],.015,.014],.03], [[[.043,1.61,.052],[.02,.015,.018]],.034],
+  [[[.013,1.6575,.0795],[.044,1.6605,.0635],.0072,.0062],.017], [[[0,1.654,.0815],[0,1.609,.0995],.0062,.0088],.015], [[[0,1.58,.0675],[.0245,.019,.0185]],.026]],
+ SK_A = [[[[.198,1.372,-.004],[.252,1.11,-.012],.0425,.0325],0], [[[.229,1.24,.013],[.03,.085,.031]],.03], [[[.226,1.255,-.025],[.03,.09,.03]],.03], [[[.255,1.105,-.012],[.312,.862,.02],.032,.0195],.018],
+  [[[.269,1.04,.006],[.031,.085,.029]],.03], [[[.264,1.035,-.016],[.027,.085,.024]],.03], [[[.317,.815,.027],[.034,.056,.016]],.022], [[[.318,.775,.031],[.317,.70,.05],.021,.016],.03], [[[.350,.80,.035],[.377,.745,.053],.0125,.0095],.015]],
+ SK_S = [[[[.18,1.383,-.002],[.057,.07,.056]],.035]],
+ SK_L = [[[[.087,.9,0],[.1,.52,.008],.079,.048],0], [[[.1,.715,.032],[.056,.16,.05]],.04], [[[.094,.69,-.034],[.05,.14,.045]],.035], [[[.1005,.499,.042],[.0225,.028,.018]],.02],
+  [[[.1005,.485,.004],[.105,.09,-.012],.0445,.0255],.012], [[[.088,.365,-.03],[.031,.092,.036]],.025], [[[.12,.375,-.027],[.027,.088,.034]],.025], [[[.105,.22,-.036],[.105,.05,-.046],.014,.0115],.022],
+  [[[.105,.03,-.044],[.0275,.032,.033]],.025], [[[.105,.052,-.006],[.114,.024,.09],.033,.02],.025], [[[.121,.0185,.112],[.044,.0185,.044]],.018], [[[.07,.9,-.05],[.074,.082,.062]],.035]];
+function skinJ(x, y, z){ x = sq(x*x+4e-5);
+  let d = y>.5 && y<1.9 ? jCh(x,y,z,SK_T,null) : 1e3;
+  if(y>1.3) d = jSmin(d, jCh(x,y,z,SK_N,null), .032);
+  if(y>1.4) d = jSmin(d, jCh(x,y,z,SK_H,null), .026);
+  if(y>.5 && y<1.7){ d = jSmin(d, jCh(x,y,z,SK_A,null), .012+.018*Math.min(1, Math.max(0, (y-1.2)/.16))); d = jCh(x,y,z,SK_S,d); }
+  if(y<1.25) d = jSmin(d, jCh(x,y,z,SK_L,null), .035);
+  return y<.05 ? Math.max(d, -y) : d; }
+
 /* ---- body-envelope mesh: naive surface nets on the coarse SDF, offset outward ---- */
 function surfaceNets(f, b0, b1, h){
   const nx=Math.ceil((b1[0]-b0[0])/h)+1, ny=Math.ceil((b1[1]-b0[1])/h)+1, nz=Math.ceil((b1[2]-b0[2])/h)+1;
@@ -1030,7 +1059,7 @@ function surfaceNets(f, b0, b1, h){
 const ENV_OFF = .06;
 function envelope(h, off = ENV_OFF, body = bodyCJ){
   const envF = (x,y,z) => body(x, y+.88, z) - off;
-  const nets = surfaceNets(envF, [-.56,-1.0,-.26], [.56,1.0,.32], h), geo = new T.BufferGeometry();
+  const nets = surfaceNets(body===bodyCJ ? envF : (x,y,z) => { const c = bodyCJ(x, y+.88, z) - off; return c>.065 || c<-.065 ? c : envF(x, y, z); }, [-.56,-1.0,-.26], [.56,1.0,.32], h), geo = new T.BufferGeometry();
   const P = nets.pos, N = new Float32Array(P.length), e = .004;
   let y0=1e9, y1=-1e9;
   for(let i=0;i<P.length;i+=3){
@@ -1149,12 +1178,12 @@ TIERS.forEach((t, ti) => t.r.forEach((a, i) => {
   if(t.id==='hila') c = ['#ffd65a','#f0a91f','#ffc04d'][i];
   const uniforms = {col:tint(c, t.id==='hila' ? 1.2 : 1.35), op:{value:t.op*(t.ops ? t.ops[i] : 1)}, M:{value:t.M}, P:{value:t.P}, th:{value:t.th}, hat:{value:t.hat||0},
     hi:{value:1}, cutc:UN.cutc, a0:{value:1}, gw:{value:t.gw}, gn:{value:GRID[t.id] || .26}, grid:UN.grid, glow:UN.glow, veil:UN.veil, cf:{value:1}, sc:{value:new T.Vector3(1,1,1)}, egg:{value:EGG}, rot:{value:(i*.137)%1},
-    gloss:{value:t.id==='hila' ? .3 : 0}, dfm:t.id==='hila' ? DFM : DFM0, wvy:WVY, key:UN.key, rimL:UN.rimL, disp:{value:DISP[t.id]||0}, fn:{value:prism(DISP[t.id]||0)}, ix:{value:0}, time:UN.ft, seed:{value:(ti*.37+i*.173)%1}};
+    gloss:{value:t.id==='hila' ? .3 : 0}, dfm:t.id==='hila' ? DFM : DFM0, wvy:WVY, key:UN.key, rimL:UN.rimL, disp:{value:DISP[t.id]||0}, fn:{value:prism(DISP[t.id]||0)}, ix:{value:0}, time:UN.lt, seed:{value:(ti*.37+i*.173)%1}};
   const mesh = wall(SPH[2], uniforms, SVS, SFS);
   let env = null;
   if((t.id!=='hila' || i===1) && !t.shellOnly){
     const eu = {col:tint(t.id==='hila'?'#ffcf4a':t.col, 1.4), hi:{value:1}, cf:{value:1}, cutc:UN.cutc, a0:{value:1},
-      k:{value:1}, morph:{value:0}, infl:{value:.004*(i%4)}, cy:{value:envGeo.userData.cy}, lines:{value:22}, ph:{value:(i*.29)%1}, time:UN.ft, key:UN.key, flow:{value:1}, ix:{value:0}, grid:UN.grid, glow:UN.glow, veil:UN.veil};
+      k:{value:1}, morph:{value:0}, infl:{value:.004*(i%4)}, cy:{value:envGeo.userData.cy}, lines:{value:22}, ph:{value:(i*.29)%1}, time:UN.lt, key:UN.key, flow:{value:1}, ix:{value:0}, grid:UN.grid, glow:UN.glow, veil:UN.veil};
     env = {mesh:wall(envGeo, eu, EVS, EFS), u:eu, op:Math.min(1, t.op*1.15)};
   }
   shells.push({mesh, u:uniforms, t, ti, i, a, hi:1, hv:null, env, far: t.far!=null && i >= t.far});
@@ -1172,7 +1201,7 @@ TIERS.forEach((t, ti) => t.r.forEach((a, i) => {
    ===================================================================== */
 const VVS = `varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`;
 const VFS = `precision highp float;
-uniform vec3 B,off; uniform float time,cutc,bright,fig,dens,fmode,figOn,brf,fg,qd,pxa,vx,glow,ctn,xr; uniform vec4 dk,ct[3];
+uniform vec3 B,off; uniform float time,cutc,bright,fig,dens,fmode,figOn,brf,fg,qd,pxa,vx,glow,ctn,xr,ftm,chk; uniform vec3 hilC,selC; uniform vec4 dk,ct[3],ck[7];
 uniform float on[6]; uniform vec3 cl[6]; uniform float of[6];
 varying vec3 vW;
 ${TONE}${SIMPLEX}
@@ -1183,75 +1212,128 @@ float finger(vec3 q,vec3 k,float L,float r,float sp){
  vec3 m=k+vec3(sp*.5,-L*.52,.007), t=k+vec3(sp,-L,.02);
  return min(sdRC(q,k,m,r,r*.9), sdRC(q,m,t,r*.9,r*.74)); }
 float hand(vec3 q){
- float hb=length(q-vec3(.335,.765,.035))-.115; if(hb>.03) return hb;
+ float hb=length(q-vec3(.335,.765,.035))-.115; if(hb>.03) return hb;      // a sphere around the hand: far from it, the hand itself is not worked out
  vec3 b=q-vec3(.32,.806,.028); b.x=(b.x+.1*max(b.y,0.))/mix(1.,.6,smoothstep(-.01,.05,b.y)); float d=sdRB(b,vec3(.029,.038,.005),.011)*.8;      // the palm narrows towards the wrist
  float f=finger(q,vec3(.344,.768,.031),.071,.0088,.009);
  f=min(f,finger(q,vec3(.326,.766,.032),.079,.009,.0025));
  f=min(f,finger(q,vec3(.308,.767,.031),.074,.0086,-.004));
  f=min(f,finger(q,vec3(.292,.771,.029),.059,.0076,-.0105));
  f=min(f,min(sdRC(q,vec3(.352,.80,.034),vec3(.372,.766,.046),.0125,.0105),sdRC(q,vec3(.372,.766,.046),vec3(.38,.737,.055),.0105,.0086)));
- return smin(d,f,.007); }
+ return mix(smin(d,f,.007),hb,smoothstep(-.01,.03,hb)); }
+// the line where the lids meet, and the line between the lips
+float arc(vec2 v,float w,float s){ float u=clamp(v.x/w,-1.,1.); return length(vec2(v.x-u*w,v.y-s*(u*u-1.))); }
+float lidL(vec3 q){ return arc(q.xy-vec2(.0318,1.6355),.0142,.0042); }
+float lid(vec3 q){ return max(length(vec2(lidL(q),0.))-.0007,q.z<.055?1.:-1.); }
+float mouthL(vec3 q){ return length(vec2(max(q.x-.0225,0.),q.y-1.5797-.0030*smoothstep(.006,.0225,q.x)+.0009*exp(-q.x*q.x*4e4))); }
+float mouth(vec3 q){ return max(mouthL(q)-.0007,q.z<.06?1.:-1.); }
 float bodyD(vec3 p){
- vec3 q=vec3(abs(p.x),p.y,p.z);
- float d=sdEl(p-vec3(0.,1.29,-.005),vec3(.155*(1.+.012*brf),.175,.1*(1.+.04*brf)));
- d=smin(d,sdEl(p-vec3(0.,1.09,.012),vec3(.128,.15,.088*(1.+.03*brf))),.05);
- d=smin(d,sdEl(p-vec3(0.,1.1,.056),vec3(.07,.12,.04)),.03);
- d=smin(d,sdEl(p-vec3(0.,.955,-.005),vec3(.162,.1,.1)),.045);
- d=smin(d,sdEl(q-vec3(.072,1.335,.05),vec3(.078,.058,.045)),.03);
- d=smin(d,sdEl(q-vec3(.082,1.392,.026),vec3(.085,.062,.04)),.035);
- d=smin(d,sdCap(q,vec3(.018,1.45,.052),vec3(.155,1.445,.026),.013),.028);
- d=smin(d,sdCap(q,vec3(.03,1.49,-.035),vec3(.16,1.425,-.015),.034),.04);
- if(p.z>.03&&p.y>.8&&p.y<1.15){
-  d=smax(d,-(length(p-vec3(0.,1.02,.097))-.008),.004);
-  d=smax(d,-sdCap(q,vec3(.105,.985,.09),vec3(.035,.87,.092),.005),.006);
- }
- if(p.y>1.33){
-  d=smin(d,sdRC(p,vec3(0.,1.43,-.01),vec3(0.,1.56,-.012),.056,.046),.03);
-  d=smin(d,sdCap(q,vec3(.04,1.555,0.),vec3(.014,1.462,.05),.016),.015);
-  float h=sdEl(p-vec3(0.,1.655,-.008),vec3(.073,.093,.09));
-  h=smin(h,sdEl(p-vec3(0.,1.598,.02),vec3(.06,.07,.068)),.03);
-  h=smin(h,sdEl(q-vec3(.073,1.628,-.006),vec3(.008,.026,.016)),.008);
-  if(length(p-vec3(0.,1.61,.07))<.135){
-   h=smin(h,sdEl(q-vec3(.036,1.57,.035),vec3(.022,.016,.026)),.025);
-   h=smin(h,sdEl(p-vec3(0.,1.549,.05),vec3(.025,.02,.022)),.035);
-   h=smin(h,sdCap(q,vec3(.012,1.666,.079),vec3(.044,1.662,.069),.008),.02);
-   h=smin(h,sdEl(q-vec3(.045,1.62,.062),vec3(.02,.012,.012)),.03);
-   h=smin(h,sdRC(p,vec3(0.,1.652,.085),vec3(0.,1.607,.103),.008,.011),.012);
-   h=smin(h,sdEl(q-vec3(.01,1.605,.095),vec3(.009,.006,.007)),.006);
-   h=smin(h,sdEl(p-vec3(0.,1.583,.084),vec3(.02,.0048,.007)),.01);
-   h=smin(h,sdEl(p-vec3(0.,1.5715,.081),vec3(.018,.006,.007)),.01);
-   h=smax(h,-(length(q-vec3(.031,1.641,.09))-.02),.008);
-   h=smin(h,length(q-vec3(.031,1.639,.062))-.012,.004);
+ vec3 q=vec3(sqrt(p.x*p.x+4e-5),p.y,p.z);                          // both halves alike, and round where they meet
+ float d=1e3;
+ if(p.y>.74&&p.y<1.62){
+  float br=1.+.03*brf;
+  d=sdEl(p-vec3(0.,1.285,-.006),vec3(.146*(1.+.012*brf),.18,.098*br));                      // the rib cage
+  d=smin(d,sdEl(p-vec3(0.,1.085,.006),vec3(.126,.155,.081*br)),.055);                          // the belly
+  d=smin(d,sdEl(p-vec3(0.,.955,-.006),vec3(.149,.1,.095)),.06);                             // the pelvis
+  d=smin(d,sdEl(q-vec3(.07,1.325,.052),vec3(.08,.054,.04)),.03);                            // the chest
+  d=smin(d,sdEl(q-vec3(.095,1.375,.034),vec3(.08,.055,.036)),.035);
+  d=smin(d,sdEl(q-vec3(.1,1.25,-.038),vec3(.045,.13,.048)),.06);                          // the broad muscle of the back
+  d=smin(d,sdRC(q,vec3(.034,1.23,.066),vec3(.028,.985,.06),.03,.024),.028);                 // the long muscles of the belly
+  d=smin(d,sdEl(q-vec3(.082,1.345,-.066),vec3(.048,.066,.026)),.045);                          // the shoulder blade
+  d=smin(d,sdRC(q,vec3(.033,1.3,-.07),vec3(.03,1.,-.066),.03,.026),.03);                    // the muscles along the spine
+  d=smin(d,sdRC(q,vec3(.03,1.5,-.04),vec3(.158,1.425,-.016),.034,.032),.045);               // from the neck to the shoulder
+  d=smin(d,sdCap(q,vec3(.024,1.445,.044),vec3(.15,1.452,.012),.0075),.032);                // the collar bone
+  d=smax(d,-sdCap(p,vec3(0.,1.36,-.128),vec3(0.,1.0,-.112),.012),.03);                      // the furrow of the spine
+  if(p.z>.0){
+   d=smax(d,-(length((p-vec3(0.,1.449,.066))*vec3(1.,1.,.8))-.011),.02);                    // the hollow of the throat
+   d=smax(d,-sdCap(p,vec3(0.,1.36,.1055),vec3(0.,1.06,.1025),.003),.02);                     // the middle line
+   d=smax(d,-sdCap(q,vec3(.026,1.205,.112),vec3(.1,1.13,.087),.002),.034);                 // the arch of the ribs
+   d=smax(d,-(length((p-vec3(0.,1.02,.094))*vec3(1.15,.85,1.))-.0065),.006);                // the navel
+   d=smax(d,-sdCap(q,vec3(.118,1.0,.076),vec3(.04,.88,.09),.004),.022);                     // the groin
   }
-  d=smin(d,h,.034);
  }
- if(q.x>.06&&p.y>.6){
-  d=smin(d,sdEl(q-vec3(.183,1.392,0.),vec3(.06,.058,.058)),.035);
-  d=smin(d,sdRC(q,vec3(.2,1.36,0.),vec3(.255,1.105,-.012),.048,.036),.025);
-  d=smin(d,sdEl(q-vec3(.235,1.245,.018),vec3(.03,.065,.032)),.02);
-  d=smin(d,sdEl(q-vec3(.232,1.25,-.028),vec3(.032,.07,.03)),.02);
-  d=smin(d,sdRC(q,vec3(.255,1.105,-.012),vec3(.31,.86,.02),.036,.022),.02);
-  d=smin(d,sdEl(q-vec3(.268,1.04,0.),vec3(.034,.07,.03)),.02);
-  d=smin(d,hand(q),.022);
+ if(p.y>1.36){
+  float n=sdRC(p,vec3(0.,1.43,-.014),vec3(0.,1.57,-.018),.053,.049);
+  n=smin(n,sdRC(q,vec3(.05,1.572,-.012),vec3(.014,1.456,.036),.012,.009),.022);             // the long muscle at the side of the neck
+  n=smin(n,sdEl(p-vec3(0.,1.492,.031),vec3(.012,.018,.012)),.02);
+  d=smin(d,n,.032);
+  if(p.y>1.48){
+   float h=sdEl(p-vec3(0.,1.66,-.014),vec3(.0735,.0875,.0935));                             // the skull
+   h=smin(h,sdEl(p-vec3(0.,1.612,.018),vec3(.0605,.084,.066)),.035);
+   h=smin(h,sdRC(q,vec3(.046,1.571,.002),vec3(.013,1.537,.062),.015,.014),.03);             // the jaw
+   if(p.z>-.055){
+    h=smin(h,sdEl(p-vec3(0.,1.5395,.0745),vec3(.0175,.0125,.0135)),.02);                        // the chin
+    h=smin(h,sdEl(q-vec3(.043,1.61,.052),vec3(.02,.015,.018)),.034);                        // the cheek bone
+    h=smin(h,sdEl(q-vec3(.031,1.582,.054),vec3(.017,.02,.014)),.03);
+    h=smin(h,sdRC(q,vec3(.013,1.6575,.0795),vec3(.044,1.6605,.0635),.0072,.0062),.017);     // the brow
+    h=smax(h,-sdEl(q-vec3(.0315,1.6395,.0965),vec3(.0175,.0125,.0175)),.013);               // the hollow of the eye
+    h=smin(h,sdEl(q-vec3(.0315,1.638,.0625),vec3(.0165,.0132,.0148)),.005);                 // the closed lid
+    h=smax(h,-lid(q),.0022);
+    h=smin(h,sdRC(p,vec3(0.,1.654,.0815),vec3(0.,1.609,.0995),.0062,.0088),.015);           // the nose
+    h=smin(h,length(p-vec3(0.,1.6055,.1005))-.0092,.007);
+    h=smin(h,sdEl(q-vec3(.0112,1.6025,.0915),vec3(.0062,.0062,.0085)),.006);
+    h=smax(h,-sdEl(q-vec3(.0058,1.5968,.0955),vec3(.0032,.0034,.0052)),.003);
+    h=smax(h,-sdCap(p,vec3(0.,1.5945,.0905),vec3(0.,1.588,.0915),.002),.005);
+    h=smin(h,sdEl(p-vec3(0.,1.58,.0675),vec3(.0245,.019,.0185)),.026);                            // the mouth
+    h=smin(h,sdRC(q,vec3(.005,1.5851,.0892),vec3(.0215,1.5812,.0775),.0045,.0012),.005);
+    h=smin(h,sdRC(q,vec3(.002,1.5738,.0882),vec3(.0185,1.5788,.078),.0058,.0014),.005);
+    h=smax(h,-mouth(q),.0026);
+    h=smax(h,-sdCap(q,vec3(0.,1.5615,.0915),vec3(.012,1.564,.0885),.002),.016);
+   }
+   if(p.z<.03&&q.x>.05){                                                                    // the ear
+    vec3 e=q-vec3(.0765,1.627,-.013); e.xz=mat2(.94,-.34,.34,.94)*e.xz; e.yz=mat2(.98,.2,-.2,.98)*e.yz;
+    float a=sdEl(e,vec3(.0055,.029,.0165)); a=smax(a,-sdEl(e-vec3(.006,.003,.001),vec3(.0052,.0205,.0098)),.0035);
+    a=smin(a,sdEl(e-vec3(.001,-.0215,.004),vec3(.0045,.008,.007)),.004);
+    h=smin(h,a,.008); }
+   d=smin(d,h,.026);
+  }
+ }
+ if(q.x>.045&&p.y>.6&&p.y<1.52){
+  float a=sdRC(q,vec3(.198,1.372,-.004),vec3(.252,1.11,-.012),.0425,.0325);                 // the arm
+  a=smin(a,sdEl(q-vec3(.229,1.24,.013),vec3(.03,.085,.031)),.03);
+  a=smin(a,sdEl(q-vec3(.226,1.255,-.025),vec3(.03,.09,.03)),.03);
+  a=smin(a,sdRC(q,vec3(.255,1.105,-.012),vec3(.312,.862,.02),.032,.0195),.018);
+  a=smin(a,sdEl(q-vec3(.269,1.04,.006),vec3(.031,.085,.029)),.03);
+  a=smin(a,sdEl(q-vec3(.264,1.035,-.016),vec3(.027,.085,.024)),.03);
+  a=smin(a,length(q-vec3(.254,1.1,-.034))-.0135,.022);
+  a=smin(a,hand(q),.02);
+  d=smin(d,a,mix(.012,.03,smoothstep(1.2,1.36,p.y)));
+  d=smin(d,sdEl(q-vec3(.18,1.383,-.002),vec3(.057,.07,.056)),.035);                         // the shoulder
  }
  if(p.y<1.06){
-  d=smin(d,sdEl(q-vec3(.072,.905,-.052),vec3(.075,.085,.065)),.035);
-  d=smin(d,sdRC(q,vec3(.088,.9,0.),vec3(.1,.5,.012),.088,.054),.04);
-  d=smin(d,sdEl(q-vec3(.1,.69,.035),vec3(.058,.13,.05)),.04);
-  d=smin(d,length(q-vec3(.1,.495,.046))-.03,.02);
-  d=smin(d,sdRC(q,vec3(.1,.49,.008),vec3(.105,.085,-.008),.05,.03),.02);
-  d=smin(d,sdEl(q-vec3(.106,.36,-.03),vec3(.047,.095,.045)),.03);
-  d=smin(d,length(q-vec3(.122,.075,-.008))-.019,.012);
-  d=smin(d,sdRC(q,vec3(.105,.045,-.035),vec3(.118,.022,.115),.035,.024),.02);
-  d=smin(d,sdCap(q,vec3(.1,.016,.12),vec3(.14,.016,.12),.018),.012);
+  float l=sdRC(q,vec3(.087,.9,.0),vec3(.1,.52,.008),.079,.048);                             // the thigh
+  l=smin(l,sdEl(q-vec3(.1,.715,.032),vec3(.056,.16,.05)),.04);
+  l=smin(l,sdEl(q-vec3(.094,.69,-.034),vec3(.05,.14,.045)),.035);
+  l=smin(l,sdEl(q-vec3(.077,.563,.032),vec3(.022,.042,.022)),.025);
+  l=smin(l,sdEl(q-vec3(.123,.59,.03),vec3(.02,.05,.022)),.03);
+  l=smin(l,sdEl(q-vec3(.1005,.499,.042),vec3(.0225,.028,.018)),.02);                        // the knee
+  l=smin(l,sdRC(q,vec3(.1005,.485,.004),vec3(.105,.09,-.012),.0445,.0255),.012);             // the lower leg
+  l=smin(l,sdEl(q-vec3(.088,.365,-.03),vec3(.031,.092,.036)),.025);
+  l=smin(l,sdEl(q-vec3(.12,.375,-.027),vec3(.027,.088,.034)),.025);
+  l=smin(l,sdRC(q,vec3(.105,.22,-.036),vec3(.105,.05,-.046),.014,.0115),.022);
+  if(p.y<.2){
+   l=smin(l,length(q-vec3(.127,.079,-.012))-.0125,.012);                                    // the ankle
+   l=smin(l,length(q-vec3(.084,.087,-.006))-.0125,.012);
+   l=smin(l,sdEl(q-vec3(.105,.03,-.044),vec3(.0275,.032,.033)),.025);                       // the foot
+   l=smin(l,sdRC(q,vec3(.105,.052,-.006),vec3(.114,.024,.09),.033,.02),.025);
+   l=smin(l,sdEl(q-vec3(.117,.0195,.1),vec3(.041,.0195,.032)),.018);
+   float t=sdRC(q,vec3(.0945,.018,.115),vec3(.0955,.0145,.153),.0135,.0122);
+   t=min(t,sdRC(q,vec3(.112,.017,.12),vec3(.1135,.0115,.152),.0092,.0084));
+   t=min(t,sdRC(q,vec3(.1245,.016,.115),vec3(.1265,.011,.145),.0086,.0078));
+   t=min(t,sdRC(q,vec3(.136,.015,.108),vec3(.1385,.0105,.136),.0082,.0072));
+   t=min(t,sdRC(q,vec3(.147,.014,.096),vec3(.1495,.01,.123),.0078,.007));
+   l=smin(l,t,.007);
+  }
+  l=smin(l,sdEl(q-vec3(.07,.9,-.05),vec3(.074,.082,.062)),.035);
+  d=smin(d,l,.035);
   d=smax(d,-p.y,.004);
  }
  if(ctn>.5) for(int i=0;i<3;i++) if(ct[i].w>0.) d=smax(d,ct[i].w-length((p-ct[i].xyz)*vec3(1.,1.,.4)),.012);      // parts that are missing
  return d; }
 float sdfW(vec3 w){ vec3 p=w; p.y+=.88; float c=bodyC(p); if(c>.06) return c; return bodyD(p); }
 float sdD(vec3 w){ vec3 p=w; p.y+=.88; return bodyD(p); }
-vec3 nrm(vec3 p){ vec2 e=vec2(.0011,-.0011);
- return normalize(e.xyy*sdD(p+e.xyy)+e.yyx*sdD(p+e.yyx)+e.yxy*sdD(p+e.yxy)+e.xxx*sdD(p+e.xxx)); }
+vec3 nrm(vec3 p){ vec3 n=vec3(0.);                   // in a loop, so that the body is compiled once here and not four times
+ for(int i=0;i<4;i++){ vec3 e=i==0?vec3(1.,-1.,-1.):i==1?vec3(-1.,-1.,1.):i==2?vec3(-1.,1.,-1.):vec3(1.); n+=e*sdD(p+e*.0011); }
+ return normalize(n); }
 float shadow(vec3 p,vec3 l){ float r=1., q=.07; for(int i=0;i<6;i++){ float h=bodyC(p+l*q+vec3(0.,.88,0.)); r=min(r,.5+7.*h/q); q+=clamp(h,.03,.12); } return clamp(r,0.,1.); }
 /* forms of damage on the skin. dk: brown dirt that is smeared and runs down, black flooding, green haze, and the height above which it is clean again */
 vec3 grime(vec3 c,vec3 p,float w1,float fr){ float on=1.-smoothstep(dk.w-.26,dk.w+.26,p.y);
@@ -1260,30 +1342,72 @@ vec3 grime(vec3 c,vec3 p,float w1,float fr){ float on=1.-smoothstep(dk.w-.26,dk.
  c=mix(c,vec3(.22,.14,.075)*(.35+.95*w1)+vec3(.05,.035,.02)*f,.84*dk.x*on*clamp(m+.6*drip,0.,1.));
  float bl=dk.y*on*smoothstep(-.8,.15,a.x+.5*b+.35); c=mix(c,vec3(.02,.017,.032)*(.7+.5*w1)+vec3(.24,.15,.40)*fr*.55+vec3(.10,.09,.13)*pow(w1,7.),.93*bl);
  return mix(c,c*vec3(.66,.92,.36)+vec3(.015,.05,0.),dk.z*on*smoothstep(-.3,.6,a.x+.3*b)*.8); }
+float gz;                                                          // the distance from the eye to the skin
+/* The light of the fields on the skin. Every body of light that is on sends its own colour from all around; the colours drift slowly
+   over the body, each strongest in another place, so they stay apart instead of mixing into grey. */
+vec3 fields(vec3 p,vec3 n){
+ float a=atan(n.x,n.z), w=.5*snoise(p*1.7+vec3(0.,-ftm*.07,0.)).x; vec3 F=vec3(0.);
+ for(int k=0;k<6;k++){ float fk=float(k), s=.5+.5*sin(fk*2.2+a*(mod(fk,2.)<.5?1.:-1.)+p.y*(2.3+.35*fk)+w*2.4+ftm*(.10+.03*fk));
+  vec3 c=k==1?.55+.45*cos(6.2832*(p.y*.55+vec3(0.,.33,.67)+ftm*.03+.1*w)):cl[k]; F+=c*on[k]*(.16+.84*s*s); }
+ return F*.62; }
+vec3 chakras(vec3 p,vec3 n){ vec3 c=vec3(0.); if(chk<.01) return c;
+ for(int i=0;i<7;i++){ vec4 k=ck[i]; vec2 d=vec2(p.x,p.y-k.w)*vec2(1.,.92); float q=dot(d,d); c+=k.rgb*(i==4?.5:1.)*(.62*exp(-q*560.)+.16*exp(-q*150.)); }
+ return c*chk*smoothstep(.0,.8,abs(n.z)); }
+vec3 skin(vec3 p,vec3 n,float mz){                                 // the colour of the skin: warmer where the blood is close to it
+ vec3 q=vec3(abs(p.x),p.y+.88,p.z), al=vec3(.80,.575,.455);
+ float a=snoise(p*7.).x, b=snoise(p*31.+a).x, R=.10*a+.07*b;
+ #define SP(c,r) exp(-dot((q-c)/r,(q-c)/r))
+ if(q.y>1.5){ R+=.5*SP(vec3(.043,1.602,.068),vec3(.02,.016,.03))+.6*SP(vec3(0.,1.604,.105),vec3(.013,.012,.014))+.85*smoothstep(.071,.082,q.x)*smoothstep(1.575,1.59,q.y)+.25*SP(vec3(.0315,1.638,.075),vec3(.018,.01,.02));
+  al=mix(al,al*vec3(.93,.88,.88),smoothstep(1.67,1.73,q.y)*.4); }
+ else if(q.x>.2&&q.y<.86) R+=.45*(1.-smoothstep(.70,.77,q.y))+.22;
+ else R+=.45*SP(vec3(.258,1.1,-.045),vec3(.03,.035,.03))+.4*SP(vec3(.1,.5,.06),vec3(.035,.04,.03))+.5*(1.-smoothstep(.0,.06,q.y))+.15*SP(vec3(.18,1.42,.0),vec3(.06,.05,.08));
+ al=mix(al,al*vec3(1.02,.80,.75),clamp(R,-.4,1.));
+ if(q.y>1.55&&p.z>.045){
+  float up=q.y>1.5797?.0075-.0022*exp(-q.x*q.x*9e4)-.09*q.x:.0098-.16*q.x, lip=(1.-smoothstep(up-.0016,up+.0008,abs(q.y-1.5797)))*(1.-smoothstep(.019,.0235,q.x))*step(.07,p.z);
+  al=mix(al,vec3(.60,.25,.22),.75*lip);
+  float ml=mouthL(q), el=lidL(q), px=mz*.6; al*=mix(.35,1.,smoothstep(.0004,.0016+px,ml)); al*=mix(.22,1.,smoothstep(.0003,.0015+px,el));
+  float bx=clamp((q.x-.012)/.036,0.,1.), by=1.6625+.0055*sin(bx*2.4)-.002*bx, bw=mix(.0062,.0026,bx), br=(1.-smoothstep(bw*.15,bw*1.1,abs(q.y-by)))*smoothstep(.0,.12,bx)*(1.-smoothstep(.86,1.,bx));
+  float hair=mix(.85,.80+.20*smoothstep(-.6,.6,snoise(vec3(q.x*700.-q.y*260.,q.y*300.+q.x*160.,3.)).x),1.-smoothstep(.0008,.003,mz));
+  al=mix(al,vec3(.20,.12,.085),.8*br*hair); }
+ return al; }
 vec3 shade(vec3 p,vec3 rd,out float fr){
- vec3 n=nrm(p), V=-rd;
- float h1=sdD(p+n*.012), h2=sdD(p+n*.035), h3=sdD(p+n*.09);
- float ao=clamp(1.-(.012-h1)*13.-(.035-h2)*6.5-(.09-h3)*2.2,.3,1.);
- vec3 L1=normalize(vec3(.5,.75,.65)), L2=normalize(vec3(-.7,.15,.45));
- float sh=mix(.5,1.,shadow(p+n*.02,L1)), r=length(p.xz);
+ vec3 n=nrm(p), V=-rd; float mz=gz*pxa;                            // mz: the size of a pixel on the skin
+ float fine=1.-smoothstep(.0010,.0030,mz);
+ if(fine>.01&&fmode>.5&&fmode<1.5){ vec3 g=snoise(p*260.).yzw+.7*snoise(p*560.).yzw; n=normalize(n-.009*fine*(g-n*dot(g,n))); }      // fine relief, only from near
+ float h1=sdD(p+n*.012), h2=sdD(p+n*.035), h3=sdD(p+n*.09), thin=1.-clamp(-sdD(p-n*.017)/.017,0.,1.);
+ float ao=clamp(1.-(.012-h1)*18.-(.035-h2)*8.5-(.09-h3)*2.4,.16,1.);
+ vec3 L1=normalize(vec3(.62,.72,.44)), L2=normalize(vec3(-.7,.15,.45));
+ float sh=mix(.35,1.,shadow(p+n*.034,L1)), r=length(p.xz);
  float ax=vx*max(dot(n,vec3(-p.x,0.,-p.z)/max(r,1e-3))*.8+.2,0.)*exp(-r*11.)*(1.-smoothstep(-.12,.08,p.y));     // the light of the vortex on the inner side of the legs
+ float top=vx*(max(n.y,0.)*.75+.25)*exp(-r*r*70.)*smoothstep(.6,.86,p.y)+vx*.4*max(n.y,0.)*exp(-r*7.)*smoothstep(.42,.6,p.y);      // and from above, on the crown and the shoulders
  float nl=dot(n,L1), w1=max((nl+.2)/1.2,0.)*sh, w2=max((dot(n,L2)+.3)/1.3,0.);
  float nv=clamp(dot(n,V),0.,1.); fr=pow(1.-nv,3.);
  vec3 H=normalize(L1+V); float nh=max(dot(n,H),0.), sp=pow(nh,40.)*sh, sq=pow(nh,9.)*sh;
- float cool=pow(1.-nv,4.)*max(-n.x*.7+.3,0.);                    // the blue light of the layers around, on the shaded side
- float core=exp(-abs(p.x)*20.)*smoothstep(-.1,.1,p.y);           // and a breath of the vortex's light from within
+ float oc=clamp(sdD(p+normalize(reflect(rd,n)+n*.35)*.06)/.024,0.,1.);      // the rim is lit only where nothing stands right behind it
+ oc=.3+.7*oc; fr*=oc; vec3 F=fields(p,n), C=chakras(p,n), env=F*(.6+.4*n.y)+hilC*(.55+.45*abs(n.x)); float side=pow(1.-nv,1.6)*oc;
  vec3 c;
  if(fmode<.5){ vec3 al=vec3(1.,.72,.28), r=reflect(rd,n);        // gold: a metal mirrors what is around it, a warm sky above a dark floor with a bright horizon
-  float hy=r.y+.3*r.x; vec3 env=mix(vec3(.17,.06,.01),vec3(1.,.76,.34),smoothstep(-.55,.85,hy))+vec3(1.,.88,.55)*(.55*exp(-26.*(hy-.3)*(hy-.3))+.35*smoothstep(.8,1.05,hy));
-  c=al*(.06+.62*w1)*ao+env*(.36+.5*fr)*(.3+.7*ao)*(.55+.45*sh)+vec3(1.,.86,.6)*ax*.8+al*vec3(.45,.55,1.)*.22*w2*ao+vec3(1.,.88,.55)*(sp*.8+sq*.12)*ao+vec3(1.,.82,.45)*fr*.6+vec3(.3,.6,1.)*cool*.18; }
- else if(fmode<1.5){ vec3 al=vec3(.88,.63,.5);
-  float sss=smoothstep(-.35,.1,nl)*(1.-smoothstep(.1,.6,nl));   // light that went into the skin and comes out red at the edge of the shade
-  c=al*(.09+1.02*w1)*ao+al*vec3(.42,.5,.95)*.11*(.4+.6*ao)+vec3(1.,.86,.6)*ax*.9+vec3(.8,.22,.12)*sss*.2*ao+al*vec3(.5,.62,1.)*.2*w2*ao+vec3(1.)*(sp*.12+sq*.05)*ao+vec3(1.,.84,.58)*fr*.42+vec3(.35,.65,1.)*cool*.2+vec3(1.,.8,.5)*core*.07; }
- else return vec3(1.,.86,.5)*(.05+1.15*fr)+vec3(1.,.8,.45)*sp*.3;
+  float hy=r.y+.3*r.x; vec3 e=mix(vec3(.17,.06,.01),vec3(1.,.76,.34),smoothstep(-.55,.85,hy))+vec3(1.,.88,.55)*(.55*exp(-26.*(hy-.3)*(hy-.3))+.35*smoothstep(.8,1.05,hy));
+  c=al*(.06+.62*w1)*ao+e*(.36+.5*fr)*(.3+.7*ao)*(.55+.45*sh)+vec3(1.,.86,.6)*(ax*.8+top*.5)+al*vec3(.45,.55,1.)*.22*w2*ao+vec3(1.,.88,.55)*(sp*.8+sq*.12)*ao+vec3(1.,.82,.45)*fr*.35
+   +(al*.35+.25)*fields(p,r)*(.30+.6*fr)*ao+hilC*side*.35*ao+C*.35; }
+ else if(fmode<1.5){ vec3 al=skin(p,n,mz);
+  vec3 wr=vec3(.46,.20,.12), df=max((nl+wr)/(1.+wr),0.)*mix(vec3(sh),pow(vec3(sh),vec3(.78,1.05,1.12)),.8);      // light spreads inside the skin, the red the farthest: the edge of the shade is warm
+  float back=max(dot(-V,L1)*.5+.5,0.)*thin;                      // thin parts, like the ears and the fingers, let the light through
+  float gl=pow(nh,12.)*.13+pow(nh,60.)*.2*(.7+.5*fine);
+  al=mix(al,al*(.35+C*.9),min(.75,max(C.r,max(C.g,C.b))*.95));
+  c=al*df*1.0*mix(.55+.45*ao,1.,.25)
+   +al*(vec3(.055,.055,.08)+.075*max(dot(n,V),0.)*vec3(.95,.97,1.05)+.17*w2*vec3(.55,.70,1.15))*ao
+   +(al*.75+.12)*env*(.055+.50*side)*(.25+.75*ao)                // the light of the fields all around
+   +(al*.55+.06)*C*.42                             // the chakras shine through the skin
+   +vec3(1.,.88,.66)*(ax*.9+top*.55)*(al*.6+.4)
+   +vec3(.95,.24,.12)*back*.5+(gl*sh+.04*w2*pow(nv,3.))*vec3(1.,.96,.9)*ao
+   +(F*.55+hilC*.6+.10)*fr*.55*(.4+.6*ao)
+   +selC*(al*.5+.2)*(.10+.75*side); }
+ else return vec3(1.,.86,.5)*(.05+.85*fr)+(F*.7+hilC*.4)*(.05+.9*fr)+C*.5+selC*fr*.6+vec3(1.,.8,.45)*sp*.3;
  if(dk.x+dk.y+dk.z>.003) c=grime(c,p,w1,fr);
  if(ctn>.5){ vec3 q=p+vec3(0.,.88,0.); float e=1.; for(int i=0;i<3;i++) if(ct[i].w>0.) e=min(e,abs(length((q-ct[i].xyz)*vec3(1.,1.,.4))-ct[i].w)); float dp=max(-bodyC(q),0.);      // a missing part: a dark hollow with a glowing edge
   c=mix(c+vec3(1.,.66,.3)*exp(-e*110.)*.5,mix(vec3(1.,.70,.34),vec3(.045,.033,.11)*(.5+1.1*w1)+vec3(.36,.27,.8)*fr*.5,1.-exp(-dp*75.)),1.-smoothstep(.002,.006,e)); }
- return c*mix(1.,1.45*dot(c,vec3(.3,.55,.15)),.42)*1.12; }          // a photographic curve: deeper shade, clear lights
+ return c*mix(1.,1.45*dot(c,vec3(.3,.55,.15)),.42)*1.16; }          // a photographic curve: deeper shade, clear lights
 vec4 th4(vec4 x){ vec4 e=exp(2.*clamp(x,-9.,9.)); return (e-1.)/(e+1.); }
 float comb(float y){ return floor(y)*.14+min(fract(y),.14); }      // the integral of the thin horizontal lines of body 5
 vec3 shoulder(vec3 c){ float m=max(max(c.r,c.g),max(c.b,1e-4)); return m<.65?c:c*((.65+.35*(1.-exp(-(m-.65)/.35)))/m); }   // soft roll-off of the highlights, the hue stays
@@ -1322,7 +1446,7 @@ void main(){
    float w=dt*dens*bright*1.5, od=dot(g,vec3(.3,.45,.25))*w*.45*(1.-glow), st=exp(-od);
    acc+=tr*g*w*(od>1e-4?(1.-st)/od:1.); tr*=st;
   } else { s0=-1.; }
-  if(s<.0012&&figOn>.003){ t+=sdD(p); p=ro+rd*t; t+=sdD(p); p=ro+rd*t; float fr; hc=shade(p,rd,fr); ha=(fmode>1.5?fig*(.18+.75*fr):fig*mix(1.,.10+.9*min(1.,fr*1.5),xr))*figOn; hc+=vec3(1.,.86,.66)*fr*xr*.5; break; }      // xr: the body turns to glass, to show what is inside it
+  if(s<.0012&&figOn>.003){ t+=sdD(p); p=ro+rd*t; t+=sdD(p); p=ro+rd*t; float fr; gz=t; hc=shade(p,rd,fr); ha=(fmode>1.5?fig*(.18+.75*fr):fig*mix(1.,.10+.9*min(1.,fr*1.5),xr))*figOn; hc+=vec3(1.,.86,.66)*fr*xr*.5; break; }      // xr: the body turns to glass, to show what is inside it
   dt=clamp(abs(s)*.55,.005,big); t+=dt;
  }
  gl_FragColor=vec4(dither(mix(1.-exp(-1.3*acc),acc*.667,glow)*(1.-.92*ha)+shoulder(hc*fg)*ha,231.),ha+(1.-ha)*(1.-tr));
@@ -1330,9 +1454,10 @@ void main(){
 const B = new T.Vector3(.95, 1.32, .66);
 const auraOn = Array(6).fill(1), auraV = auraOn.slice(), auraU = auraOn.slice();      // the strength of each body of light, and the same on its way there
 const vm = new T.ShaderMaterial({
-  uniforms:{B:{value:B}, off:{value:new T.Vector3()}, brf:{value:0}, time:UN.tm, cutc:UN.cutc, qd:UN.qd, pxa:{value:.001}, vx:{value:1}, glow:UN.glow, bright:{value:1}, fg:{value:1}, fig:{value:.97}, dk:{value:new T.Vector4(0, 0, 0, 9)}, ct:{value:[0,1,2].map(() => new T.Vector4())}, ctn:{value:0}, xr:{value:0}, dens:{value:1.15}, fmode:{value:1}, figOn:{value:1},
+  uniforms:{B:{value:B}, off:{value:new T.Vector3()}, brf:{value:0}, time:UN.tm, cutc:UN.cutc, qd:UN.qd, pxa:{value:.001}, vx:{value:1}, glow:UN.glow, bright:{value:1}, fg:{value:1}, fig:{value:.97}, dk:{value:new T.Vector4(0, 0, 0, 9)}, ct:{value:[0,1,2].map(() => new T.Vector4())}, ctn:{value:0}, xr:{value:0}, ftm:UN.ft, chk:{value:1}, hilC:{value:new T.Vector3()}, selC:{value:new T.Vector3()}, ck:{value:CHAKRAS.map(c => { const k = deep(c[1], 1.25); return new T.Vector4(k.r, k.g, k.b, c[2]); })}, dens:{value:1.15}, fmode:{value:1}, figOn:{value:1},
     on:{value:auraU}, cl:{value:AURA.slice(0,6).map(a=>tint(a.col, 1.7).value)}, of:{value:AURA.slice(0,6).map(a=>a.off)}},
   vertexShader:VVS, fragmentShader:VFS, depthTest:false, side:T.BackSide, ...OVER});
+const SELC = new T.Vector3();
 const vol = new T.Mesh(new T.BoxGeometry(B.x*2, B.y*2, B.z*2), vm);
 vol.renderOrder = 10; vol.frustumCulled = false; scene.add(vol);
 
@@ -1368,10 +1493,10 @@ function beamMat(col, o={}){
 }
 function lineMat(col, o={}){
   return new T.ShaderMaterial({
-    uniforms:{col:{value:new T.Color(col)}, op:{value:o.op??.8}, vis:o.vis??{value:1}, time:UN.ft, sp:{value:o.sp??2}, fq:{value:o.fq??30}, base:{value:o.base??.35}, sh:{value:o.sh??6}, fade:{value:o.fade??0}},
+    uniforms:{col:{value:new T.Color(col)}, op:{value:o.op??.8}, vis:o.vis??{value:1}, time:o.own?UN.lt:UN.ft, fl:o.own?UN.fl:{value:1}, sp:{value:o.sp??2}, fq:{value:o.fq??30}, base:{value:o.base??.35}, sh:{value:o.sh??6}, fade:{value:o.fade??0}},
     vertexShader:`attribute float s; varying float vs; void main(){ vs=s; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-    fragmentShader:`uniform vec3 col; uniform float op,vis,time,sp,fq,base,sh,fade; varying float vs; ${TONE}
-     void main(){ float f=base+(1.-base)*pow(.5005+.4995*sin(vs*fq-time*sp),sh); gl_FragColor=light(op*vis*f*mix(1.,1.-vs,fade)*col,64.); }`,
+    fragmentShader:`uniform vec3 col; uniform float op,vis,time,sp,fq,base,sh,fade,fl; varying float vs; ${TONE}
+     void main(){ float f=base+(1.-base)*mix(.3,pow(.5005+.4995*sin(vs*fq-time*sp),sh),fl); gl_FragColor=light(op*vis*f*mix(1.,1.-vs,fade)*col,64.); }`,
     depthTest:o.depthTest??true, ...SCREEN});
 }
 /* polylines: array of arrays of [x,y,z]; s runs 0..1 along each line */
@@ -1390,13 +1515,13 @@ function riser(pts, o){
   const g = new T.BufferGeometry();
   g.setAttribute('position', new T.BufferAttribute(P,3)); g.setAttribute('seed', new T.BufferAttribute(Sd,1));
   const m = new T.ShaderMaterial({
-    uniforms:{time:UN.ft, h:{value:o.h}, sp:{value:o.sp??.6}, sz:{value:o.sz}, ws:{value:1}, pr:UN.pr, ps:UN.ps, c1:{value:new T.Color(o.c1)}, c2:{value:new T.Color(o.c2)}, op:{value:o.op??1}, vis:o.vis??{value:1}, wvy:NOWAVE, jit:{value:o.jit??.02}},
+    uniforms:{time:o.own?UN.lt:UN.ft, fl:o.own?UN.fl:{value:1}, h:{value:o.h}, sp:{value:o.sp??.6}, sz:{value:o.sz}, ws:{value:1}, pr:UN.pr, ps:UN.ps, c1:{value:new T.Color(o.c1)}, c2:{value:new T.Color(o.c2)}, op:{value:o.op??1}, vis:o.vis??{value:1}, wvy:NOWAVE, jit:{value:o.jit??.02}},
     vertexShader:`attribute float seed; uniform float time,h,sp,sz,ws,pr,ps,jit,wvy; varying float vu; varying float vd; varying float vb; ${PSIZE}${SIMPLEX}
      void main(){ float u=fract(time*sp*(.6+.8*seed)+seed*13.7); vu=u; vec3 p=position+vec3(0.,u*h,0.);
       if(jit>0.) p+=(vec3(sin(time*2.3+seed*50.),0.,cos(time*1.9+seed*31.))+.3*cross(snoise(position*3.+vec3(0.,-time*.7,seed*2.)).yzw,vec3(0.,1.,0.)))*jit*u;    // carried along by a swirling flow
       vec4 mv=modelViewMatrix*vec4(p,1.); gl_PointSize=psize(.3*sz*ws*(1.-u*.55)*ps/-mv.z,pr,64.,vd,vb); vd*=1.-smoothstep(wvy-.2,wvy+.2,p.y); gl_Position=projectionMatrix*mv; }`,      // wvy: in the repair of a form of damage, clean above this height
-    fragmentShader:`uniform vec3 c1,c2; uniform float op,vis; varying float vu; varying float vd; varying float vb; ${TONE}${BOKEH}
-     void main(){ float a=bokeh(vb)*vd*op*vis*(1.-vu)*smoothstep(0.,.08,vu); vec3 c=mix(c1,c2,vu); gl_FragColor=${o.normal ? 'vec4(dither(c,66.),a)' : 'light(c*a,66.)'}; }`,
+    fragmentShader:`uniform vec3 c1,c2; uniform float op,vis,fl; varying float vu; varying float vd; varying float vb; ${TONE}${BOKEH}
+     void main(){ float a=bokeh(vb)*vd*op*vis*fl*(1.-vu)*smoothstep(0.,.08,vu); vec3 c=mix(c1,c2,vu); gl_FragColor=${o.normal ? 'vec4(dither(c,66.),a)' : 'light(c*a,66.)'}; }`,
     transparent:true, depthWrite:false, ...(o.normal ? {blending:T.NormalBlending} : SCREEN)});
   const pt = new T.Points(g, m); pt.frustumCulled = false; pt.renderOrder = o.ro ?? 16; return pt;
 }
@@ -1559,30 +1684,47 @@ const MER = [
 const merLines = [];
 for(const sgn of [1,-1]) for(const path of MER){
   const curve = new T.CatmullRomCurve3(path.map(p => new T.Vector3(p[0]*sgn, p[1]-.88, p[2])));
-  merLines.push(curve.getPoints(90).map(v => [v.x, v.y, v.z]));
+  let L = curve.getPoints(90);      // the same way over the body, laid on the skin (on the hand it goes along the fingers as it is)
+  for(let k=0;k<2;k++) L = L.map((v, i) => { const w = T.MathUtils.smoothstep(Math.abs(v.x)>.24 ? v.y+.88 : 1, .80, .88); if(w<=0) return v; const u = i && i<L.length-1 ? v.clone().multiplyScalar(2).add(L[i-1]).add(L[i+1]).multiplyScalar(.25) : v, s = onSkin(u.x, u.y, u.z); return v.clone().lerp(s.p.addScaledVector(s.n, .0035), w); });
+  merLines.push(L.map(v => [v.x, v.y, v.z]));
 }
-const merMat = lineMat('#8ff0ff', {op:.5, fq:26, sp:2.2, base:.25, sh:5, depthTest:false, vis:VIS.mer});
+const merMat = lineMat('#8ff0ff', {op:.5, fq:26, sp:2.2, base:.25, sh:5, depthTest:false, vis:VIS.mer, own:true});
 const meridians = segs(polyGeo(merLines), merMat, 22); scene.add(meridians);
+// grains of light that run along the channels in waves
+const MPN = merLines.length*421, merPts = (() => {
+  const L = []; merLines.forEach((l, j) => { const c = new T.CatmullRomCurve3(l.map(v => V3(...v))), n = MPN/merLines.length - 1, len = c.getLength(); c.getSpacedPoints(n).forEach((v, i) => L.push([v.x, v.y, v.z, i/n*len, j*.37 + (j%2)*.21, Math.random()])); });
+  for(let i=L.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [L[i], L[j]] = [L[j], L[i]]; }      // in a mixed order: any part of them covers all the channels
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(L.flatMap(p => p.slice(0, 3)), 3)); g.setAttribute('q', new T.Float32BufferAttribute(L.flatMap(p => p.slice(3)), 3));
+  const m = new T.ShaderMaterial({uniforms:{time:UN.lt, fl:UN.fl, op:{value:1}, vis:VIS.mer, pr:UN.pr, ps:UN.ps}, vertexShader:`attribute vec3 q; uniform float time,pr,ps; varying float va; varying float vb; ${PSIZE}
+   void main(){ float f=fract(time*.42-q.x*2.6+q.y), h=exp(-pow((f-.5)*5.,2.)); vec3 p=position+normalize(vec3(position.x*.4,0.,position.z)+1e-4)*.006*(q.z-.3); vec4 mv=modelViewMatrix*vec4(p,1.); float dim;
+    gl_PointSize=psize((.0032+.0036*h*q.z)*ps/-mv.z,pr,14.,dim,vb); va=(.06+.85*h*(.3+.7*q.z))*dim*(1.-smoothstep(.60,.65,position.y)*smoothstep(-.03,.03,position.z)); gl_Position=projectionMatrix*mv; }`,      // not on the face
+   fragmentShader:`uniform float vis,fl,op; varying float va; varying float vb; ${TONE}${BOKEH} void main(){ gl_FragColor=light(mix(vec3(.35,.85,1.),vec3(.85,1.,1.),va*.4)*bokeh(vb)*va*vis*fl*op,82.); }`, depthTest:false, ...SCREEN});
+  const pt = new T.Points(g, m); pt.renderOrder = 22; pt.frustumCulled = false; meridians.add(pt); return pt; })();
 
 /* =====================================================================
    FOUNTAIN + SPOKES on the golden egg
    ===================================================================== */
-const FN = 900, fa = new Float32Array(FN*3);
-for(let i=0;i<FN;i++){ fa[i*3]=Math.random()*Math.PI*2; fa[i*3+1]=Math.random(); fa[i*3+2]=.05+Math.random()*.05; }
-const fg = new T.BufferGeometry(); fg.setAttribute('position', new T.Float32BufferAttribute(fa,3));
-const fm = new T.ShaderMaterial({uniforms:{time:UN.ft, a:{value:.9}, b:{value:.9*EGGY}, cutc:UN.cutc, hi:{value:1}, pr:UN.pr, ps:UN.ps},
- vertexShader:`uniform float time,a,b,cutc,pr,ps; varying float va; varying float vb; ${PSIZE}${SIMPLEX}
- void main(){ float ph=position.x, u=fract(position.y+time*position.z), fc=1.; vec3 p;
+const FL = 34, FN = 1100*FL, fa = new Float32Array(FN*3), fk = new Float32Array(FN);      // 1,100 comets, each a string of FL points: k runs from its head to its tail
+for(let c=0;c<FN/FL;c++){ const a = Math.random()*Math.PI*2, u = Math.random(), v = .05+Math.random()*.05; for(let k=0;k<FL;k++){ const i = c*FL+k; fa[i*3] = a; fa[i*3+1] = u; fa[i*3+2] = v; fk[i] = k/FL; } }
+const fg = new T.BufferGeometry(); fg.setAttribute('position', new T.Float32BufferAttribute(fa,3)); fg.setAttribute('k', new T.Float32BufferAttribute(fk,1));
+const fm = new T.ShaderMaterial({uniforms:{time:UN.lt, a:{value:.9}, b:{value:.9*EGGY}, cutc:UN.cutc, hi:{value:1}, pr:UN.pr, ps:UN.ps},
+ vertexShader:`attribute float k; uniform float time,a,b,cutc,pr,ps; varying float va; varying float vb; ${PSIZE}${SIMPLEX}
+ void main(){ float ph=position.x, u=fract(position.y+time*position.z-k*.052), fc=1., ax=0.; vec3 p;
   if(u<.78){ float th=u/.78*3.14159; float y=cos(th), s=sin(th); vec3 n=vec3(s*cos(ph),y,s*sin(ph)); float k=1.+${EGG.toFixed(3)}*y; p=vec3(n.x*a*k,y*b,n.z*a*k);
    p+=.012*s*cross(n,snoise(n*2.4+vec3(0.,time*.1,0.)).yzw);                       // a light swirl on the way down the egg
    fc=dot(n,normalize(cameraPosition-(modelMatrix*vec4(p,1.)).xyz)); va=s*.6+.4; }
-  else { float v=(u-.78)/.22; p=vec3(cos(ph)*.03,mix(-b,b,v),sin(ph)*.03); va=.5; }
-  vec4 mv=modelViewMatrix*vec4(p,1.); float dim; gl_PointSize=psize(.031*ps/-mv.z,pr,40.,dim,vb);
+  else { float v=(u-.78)/.22; p=vec3(cos(ph)*.03,mix(-b,b,v),sin(ph)*.03); va=.5; ax=1.; }
+  vec4 mv=modelViewMatrix*vec4(p,1.); float dim; if(ax>.5){ if(k>.001||fract(ph*7.31)>.818){ gl_PointSize=1.; gl_Position=vec4(2.,2.,2.,1.); va=vb=0.; return; } gl_PointSize=psize(.031*ps/-mv.z,pr,40.,dim,vb); }      // on the axis only the heads, as few as they were: the 12 tubes of the vortex stay clear
+  else { gl_PointSize=psize(mix(.0150,.0050,sqrt(k))*ps/-mv.z,pr,18.,dim,vb); va*=.95*pow(1.-k,1.3); }
   va*=dim*mix(.45,1.,smoothstep(-.5,.4,fc));                                       // the far side of the egg is dimmer
   gl_Position=p.x>cutc*a&&p.z>cutc*a?vec4(2.,2.,2.,1.):projectionMatrix*mv; }`,
  fragmentShader:`uniform float hi; varying float va; varying float vb; ${TONE}${BOKEH} void main(){ gl_FragColor=light(vec3(1.,.84,.42)*bokeh(vb)*va*1.15*hi,96.); }`,
  ...SCREEN});
 const fountain = new T.Points(fg, fm); fountain.renderOrder = 5; fountain.frustumCulled = false; scene.add(fountain);
+// how many points of the golden egg and of the meridians are drawn: all of them on a computer, fewer on a phone, and half of those on a device that adapt() finds slow (lean)
+let lean = false, leanN = 0;
+function flowPart(){ const k = (TOUCHPTR ? [.6, .8, 1][S.q] : 1)*(lean ? .5 : 1);
+  fg.setDrawRange(0, Math.round(FN/FL*k)*FL); merPts.geometry.setDrawRange(0, Math.round(MPN*k)); }
 const sp = [], spc = [];
 for(let i=0;i<520;i++){
   const z = Math.random()*2-1, an = Math.random()*Math.PI*2, rr = Math.sqrt(1-z*z);
@@ -1689,14 +1831,14 @@ const CY = 1.0, CR = .13;
 let crownFlame = null;
 const CFX = {t:-1};   // crown sequence: fibres light one by one, then the name flares
 const fibMat = new T.ShaderMaterial({
-  uniforms:{col:{value:new T.Color('#8fd8ff')}, op:{value:.55}, vis:VIS.crowns, time:UN.ft, sp:{value:2.6}, fq:{value:34}, base:{value:.22}, sh:{value:7}, lit:{value:-1}, boost:{value:0}, lean:{value:new T.Vector2()}, cd:{value:new T.Vector3()}},      // lean: with the upper crown (aside, angle); cd: torn fibres, dim near the upper crown, dim near the lower one
+  uniforms:{col:{value:new T.Color('#8fd8ff')}, op:{value:.55}, vis:VIS.crowns, time:UN.lt, fl:UN.fl, hot:{value:new T.Color('#e6faff')}, sp:{value:2.6}, fq:{value:34}, base:{value:.22}, sh:{value:7}, lit:{value:-1}, boost:{value:0}, lean:{value:new T.Vector2()}, cd:{value:new T.Vector3()}},      // lean: with the upper crown (aside, angle); cd: torn fibres, dim near the upper crown, dim near the lower one
   vertexShader:`attribute float s; attribute float fid; uniform vec2 lean; varying float vs; varying float vf; void main(){ vs=s; vf=fid; vec3 p=position; float w=1.-smoothstep(.02,.2,s);
     if(w>0.&&abs(lean.x)+abs(lean.y)>.0005){ float a=lean.y*w, c=cos(a), n=sin(a), y=p.y-1.; p.xy=vec2(p.x*c-y*n+lean.x*w,1.+p.x*n+y*c); }
     gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.); }`,
-  fragmentShader:`uniform vec3 col,cd; uniform float op,vis,time,sp,fq,base,sh,lit,boost; varying float vs; varying float vf; ${TONE}
-   void main(){ float f=base+(1.-base)*pow(.5005+.4995*sin(vs*fq-time*sp),sh);
+  fragmentShader:`uniform vec3 col,hot,cd; uniform float op,vis,time,sp,fq,base,sh,lit,boost,fl; varying float vs; varying float vf; ${TONE}
+   void main(){ float f=base+(1.-base)*mix(.3,pow(.5005+.4995*sin(vs*fq-time*sp),sh),fl);
     float on=smoothstep(vs-.12,vs,lit-vf)*boost;
-    gl_FragColor=light(mix(col,vec3(.9,.98,1.),on*.7)*op*vis*(f+on*1.8)*(1.-cd.x*step(mod(floor(vf+.5)*5.,12.),6.5)*(1.-smoothstep(.10,.17,vs)))*(1.-cd.y*(1.-smoothstep(.02,.4,vs)))*(1.-cd.z*smoothstep(.6,.97,vs)),65.); }`, ...SCREEN});
+    gl_FragColor=light(mix(col,hot,on*.7)*op*vis*(f+on*1.8)*(1.-cd.x*step(mod(floor(vf+.5)*5.,12.),6.5)*(1.-smoothstep(.10,.17,vs)))*(1.-cd.y*(1.-smoothstep(.02,.4,vs)))*(1.-cd.z*smoothstep(.6,.97,vs)),65.); }`, ...SCREEN});
 const crowns = new T.Group(); scene.add(crowns);
 const torus = new T.TorusGeometry(CR, .0065, 10, 120);
 const crownRingMat = glowMat('#9fe8ff', {rim:1.2, fill:.35, op:.9, vis:VIS.crowns});
@@ -1730,9 +1872,16 @@ for(const up of [1, 0]){ const m = new T.Mesh(torus, up ? crownRingMat : crownLo
   const fl = [], fl2 = [];
   for(let i=0;i<320;i++){ const a = Math.random()*Math.PI*2, r = CR*(.95+Math.random()*.15); fl.push([Math.cos(a)*r, 0, Math.sin(a)*r]); }
   for(let i=0;i<120;i++){ const a = Math.random()*Math.PI*2, r = CR*(.95+Math.random()*.15); fl2.push([Math.cos(a)*r, -CY, Math.sin(a)*r]); }
-  crownFlame = riser(fl, {h:.13, sp:.7, sz:.022, c1:'#e8fbff', c2:'#1e7bff', jit:.025, vis:VIS.crowns}); crownTop.add(crownFlame);
-  crowns.add(riser(fl2, {h:-.06, sp:.5, sz:.016, c1:'#d8f6ff', c2:'#2a6bff', op:.7, vis:VIS.crownLow}));
+  crownFlame = riser(fl, {h:.13, sp:.7, sz:.022, c1:'#e8fbff', c2:'#1e7bff', jit:.025, vis:VIS.crowns, own:true}); crownTop.add(crownFlame);
+  crowns.add(riser(fl2, {h:-.06, sp:.5, sz:.016, c1:'#d8f6ff', c2:'#2a6bff', op:.7, vis:VIS.crownLow, own:true}));
 }
+// the crowns in two colours: blue-turquoise, and gold (S.gold). The letters of the name stay in blue fire
+const CRG = [];      // [colour, blue, gold]
+const crTint = (c, gold) => { CRG.push([c, c.clone(), new T.Color(gold)]); };
+crTint(fibMat.uniforms.col.value, '#ffae1a'); crTint(fibMat.uniforms.hot.value, '#fff4d2');
+for(const m of [crownRingMat, crownLowMat]) crTint(m.uniforms.col.value, '#ff9a08');
+crowns.traverse(o => { const u = o.material && o.material.uniforms; if(!u || o.material===fibMat || o.material===crownRingMat || o.material===crownLowMat) return; if(u.c1){ crTint(u.c1.value, '#ffd873'); crTint(u.c2.value, '#ff7d0a'); } else crTint(u.col.value, '#ffb52a'); });
+function setGold(k){ for(const [c, a, b] of CRG) c.copy(a).lerp(b, k); }
 const crownLetters = new T.Group(); crownTop.add(crownLetters);
 function setCrownName(name){
   while(crownLetters.children.length){ const s = crownLetters.children.pop(); s.material.map.dispose(); s.material.dispose(); }
@@ -1989,7 +2138,6 @@ const dmgI = (id, y) => (dmgV[id] || 0)*(1 - healed(y));
 const dmgT = id => DM.prog < 1 ? dmgV[id] || 0 : 0;       // a form that every point of which is healed at its own height, in the shaders (WVY)
 const dmgW = id => (dmgV[id] || 0)*(1 - sstep(.3, .92, DM.prog));      // a form that is repaired as one piece (the vortex, a figure that comes nearer)
 /* ---- the tools the forms are made of ---- */
-const V3 = (x, y, z) => new T.Vector3(x, y, z), YUP = V3(0, 1, 0);
 const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed>>>15, 1 | seed); t = t + Math.imul(t ^ t>>>7, 61 | t) ^ t; return ((t ^ t>>>14)>>>0)/4294967296; };
 // what is tall is cleaned point by point, as the wave of light comes down to it: put(d, o, BYWAVE)
 const BYWAVE = 'wave', STILL = `uniform float wvy; float still(float y){ return 1.-smoothstep(wvy-.2,wvy+.2,y); }`;
@@ -2045,11 +2193,10 @@ function smoke(c, r, o={}){
 }
 // the figure as a mesh: off = how far outside (or inside) the skin; one geometry for every size and place
 const bodyGeos = {};
-const bodyT = (x, y, z) => jSmin(bodyCJ(x, y, z), jCap(Math.abs(x), y, z, [.03, 1.49, -.035], [.16, 1.425, -.015], .034), .04);      // with the slope from the neck to the shoulder, which the fine figure has
-const bodyGeo = (off = 0, h = .032) => bodyGeos[off+':'+h] || (bodyGeos[off+':'+h] = envelope(h, off, bodyT));
+const bodyGeo = (off = 0, h = .032) => bodyGeos[off+':'+h] || (bodyGeos[off+':'+h] = envelope(h, off, skinJ));
 const mesh = (geo, mat, ro = 44) => { const m = new T.Mesh(geo, mat); m.renderOrder = ro; m.frustumCulled = false; return m; };
 // a silhouette: s = its size next to the figure; o.lean, o.turn: tilt and heading
-function fig(s, p, mat, o={}){ const g = new T.Group(); g.add(mesh(bodyGeo(o.off ?? 0, o.h ?? (s > .5 ? .032 : .044)), mat, o.ro ?? 44)); if(o.rim) g.add(mesh(bodyGeo(o.off ?? 0, o.h ?? (s > .5 ? .032 : .044)), o.rim, (o.ro ?? 44) + .1));
+function fig(s, p, mat, o={}){ const g = new T.Group(); g.add(mesh(bodyGeo(o.off ?? 0, o.h ?? (s > .5 ? .032 : .036)), mat, o.ro ?? 44)); if(o.rim) g.add(mesh(bodyGeo(o.off ?? 0, o.h ?? (s > .5 ? .032 : .036)), o.rim, (o.ro ?? 44) + .1));
   g.scale.setScalar(s); g.position.set(...p); g.rotation.set(o.tilt ?? 0, o.turn ?? 0, o.lean ?? 0); return g; }
 const tube = (pts, r, mat, ro = 44, n = 48, rs = 9, taper) => { const c = new T.CatmullRomCurve3(pts.map(p => p.isVector3 ? p : V3(...p))), g = new T.TubeGeometry(c, n, r, rs, false);
   if(taper){ const P = g.attributes.position; for(let i=0;i<=n;i++){ const k = taper(i/n), q = c.getPointAt(i/n); for(let j=0;j<=rs;j++){ const m = i*(rs+1)+j; P.setXYZ(m, q.x+(P.getX(m)-q.x)*k, q.y+(P.getY(m)-q.y)*k, q.z+(P.getZ(m)-q.z)*k); } } }
@@ -2057,7 +2204,7 @@ const tube = (pts, r, mat, ro = 44, n = 48, rs = 9, taper) => { const c = new T.
 // a point on the egg of the first field (a: its radius) and the direction out of it
 function onEgg(a, th, y){ const q = Math.sqrt(Math.max(0, 1 - y*y)), k = 1 + EGG*y, p = V3(Math.sin(th)*q*a*k, y*a*EGGY, Math.cos(th)*q*a*k); return {p, n:V3(p.x/(a*a), p.y/(a*a*EGGY*EGGY), p.z/(a*a)).normalize()}; }
 // the nearest point of the skin and the direction out of it
-function onSkin(x, y, z){ const f = (a, b, c) => bodyCJ(a, b+.88, c), e = .004; let n; for(let i=0;i<6;i++){ n = V3(f(x+e,y,z)-f(x-e,y,z), f(x,y+e,z)-f(x,y-e,z), f(x,y,z+e)-f(x,y,z-e)).normalize(); const d = f(x,y,z); x -= n.x*d; y -= n.y*d; z -= n.z*d; } return {p:V3(x,y,z), n}; }
+function onSkin(x, y, z){ const f = (a, b, c) => skinJ(a, b+.88, c), e = .004; let n; for(let i=0;i<7;i++){ n = V3(f(x+e,y,z)-f(x-e,y,z), f(x,y+e,z)-f(x,y-e,z), f(x,y,z+e)-f(x,y,z-e)).normalize(); const d = f(x,y,z); if(Math.abs(d)<1e-4) break; x -= n.x*d; y -= n.y*d; z -= n.z*d; } return {p:V3(x,y,z), n}; }
 // tangents of a surface: t1 along dir as far as it can be, t2 across it
 function frameOf(n, dir = YUP){ let t1 = dir.clone().addScaledVector(n, -dir.dot(n)); if(t1.lengthSq() < 1e-4) t1 = V3(1,0,0).addScaledVector(n, -n.x); t1.normalize(); return [t1, new T.Vector3().crossVectors(n, t1)]; }
 // a patch of a surface: a grid round the point p, laid on the surface by proj; uv runs 0..1 along t1 and across it
@@ -2147,7 +2294,7 @@ function fibP(k, t){ const ph = k/12*Math.PI*2 + t*Math.PI*.9, th = t*Math.PI, e
 const ringAt = (a, y = CY, r = CR) => V3(Math.cos(a)*r, y, Math.sin(a)*r), outAt = a => V3(Math.cos(a), 0, Math.sin(a));
 let bodyDepth = null, waveG = null, vxFineG = null;
 // the depth image of the figure: what stands behind it is hidden
-function bodyDepthOn(){ if(bodyDepth) return; bodyDepth = mesh(bodyGeo(-.012, .026), new T.MeshBasicMaterial({colorWrite:false, transparent:true}), 40); scene.add(bodyDepth); }
+function bodyDepthOn(){ if(bodyDepth) return; bodyDepth = mesh(bodyGeo(-.003, .016), new T.MeshBasicMaterial({colorWrite:false, transparent:true}), 40); scene.add(bodyDepth); }
 function ensureDmg(id){
   let d = dmgObjs[id]; if(d) return d; bodyDepthOn();
   d = dmgObjs[id] = {id, g:new T.Group(), els:[], at:[], upd:null}; DB[id](d); lightBlend(d.g); scene.add(d.g); return d;
@@ -2512,7 +2659,7 @@ EB.pDrain = d => {
   // and it shines round the body (the far half of a wider shape: the body itself covers its middle)
   put(d, mesh(bodyGeo(.075, .034), new T.ShaderMaterial({uniforms:{I:{value:1}, lv, rs}, vertexShader:EVS2, fragmentShader:`uniform float I,lv,rs; varying vec2 vU; varying vec3 vN,vP,vW; ${TONE}
     void main(){ float nv=min(1.,abs(dot(normalize(vN),normalize(cameraPosition-vW)))), q=max(rs,1.-smoothstep(lv-.06,lv+.06,vW.y)); gl_FragColor=light(mix(vec3(1.,.62,.24),vec3(1.,.90,.66),nv)*.75*pow(nv,1.7)*smoothstep(0.,.75,nv)*q*I,95.); }`, side:T.BackSide, ...SCREEN}), 53.9), null, onBody);
-  const r = rng(17), inB = (n, y0, y1) => { const L = []; for(let k=0;k<60000 && L.length<n;k++){ const x = (r()*2-1)*.42, y = y0 + (y1-y0)*r(), z = (r()*2-1)*.14; if(bodyCJ(x, y+.88, z) < -.016) L.push([x, y, z]); } return L; };
+  const r = rng(17), inB = (n, y0, y1) => { const L = []; for(let k=0;k<60000 && L.length<n;k++){ const x = (r()*2-1)*.42, y = y0 + (y1-y0)*r(), z = (r()*2-1)*.14; if(skinJ(x, y+.88, z) < -.012) L.push([x, y, z]); } return L; };
   put(d, flock(190, `vec3 p=position+.02*vec3(sin(time*1.1+s.y*40.),sin(time*.9+s.z*40.),0.); k=(.25+1.1*pow(max(0.,sin(time*(1.+s.y*1.6)+s.x*70.)),4.))*max(rs,1.-smoothstep(lv-.06,lv+.02,p.y)); return p;`, {home:inB(150, -.86, .86), ug:'uniform float lv,rs;', u:{lv, rs}, sp:0, sz:.030, cols:C4, op:1.1, seed:14, depthTest:false, ro:56}), null, onBody);
   CHAKRAS.forEach(([, col, y]) => { const q = spark([[0, y, .02]], .30, col, {depthTest:false, ro:56.2}); put(d, q, null, () => .25 + 1.0*Math.max(rs.value, sstep(y - .02, y + .1, lv.value))); });      // each chakra is charged as the light reaches it
   // the murk: out of the hands, the hips and the feet, down and away, in wisps that fall apart
@@ -2846,7 +2993,8 @@ const ringCrack = (a, w = .15) => { const pts = []; for(let i=0;i<=12;i++) pts.p
 DB.crownTears = d => {
   const L = [], r = rng(8), pts = [];
   for(const k of CUT) for(const [t0, s] of [[.006, 1], [.155, -1]]) for(let j=0;j<4;j++){ const p = fibP(k, t0), q = fibP(k, t0 + s*.03), dir = q.clone().sub(p).normalize(), side = V3(r()-.5, r()-.5, r()-.5).normalize(), l = (s > 0 ? .085 : .15)*(.6 + .6*r()), P = [p]; for(let m=1;m<=5;m++){ const u = m/5; P.push(p.clone().addScaledVector(dir, l*u*(1 - .45*u)).addScaledVector(side, l*.62*u*u).add(V3(0, -(s > 0 ? .055 : .03)*u*u*u, 0))); } L.push([new T.TubeGeometry(new T.CatmullRomCurve3(P), 16, .0013, 5, false)]); if(!j) pts.push(...Array.from({length:7}, () => p.toArray())); }
-  put(d, mesh(merge(L), glowS('#c9ecff', {fill:1, fd:.75, op:1}), 47), 1.15); put(d, riser(pts, {h:.05, sp:.35, sz:.018, c1:'#ffffff', c2:'#8fd3ff', jit:.12, ro:49}), 1.15);
+  { const m = mesh(merge(L), glowS('#c9ecff', {fill:1, fd:.75, op:1}), 47), s = riser(pts, {h:.05, sp:.35, sz:.018, c1:'#ffffff', c2:'#8fd3ff', jit:.12, ro:49}); put(d, m, 1.15); put(d, s, 1.15);
+    crTint(m.material.uniforms.col.value, '#ffe7a8'); crTint(s.material.uniforms.c2.value, '#ffb52e'); setGold(SM.gold); }
   const A = [1.05, 3.9]; A.forEach(a => put(d, ringCrack(a), 1.0));
   d.at = [fibP(1, .02).add(V3(.03, .02, 0)), ringAt(A[0])];
   d.upd = v => { const c = fibMat.uniforms.cd.value; c.x = Math.max(c.x, dmgI('crownTears', 1.15)); crownDim(.2*v*(1 - healed(1.1)), .25*v*(1 - healed(1.0))); };
@@ -2964,7 +3112,7 @@ function describe(){
   const shown = TIERS.filter(t => !S.hide[t.id].every(Boolean)).map(t => t.name).join(', ');
   const moves = S.breath && S.flow && !reduce;      // the breath of the torus is told only while it is seen
   const forms = DMG.filter(x => S.dmg[x.id]).map(x => x.name), els = ELEM.filter(x => S.el[x.id]).map(x => x.name);
-  d.textContent = (S.sel ? 'נבחר: ' + selLabel(S.sel)[0] + '. ' : '') + 'מוצגים: ' + shown + '.' + (forms.length ? ' צורות פגיעה, ' + DMODES[S.dmode].t + ': ' + forms.join(', ') + '.' : '') + (els.length ? ' ' + EGROUP.name + ': ' + els.join(', ') + '.' : '') + (S.creator ? ' הבורא: אור בקצה העליון ובקצה התחתון של הוורטקס, וטבעת אור סביב כל המודל.' : '') + (S.torus ? (S.tdir==='both' ? ' שדה טורוס, שני הקצוות יחד' + (moves ? ': בכל נשימה אור יוצא מהבורא למעלה ולמטה, נפגש בלב ושוב כטבעת סביב האמצע.' : '.') : ' שדה טורוס, עולה בציר הוורטקס' + (moves ? ': בכל נשימה גל אור עולה מהבורא שלמטה אל הבורא שלמעלה ויורד סביב כל הרבדים.' : '.')) : '') + ' מקשי החיצים מסובבים את המודל, פלוס ומינוס מקרבים ומרחיקים, ומקשי Page Up ו-Page Down עוברים בין גופים.';
+  d.textContent = (S.sel ? 'נבחר: ' + selLabel(S.sel)[0] + '. ' : '') + 'מוצגים: ' + shown + '.' + (forms.length ? ' צורות פגיעה, ' + DMODES[S.dmode].t + ': ' + forms.join(', ') + '.' : '') + (els.length ? ' ' + EGROUP.name + ': ' + els.join(', ') + '.' : '') + (S.noflow ? ' בלי זרימה: נקודות האור והגלים בביצת הזהב, בוורטקס, במרידיאנים ובכתרים כבויים.' : '') + (S.gold && S.crowns ? ' כתרי הנשמה בצבע זהב.' : '') + (S.creator ? ' הבורא: אור בקצה העליון ובקצה התחתון של הוורטקס, וטבעת אור סביב כל המודל.' : '') + (S.torus ? (S.tdir==='both' ? ' שדה טורוס, שני הקצוות יחד' + (moves ? ': בכל נשימה אור יוצא מהבורא למעלה ולמטה, נפגש בלב ושוב כטבעת סביב האמצע.' : '.') : ' שדה טורוס, עולה בציר הוורטקס' + (moves ? ': בכל נשימה גל אור עולה מהבורא שלמטה אל הבורא שלמעלה ויורד סביב כל הרבדים.' : '.')) : '') + ' מקשי החיצים מסובבים את המודל, פלוס ומינוס מקרבים ומרחיקים, ומקשי Page Up ו-Page Down עוברים בין גופים.';
 }
 const buzz = () => { try{ if(navigator.vibrate) navigator.vibrate(8); }catch(e){} };
 // a touch tap: a label chip selects its layer; two quick taps reset the view (mouse clicks keep the desktop behaviour)
@@ -3075,7 +3223,7 @@ leadSvg.setAttribute('id', 'leaders'); leadSvg.setAttribute('aria-hidden', 'true
 });
 const vxLab = mkLab('ורטקס', '#fff3c4');
 const vxParts = [['הוורטקס העליון · מעל הגוף', 1.5], ['הוורטקס המרכזי · בתוך הגוף', .3], ['הוורטקס התחתון · מתחת לגוף', -1.5]].map(([n,y]) => Object.assign(mkLab(n, '#fff3c4'), {y}));
-const crownLabs = [['הכתר העליון', CY+.06], ['הכתר התחתון', -CY-.05]].map(([n,y]) => Object.assign(mkLab(n, '#7fd8ff'), {y}));
+const crownLabs = [['הכתר העליון', CY+.06], ['הכתר התחתון', -CY-.05]].map(([n,y]) => Object.assign(mkLab(n, CROWNS.col), {y}));
 const earthLab = mkLab('כדור הארץ', '#6fb6ff');
 const creatorLabs = [1, -1].map(sg => { const L = Object.assign(mkLab(CREATOR.name, CREATOR.col), {sg}); L.el.classList.add('cr'); return L; });
 // what a tap on each label selects
@@ -3316,7 +3464,7 @@ $('tiers').innerHTML = TIERS.map(tierHtml).join('')
   + MARKERS.map(m => simpleLi(m.id, m.col, m.name, 'מוקד סימון לצד האלוהות הנשמתית', '·')).join('')
   + simpleLi('creator', CREATOR.col, 'הבורא', 'מעל הכול, מתחת לכול ומכל הצדדים · הוורטקס נובע ממנו', '✦')
   + simpleLi('vortex', '#fff3c4', 'ורטקס, צ׳קרות ומרידיאנים', 'צינור האור המרכזי · 12 צינורות', 12)
-  + simpleLi('crowns', '#7fd8ff', 'כתרי הנשמה', 'כתר עליון וכתר תחתון · 12 סיבים', 2);
+  + simpleLi('crowns', CROWNS.col, 'כתרי הנשמה', 'כתר עליון וכתר תחתון · 12 סיבים', 2);
 $('prots').innerHTML = PROT.map(p => `<button class="pb" data-prot="${p.id}" style="--c:${p.col}" aria-pressed="false"><i></i><span>${p.name}<small>${p.tag}</small></span></button>`).join('');
 
 /* forms of damage: one closed folder; in it the state of the treatment, and the 36 forms in their four groups */
@@ -3410,7 +3558,8 @@ $('info').addEventListener('click', e => {
 document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => view(b.dataset.view)));
 document.querySelectorAll('[data-tg]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.tg;
   if(k==='auto' && CAMA.on) camStop(true);                  // the 360 button during a journey: the journey stops and the button decides the rotation
-  S[k] = !S[k]; sync(); save(); }));
+  if(k==='flow' && S.noflow) S.noflow = false; else S[k] = !S[k];      // while "no flow" is on, this button brings the flow back
+  sync(); save(); }));
 document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { S.mode = b.dataset.mode; sync(); save(); }));
 document.querySelectorAll('[data-fm]').forEach(b => b.addEventListener('click', () => { S.fmode = +b.dataset.fm; S.fig = true; sync(); save(); }));
 // tuning sliders: [state key, slider, readout]
@@ -3543,10 +3692,14 @@ function legendSync(){
 $('tLegend').addEventListener('click', () => { S.legend = !S.legend; sync(); save(); if(sheetMode && S.legend) ctlSheet.set('peek'); });
 $('tContrast').addEventListener('click', () => { S.hc = !S.hc; sync(); save(); toast(S.hc ? 'ניגודיות גבוהה: צבעים חזקים וחדים יותר, רקע כהה יותר, טקסט בהיר ופחות ערפל סביב הדמות' : 'ניגודיות רגילה'); });
 $('tGlow').addEventListener('click', () => { S.glow = !S.glow; sync(); save(); toast(S.glow ? 'צבעים בהירים וזוהרים: האור של הרבדים מצטבר ומתבהר, כמו במראה הקודם של המודל' : 'צבעים עמוקים: לכל רובד צבע משלו, גם כשהרבה רבדים חופפים'); });
+// "no flow": the light that runs through the golden egg, the vortex, the meridians and the crowns goes out, and everything else, the torus field first of all, goes on
+$('tNoFlow').addEventListener('click', () => { if(!S.flow) SM.fl = 0; S.noflow = !S.noflow; S.flow = true; sync(); save();
+  toast(S.noflow ? 'בלי זרימה: נקודות האור והגלים בביצת הזהב, בוורטקס, במרידיאנים ובכתרים כבויים.' + (reduce ? '' : S.torus ? ' שדה הטורוס ממשיך לנוע.' : ' שדה הטורוס עובד גם במצב הזה.') : 'הזרימה חזרה'); });
+$('tGold').addEventListener('click', () => { S.gold = !S.gold; if(S.gold) S.crowns = true; sync(); save(); toast(S.gold ? 'כתר זהב: הכתר העליון, הכתר התחתון ו-12 הסיבים בזהב' : 'הכתרים חזרו לכחול-תכלת'); });
 $('tIso').addEventListener('click', () => {
   if(!S.sel){ toast('בחרו קודם גוף, רובד או הגנה, ואז "בידוד" ישאיר רק אותו.'); return; }
   S.iso = !S.iso; sync(); if(sheetMode) ctlSheet.set(U.info ? 'hidden' : 'peek'); });
-function setQ(q){ S.q = q; dpr = qStart(q); good = bad = 0; ft = 16.7; resize(); }
+function setQ(q){ S.q = q; dpr = qStart(q); good = bad = leanN = 0; lean = false; ft = 16.7; resize(); }
 const QTOAST = ['איכות רגילה: תמונה חדה, שמותאמת אוטומטית לקצב המכשיר.',
   TOUCHPTR ? 'איכות גבוהה: החדות המלאה של המסך. בטלפון זה עלול לחמם ולהאט.' : 'איכות גבוהה: התמונה מחושבת מעט מעל רזולוציית המסך, לקווים חלקים יותר.',
   TOUCHPTR ? 'איכות גבוהה במיוחד מיועדת למחשב. בטלפון היא עלולה להאט ולחמם.' : 'איכות גבוהה במיוחד: התמונה מחושבת ברזולוציה גבוהה מהמסך, לקווים דקים וחלקים במיוחד.'];
@@ -3580,7 +3733,7 @@ function searchRun(){
   const q = NORM(srchIn.value), terms = q ? q.split(' ') : [];
   const rk = x => { const t = NORM(x.title); return t===q || t==='ה'+q ? 0 : terms.every(w => t.includes(w)) ? 1 : 2; };   // names that match come before texts that mention them
   const hits = terms.length ? SIDX.filter(x => terms.every(w => x.key.includes(w))).sort((a, b) => rk(a) - rk(b)).slice(0, 40) : SIDX.filter(x => !x.sel.b && !x.sel.p && !x.sel.d && !x.sel.e).slice(0, 12);
-  srchRes.innerHTML = hits.length ? hits.map(x => `<li><button data-si="${SIDX.indexOf(x)}" style="--c:${x.col}"><b>${esc(x.title)}</b><small>${esc(String(x.sub).slice(0, 110))}</small></button></li>`).join('')
+  srchRes.innerHTML = hits.length ? hits.map(x => `<li><button data-si="${SIDX.indexOf(x)}" style="--c:${x.sel.t==='crowns' ? CROWNS.col : x.col}"><b>${esc(x.title)}</b><small>${esc(String(x.sub).slice(0, 110))}</small></button></li>`).join('')
     : '<li class="none">לא נמצא. נסו מילה אחרת, למשל "רגשי", "שפע" או "כתר".</li>';
 }
 function searchOpen(){ srchFrom = document.activeElement; srch.hidden = false; srchIn.value = ''; searchRun(); stopTour(); setTimeout(() => srchIn.focus(), 30); }
@@ -3605,7 +3758,7 @@ $('zReset').addEventListener('click', () => view('all'));
 function allTogether(){
   stopTour(); camStop(true); if(S.explode) setExplode(false);
   TIERS_AND_MARKERS.forEach(id => S.hide[id] = S.hide[id].map(() => false));
-  Object.assign(S, {mode:'both', vortex:true, mer:true, crowns:true, earth:true, fig:true, creator:true, labels:true, flow:true, breath:true, auto:true, cut:0, sep:1, bright:1, shellOp:1, bodyOp:1});
+  Object.assign(S, {mode:'both', vortex:true, mer:true, crowns:true, earth:true, fig:true, creator:true, labels:true, flow:true, noflow:false, breath:true, auto:true, cut:0, sep:1, bright:1, shellOp:1, bodyOp:1});
   S.sel = null; U.info = false;
   sync(); save(); uiAfterSel();
   fly(.55, 1.36, fitD(OUTER));
@@ -4179,12 +4332,13 @@ function sync(){
     auraOn[k] = h;
   }
   document.documentElement.classList.toggle('hc', !!S.hc);
-  $('tLegend').setAttribute('aria-pressed', String(!!S.legend)); $('tContrast').setAttribute('aria-pressed', String(!!S.hc)); $('tGlow').setAttribute('aria-pressed', String(!!S.glow));
+  $('tLegend').setAttribute('aria-pressed', String(!!S.legend)); $('tContrast').setAttribute('aria-pressed', String(!!S.hc)); $('tGlow').setAttribute('aria-pressed', String(!!S.glow)); $('tNoFlow').setAttribute('aria-pressed', String(!!S.noflow)); $('tGold').setAttribute('aria-pressed', String(!!S.gold));
+  CROWNS.col = S.gold ? CR_COL[1] : CR_COL[0]; for(const el of [$('t-crowns'), ...crownLabs.map(L => L.el)]) if(el) el.style.setProperty('--c', CROWNS.col);
   document.querySelectorAll('[data-ql]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.ql===S.q))); $('tIso').setAttribute('aria-pressed', String(iso));
   document.querySelectorAll('[data-tor]').forEach(b => b.setAttribute('aria-pressed', String(!!S.torus && S.tdir===b.dataset.tor)));
   { const b = $('oTorus'), w = S.torus ? S.tdir : 'off'; if(b.dataset.way !== w){ b.dataset.way = w; b.setAttribute('aria-label', TOR_TIP[w]); b.title = TOR_TIP[w]; } b.setAttribute('aria-pressed', String(!!S.torus)); }
   legendSync();
-  document.querySelectorAll('[data-tg]').forEach(b => b.setAttribute('aria-pressed', String(!!S[b.dataset.tg] && !(b.dataset.tg==='auto' && reduce))));
+  document.querySelectorAll('[data-tg]').forEach(b => b.setAttribute('aria-pressed', String(!!S[b.dataset.tg] && !(b.dataset.tg==='auto' && reduce) && !(b.dataset.tg==='flow' && S.noflow))));
   document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode===S.mode)));
   document.querySelectorAll('[data-fm]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.fm===S.fmode && S.fig)));
   document.querySelectorAll('[data-prot]').forEach(b => b.setAttribute('aria-pressed', String(!!S.prot[b.dataset.prot])));
@@ -4275,7 +4429,7 @@ function save(){ try{ window.claude?.hot?.snapshot?.(() => { const c = JSON.pars
   if(dKeep){ c.dmg = {...dKeep.dmg}; c.dmode = dKeep.dmode; c.el = {...dKeep.el}; if(xSel()) c.sel = null; } return c; }); }catch(e){} }
 function restore(d){
   if(!d || typeof d!=='object') return;
-  for(const k of ['auto','breath','flow','labels','vortex','mer','crowns','earth','fig','creator','legend','hc','glow','torus']) if(typeof d[k]==='boolean') S[k] = d[k];
+  for(const k of ['auto','breath','flow','labels','vortex','mer','crowns','earth','fig','creator','legend','hc','glow','noflow','gold','torus']) if(typeof d[k]==='boolean') S[k] = d[k];
   if(['up','both'].includes(d.tdir)) S.tdir = d.tdir;
   if([0,1,2].includes(d.q)) S.q = d.q; else if(d.hq===true) S.q = 1;          // older saves had one "high quality" switch
   SLD.forEach(([k, id]) => { const el = $(id); if(typeof d[k]==='number' && isFinite(d[k])) S[k] = Math.min(+el.max, Math.max(+el.min, d[k])); });
@@ -4298,7 +4452,7 @@ function restore(d){
 /* =====================================================================
    LOOP
    ===================================================================== */
-function resize(){ adaptHold = performance.now(); const w = stage.clientWidth, h = stage.clientHeight; applyDpr(); R.setSize(w, h, false); cam.aspect = w/Math.max(1,h); cam.updateProjectionMatrix();
+function resize(){ adaptHold = performance.now(); const w = stage.clientWidth, h = stage.clientHeight; applyDpr(); flowPart(); R.setSize(w, h, false); cam.aspect = w/Math.max(1,h); cam.updateProjectionMatrix();
   if(S.explode && userCam===exCam) O.td = exFit();     // a new window size or a turned phone: frame the row (or the two columns) again, unless the user zoomed
   [...tierLabs, ...auraLabs, ...markerLabs, vxLab, earthLab, ...vxParts, ...crownLabs, ...creatorLabs, ...dLabs].forEach(L => L.w = 0);
   if(typeof ctlSheet!=='undefined'){ ctlSheet.invalidate(); infoSheet.invalidate(); ctlSheet.apply(false); infoSheet.apply(false); } }
@@ -4313,7 +4467,7 @@ const cssV = {sb:-1, vb:-1};
 const modeA = {sh:1, env:1};                        // animated bodies / envelopes
 /* Whatever is switched, selected, isolated or set by a slider glides to its new value by exponential damping, 1-exp(-lambda*dt):
    the same movement at 60, 90 and 120 frames a second. jump: go there at once (the first frame, and reduced motion). */
-const SM = {jump:true, lam:3.2, drift:0, bright:1, shellOp:1, bodyOp:1, sep:1, cut:0, hc:0, glow:0, vortex:1, crowns:1, mer:1, earth:1, fig:1, egg:1, spokes:1};
+const SM = {jump:true, lam:3.2, drift:0, bright:1, shellOp:1, bodyOp:1, sep:1, cut:0, hc:0, glow:0, fl:1, gold:0, vortex:1, crowns:1, mer:1, earth:1, fig:1, egg:1, spokes:1};
 const damp = (lambda, dt) => 1 - Math.exp(-lambda*dt);
 function glide(o, key, to, k){ const d = to - o[key]; return o[key] = SM.jump || reduce || Math.abs(d) < .002 ? to : o[key] + d*k; }
 // brightness above 1 is rolled off softly, and once more in the shaders (1-exp(-t)): 2 is clearly brighter, and nothing burns out to white
@@ -4344,8 +4498,10 @@ function adapt(dt){
   dprT = 0;
   const L = QL[S.q], q0 = qStart(S.q);
   // slow on two checks in a row: one step down (a single stalled frame does not count)
-  if(ft > L.slow && dpr > L.min){ good = 0; if(++bad >= 2){ bad = 0; dpr = Math.max(L.min, dpr - .15); resize(); } return; }
+  if(ft > L.slow && (dpr > L.min || !lean)){ good = 0; if(++bad >= 2){ bad = 0; dpr = Math.max(L.min, dpr - .15); if(!lean && (dpr < q0 - .2 || dpr <= L.min)){ lean = true; leanN++; } resize(); } return; }
   bad = 0;
+  // all the points come back only once, when there is a lot of room at the level's full resolution: they never come and go
+  if(lean && leanN < 2 && dpr > q0 - 1e-3 && ft < L.up*.8){ if(++good >= 3){ good = 0; lean = false; flowPart(); } return; }
   // room on three checks in a row: one step up. Back up to the level's start needs only a fair frame rate
   // (after a heavy moment, such as the body close-up), above the start a fast one
   const below = dpr < q0 - 1e-3, tgt = Math.min(below ? q0 : L.max, dpr + .15);
@@ -4359,6 +4515,7 @@ function setGlow(k){                                          // k: 0 the deep c
 // points, lines and beams: 1-(1-a)(1-b) in the deep look, a+b in the bright one
 function lightBlend(root){ const to = UN.glow.value > .5 ? T.OneFactor : T.OneMinusSrcColorFactor;
   root.traverse(o => { const m = o.material; if(m && m.blending === T.CustomBlending && m.blendDst !== T.OneMinusSrcAlphaFactor) m.blendDst = to; }); }
+const LTM = {off:0};
 function frame(now){
   const raw = (now-last)/1000, dt = Math.min(.05, raw); last = now; clock += dt; animT += dt*S.speed;
   adapt(Math.min(.1, raw));                                 // the real frame time: the animation step is capped, the slow thresholds of 50-60 ms are not
@@ -4400,6 +4557,7 @@ function frame(now){
     if(vb!==cssV.vb){ cssV.vb = vb; stage.style.setProperty('--vb', vb+'px'); } }
 
   const tm = reduce ? 0 : animT, ft2 = S.flow ? tm : 0;
+  if(S.noflow && !reduce) LTM.off = tm - UN.lt.value; else UN.lt.value = ft2 ? tm - LTM.off : 0;      // the model's own flow stops where it is, and goes on from there
   const near = Math.min(1, (5.5/O.d)**1.5);
   const cyc = 9, ph = (tm % cyc)/cyc;
   const wave = Math.log(.85) + ph*(WAVE_MAX-Math.log(.85));
@@ -4407,6 +4565,8 @@ function frame(now){
   for(const p of ['bright','shellOp','bodyOp','sep','cut']) glide(SM, p, S[p], kV);
   glide(SM, 'hc', S.hc ? 1 : 0, kF);
   if(SM.glow !== (S.glow ? 1 : 0)) setGlow(glide(SM, 'glow', S.glow ? 1 : 0, kF));
+  UN.fl.value = glide(SM, 'fl', S.noflow ? 0 : 1, kF);
+  if(SM.gold !== (S.gold ? 1 : 0)) setGold(glide(SM, 'gold', S.gold ? 1 : 0, kF));
   let br = rollB(SM.bright*(1 + .2*SM.hc)); if(br > 1) br = 1 + (br-1)*(1 - .55*SM.glow);        // high contrast: brighter light on a darker background. The glowing colours add up faster, so their brightness grows slower
   // bodies <-> envelopes fade, and the bodies swell into the egg while they fade out
   const kM = reduce ? 1 : 1-Math.exp(-dt*3);
@@ -4446,7 +4606,7 @@ function frame(now){
     sh.mesh.visible = u.hi.value > .002;
     if(sh.env){
       const e = sh.env.u, kk = a*EGGY*.86/ENVH;
-      e.k.value = kk; e.a0.value = a; e.flow.value = S.flow ? 1 : 0; e.morph.value = morphV; lod(sh.env.mesh, ENVS[size < 260 ? 0 : 1]);
+      e.k.value = kk; e.a0.value = a; e.flow.value = S.flow ? SM.fl : 0; e.morph.value = morphV; lod(sh.env.mesh, ENVS[size < 260 ? 0 : 1]);
       sh.env.mesh.position.copy(sh.mesh.position);
       e.hi.value = inside ? 0 : lit*w*br*envMul*SM.bodyOp*sh.env.op*rv*(sh.t.id==='hila' ? (.55 + .45*hilaNear)*DM.hila : DM.outer);
       e.cf.value = Math.min(1, Math.max(0, (O.d/(kk*1.15)-1)/1.2));
@@ -4468,16 +4628,18 @@ function frame(now){
   const isoF = !!(S.iso && S.sel), isoT = isoF ? (S.sel.d ? dLayer(S.sel.d) : S.sel.e ? 'vortex' : S.sel.t) : null;      // an element alone: with the figure, and with the light tube that it goes through
   const eggOn = !S.hide.hila[6] && shellMul;
   glide(SM, 'egg', eggOn && (!isoF || isoT==='hila') ? 1 : 0, kF);
-  fm.uniforms.hi.value = SM.egg*(S.flow?1:.25)*Math.min(1,br)*near*DM.hila*(1 - .8*DFM.value.y); fountain.visible = SM.egg > 0;
+  fm.uniforms.hi.value = SM.egg*(S.flow?SM.fl:.25)*Math.min(1,br)*near*DM.hila*(1 - .8*DFM.value.y); fountain.visible = fm.uniforms.hi.value > 0;
   glide(SM, 'spokes', eggOn && S.cut < .05 && (!isoF || isoT==='hila') && !S.hc ? (S.sel && S.sel.t!=='hila' ? .3 : 1) : 0, kF);
   spokes.visible = SM.spokes > 0; spm.opacity = .07*near*Math.min(1.5,br)*SM.spokes*DM.hila*(1 - DFM.value.y);
   const vh = glide(SM, 'vortex', S.vortex && (!isoF || isoT==='vortex' || isoT==='creator') ? (S.sel ? (S.sel.t==='vortex' ? 1.6 : S.sel.t==='creator' ? 1.25 : S.sel.d ? (dLayer(S.sel.d)==='vortex' ? 1.35 : .8) : S.sel.k!=null || S.sel.e ? 1.1 : .6) : 1) : 0, kF);
-  vu.vx.value = Math.min(1, vh);
+  vu.vx.value = Math.min(1, vh); vu.chk.value = Math.min(1, vh);
+  { const hl = shells.filter(h => h.t.id==='hila').reduce((m, h) => Math.max(m, h.mesh.visible ? h.hv : 0), 0), g = Math.min(1.2, hl)*near; vu.hilC.value.set(1*g, .68*g, .2*g);      // the light of the golden field, and of the chosen layer, on the figure
+    const st = S.sel && TIERS.find(t => t.id===S.sel.t), kc = st && !S.sel.d ? deep(st.col, 1.3) : null; SELC.lerp(kc ? V3(kc.r, kc.g, kc.b) : V3(0, 0, 0), SM.jump || reduce ? 1 : kF); vu.selC.value.copy(SELC); }
   const vclose = .28 + .72*Math.min(1, Math.max(0, (O.d-.8)/3.2));
-  vxm.uniforms.flow.value = tlm.uniforms.flow.value = S.flow ? 1 : 0; vxm.uniforms.hi.value = vh*vclose*DM.dim; tlm.uniforms.hi.value = vh*(.5+.5*vclose)*DM.dim;
+  vxm.uniforms.flow.value = tlm.uniforms.flow.value = S.flow ? SM.fl : 0; vxm.uniforms.hi.value = vh*vclose*DM.dim; tlm.uniforms.hi.value = vh*(.5+.5*vclose)*DM.dim;
   chm.uniforms.hi.value = Math.min(1.4, vh+.4)*Math.min(1, vh*4)*(1 - .6*SM.glow);
   vcol.visible = tubes.visible = vh>0 && ef < .02; chak.visible = vh>0;
-  spM.uniforms.hi.value = vh && S.flow && !reduce ? .85*(1 + 1.4*(1 - SM.glow))*Math.min(1.3, vh+.25)*(.5+.5*vclose) : 0; spiral.visible = spM.uniforms.hi.value > 0;
+  spM.uniforms.hi.value = vh && S.flow && !reduce ? SM.fl*.85*(1 + 1.4*(1 - SM.glow))*Math.min(1.3, vh+.25)*(.5+.5*vclose) : 0; spiral.visible = spM.uniforms.hi.value > 0;
   // the Creator: two lights at the ends of the vortex, and a ring of light around everything
   { const crT = S.creator && ef < .02 && (!isoF || isoT==='creator') ? 1 : 0;
     CRE.on += (crT - CRE.on)*(reduce ? 1 : 1-Math.exp(-dt*2.2)); if(!crT && CRE.on < .003) CRE.on = 0;
@@ -4510,8 +4672,9 @@ function frame(now){
     crownLetters.children.forEach((sp, i) => { const b = sp.userData.s0 || (sp.userData.s0 = sp.scale.clone()); sp.scale.copy(b).multiplyScalar(1 + .32*fl*(.8+.2*Math.sin(clock*9+i))); });
     if(crownFlame){ const u = crownFlame.material.uniforms.op; if(crownFlame.userData.op0 == null) crownFlame.userData.op0 = u.value; u.value = crownFlame.userData.op0*(1 + 2.4*fl); }
     if(CFX.t > 5.4){ CFX.t = -1; fibMat.uniforms.lit.value = -1; fibMat.uniforms.boost.value = 0; } }
-  VIS.mer.value = glide(SM, 'mer', S.mer && S.fig && (!isoF || isoT==='vortex') ? 1 : 0, kF); meridians.visible = SM.mer > 0;
+  VIS.mer.value = glide(SM, 'mer', S.mer && S.fig && (!isoF || isoT==='vortex') ? 1 : 0, kF); meridians.visible = SM.mer > 0; merPts.visible = S.flow && SM.fl > 0;
   merMat.uniforms.op.value = (S.sel && S.sel.t==='vortex' ? .85 : .45)*(1 + 1.4*(1 - SM.glow))*Math.min(1.3,br)*DM.dim*(1 - .7*DM.xray)*(.3+.7*Math.min(1, Math.max(0, (O.d-.7)/1.6)));
+  merPts.material.uniforms.op.value = (1 + 1.4*(1 - SM.glow))/2.4*Math.min(1.3,br)*DM.dim*(1 - .7*DM.xray);
   VIS.crowns.value = glide(SM, 'crowns', S.crowns && (!isoF || isoT==='crowns') ? 1 : 0, kF); crowns.visible = SM.crowns > 0;
   crownLetters.children.forEach(s => { s.material.opacity = SM.crowns; });
   crownRingMat.uniforms.op.value = (S.sel && S.sel.t==='crowns' ? 1.4 : .9)*DM.crown; crownLowMat.uniforms.op.value = S.sel && S.sel.t==='crowns' ? 1.4 : .9; VIS.crownLow.value = VIS.crowns.value*DM.low;
@@ -4570,7 +4733,7 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 
-if(/dbg/.test(location.hash)) window.__soul = {settle(){ SM.jump = true; }, setT(v){ animT = v; }, ELEM, EL, elObjs, elV, ensureEl, EVIEW, ETOUR, DTOUR, DSTEP, tourList:() => TL, DM, DMG, DGROUPS, DMODES, DVIEW, dmgObjs, dmgV, dmgI, setDmode, ensureDmg, VDU, DFM, dLabs, SM, CRE, crSrc, crHalo, crSrcMat, crHaloMat, vxm, CAMA, camStart, camStop, fitAll, fitCreator, creatorLabs, tierLabs, QL, setQ, get dpr(){ return dpr; }, R, labScale, O, S, sync, shells, vm, scene, cam, scr, markerLabs, markerObjs, U, ctlSheet, infoSheet, VV, get mode(){ return {compact, sheetMode, side}; }, get tour(){ return {tourI, tourPaused}; }, INTRO, EX, QZ, CFX, modeA, setExplode, exFit, crY, fitR, tierOuter, OUTER, quizStart, protObjs, fibMat, TOR, torObjs, setTorus, select, view, EXl:() => exLayout(), qMake, tourStep, TOUR};
+if(/dbg/.test(location.hash)) window.__soul = {get lean(){ return lean; }, set lean(v){ lean = v; flowPart(); }, bodyGeo, restore, setCrownName, fm, spM, merPts, spiral, fountain, meridians, merMat, fibMat, crownRingMat, crownTop, TOR, torObjs, skinJ, onSkin, flowPart, UN, settle(){ SM.jump = true; }, setT(v){ animT = v; }, ELEM, EL, elObjs, elV, ensureEl, EVIEW, ETOUR, DTOUR, DSTEP, tourList:() => TL, DM, DMG, DGROUPS, DMODES, DVIEW, dmgObjs, dmgV, dmgI, setDmode, ensureDmg, VDU, DFM, dLabs, SM, CRE, crSrc, crHalo, crSrcMat, crHaloMat, vxm, CAMA, camStart, camStop, fitAll, fitCreator, creatorLabs, tierLabs, QL, setQ, get dpr(){ return dpr; }, R, labScale, O, S, sync, shells, vm, scene, cam, scr, markerLabs, markerObjs, U, ctlSheet, infoSheet, VV, get mode(){ return {compact, sheetMode, side}; }, get tour(){ return {tourI, tourPaused}; }, INTRO, EX, QZ, CFX, modeA, setExplode, exFit, crY, fitR, tierOuter, OUTER, quizStart, protObjs, setTorus, select, view, EXl:() => exLayout(), qMake, tourStep, TOUR};
 function start(d){
   restore(d);
   dpr = qStart(S.q); labScale();
