@@ -13,7 +13,7 @@ run([['desktop', 640, 640, {}], ['phone', 390, 700, {touch:true}]].map(([name, w
   await p.evaluate(() => { const s = window.__soul; window.__draw = s.R.render; s.R.render = () => {}; Object.defineProperty(s.SM, 'drift', {get:() => 0, set(){}}); s.S.auto = false; s.sync(); __sim.run(40, 50); });
   // ---- the figure
   const skin = await p.evaluate(() => { const s = window.__soul, T3 = s.cam.constructor, g = document.createElement('canvas').getContext('webgl2'); g.getExtension('EXT_color_buffer_float');
-    const src = s.vm.fragmentShader, a = src.indexOf('float sdCap('), z = src.indexOf('float sdfW(vec3 w)'), N = 64;
+    const src = s.vm.fragmentShader, a = src.indexOf('float sdCap('), z = src.indexOf('float sdfW('), N = 64;
     const sh = (t, c) => { const o = g.createShader(t); g.shaderSource(o, c); g.compileShader(o); if(!g.getShaderParameter(o, g.COMPILE_STATUS)) throw Error(g.getShaderInfoLog(o)); return o; }, P = g.createProgram();
     g.attachShader(P, sh(g.VERTEX_SHADER, 'attribute vec2 p; void main(){ gl_Position=vec4(p,0.,1.); }')); g.attachShader(P, sh(g.FRAGMENT_SHADER, 'precision highp float; uniform float brf,ctn; uniform vec4 ct[3]; uniform sampler2D Q;\n' + src.slice(a, z) + '\nvoid main(){ vec3 p=texelFetchLike(gl_FragCoord.xy); gl_FragColor=vec4(bodyD(p),0.,0.,1.); }'.replace('texelFetchLike(gl_FragCoord.xy)', 'texture2D(Q,gl_FragCoord.xy/' + N + '.).xyz')));
     g.linkProgram(P); g.useProgram(P);
