@@ -1,6 +1,7 @@
 // Touch-capable test runner.
 // usage: VW='{"width":390,"height":844}' MOBILE=1 node t5.js steps.json [url-hash]
-// steps: [{do:'eval'|'tap'|'drag'|'pinch'|'key', ...,
+// steps: [{do:'eval' (js) | 'click' (sel) | 'tap' or 'dtap' (x, y) | 'tapjs' (js returning {x,y}) | 'drag' (from, to) |
+//          'dragjs' (js returning {x,y}, dx, dy) | 'two' fingers (from, to: two points each) | 'key' (key) | 'rotate' (vw),
 //          wait:ms, post:'js returning JSON', shot:'name'}]
 const { chromium } = require('playwright');
 const fs = require('fs');

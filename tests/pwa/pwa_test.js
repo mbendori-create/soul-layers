@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
-  for (const url of [process.argv[2], process.argv[3]]) {
+  for (const url of process.argv.slice(2)) {
     const ctx = await b.newContext({viewport:{width:390,height:844}, isMobile:true, hasTouch:true});
     const p = await ctx.newPage();
     const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if(m.type()==='error') errs.push(m.text().slice(0,200)); });

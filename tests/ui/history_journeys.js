@@ -3,9 +3,9 @@
 //   deselecting, step back once only and never leave the page; reselecting at once keeps the entry; the back
 //   button closes the explanation and stays on the page.
 // - desktop: the three quality levels differ in sharpness and the high levels step down on a slow device; the
-//   exploded view, "הכל ביחד", the rotation-speed slider and the 360 button each end a journey properly; the
-//   exploded view shows all ten names without overlap at 150% name size on screens 1100-1440 px wide, and frames the
-//   eggs again when the window size changes.
+//   exploded view, "הכל ביחד" and the 360 button each end a journey properly, and the rotation-speed slider neither
+//   ends it nor adds a second rotation; the exploded view shows all ten names without overlap at 150% name size on
+//   screens 1100-1440 px wide, and frames the eggs again when the window size changes.
 // Prints PASS/FAIL lines. Exit code 1 if anything failed.
 //   node tests/ui/history_journeys.js            (desktop 1440x900)
 //   MOBILE=1 node tests/ui/history_journeys.js   (phone 390x844)
