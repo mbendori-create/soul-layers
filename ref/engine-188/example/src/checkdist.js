@@ -1,0 +1,7 @@
+import * as T from 'three/webgpu'; import { Fn, vec3, vec4, uv, float } from 'three/tsl'; import { bakeBody, sampler } from './body3d.js'; import * as P from '../gen/parts.js';
+T.ColorManagement.enabled = false;
+window.start = async gl => { const cv = document.querySelector('canvas'), R = new T.WebGPURenderer({canvas:cv, forceWebGL:gl}); R.outputColorSpace = T.LinearSRGBColorSpace; await R.init(); const b = bakeBody(R), dist = sampler(b.tex), F = P.figure({brf:float(0)}); R.setSize(900, 900);
+  const rt = new T.RenderTarget(300, 600, {type:T.FloatType, depthBuffer:false}), out = [];
+  for(const [n, f] of [['front', () => vec3(uv().x.sub(.5).mul(.9), uv().y.mul(1.8), .02)], ['side', () => vec3(.09, uv().y.mul(1.8), uv().x.sub(.5).mul(.4))], ['face', () => vec3(uv().x.sub(.5).mul(.19), uv().y.mul(.3).add(1.46), .06)], ['hand', () => vec3(uv().x.mul(.12).add(.27), uv().y.mul(.18).add(.67), .03)]]){
+    const m = new T.NodeMaterial(); m.fragmentNode = Fn(() => { const p = f(); return vec4(dist(p), F.bodyD(p), 0, 1); })(); const Q = new T.QuadMesh(m); R.setRenderTarget(rt); Q.render(R); const a = await R.readRenderTargetPixelsAsync(rt, 0, 0, 300, 600); let mx = 0, s = 0, c = 0; for(let i=0;i<a.length;i+=4){ if(Math.abs(a[i+1]) < .06){ const e = Math.abs(a[i]-a[i+1]); mx = Math.max(mx, e); s += e; c++; } } out.push(`${n}: mean ${(s/c*1000).toFixed(3)} mm, worst ${(mx*1000).toFixed(2)} mm of ${c}`); }
+  return [R.backend.isWebGPUBackend ? 'webgpu' : 'webgl2', b.cells, Math.round(b.ms)+' ms', ...out]; };

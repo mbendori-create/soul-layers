@@ -1,0 +1,6 @@
+#!/bin/bash
+# pics.sh <lane...> : before and after pictures of the same moment. Every lane is a quoted list of views
+cd "$(dirname "$0")"; [ -n "$KEEP" ] || cp example.html exp/r3.html; mkdir -p pic
+declare -A V=( [face]="tth:.25,tph:1.5,td:.58,tty:.72" [body]="tth:.35,tph:1.5,td:2.45,tty:0" [hand]="tth:.35,tph:1.45,td:.5,tty:-.12,ttx:-.29" [egg]="tth:.4,tph:1.4,td:3.9,tty:0" [gold]="tth:-.5,tph:1.45,td:1.15,tty:.45" [glass]="tth:.9,tph:1.5,td:2.2,tty:0" [bright]="tth:.4,tph:1.4,td:3.4,tty:0" [star]="tth:.4,tph:.03,td:24,tty:0" [torus]="tth:.4,tph:1.4,td:30,tty:0" [both]="tth:.4,tph:1.45,td:12,tty:0" [noflow]="tth:.35,tph:1.5,td:1.6,tty:.3" )
+declare -A X=( [gold]="x.S.fmode=0;" [glass]="x.S.fmode=2;" [bright]="x.S.bright=true;" [star]="x.S.torus=true;" [torus]="x.S.torus=true;" [both]="x.S.torus=true;x.S.both=true;" [noflow]="x.S.noflow=true;" )
+for lane in "$@"; do ( a=(); for v in $lane; do a+=("$v::x.S.ver='188';x.S.fmode=1;x.S.torus=x.S.both=x.S.bright=x.S.noflow=false;${X[$v]}Object.assign(x.O,{ttx:0,${V[$v]}});window.__n=${N:-16}" "${v}_old::x.S.ver='2022';window.__n=0"); done; PG=${KEEP:-exp/r3.html} DPR=${D:-2} T=${T:-59} node live.cjs ${M:-gl} ${O:-pic/} ${W:-500} ${W:-500} "${a[@]}" 2>&1 | grep -v "^ready" ) & done; wait

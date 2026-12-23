@@ -1,0 +1,12 @@
+[
+ {"name":"body","th":0.35,"ph":1.5,"d":2.6,"attr":1,"set":"s.setTorus(true)"},
+ {"name":"face","th":0.35,"ph":1.5,"d":0.62,"ty":0.74},
+ {"name":"egg","th":0.4,"ph":1.4,"d":5.2},
+ {"name":"torus","th":0.4,"ph":1.4,"d":30,"set":"s.setTorus(true)"},
+ {"name":"star","th":0.4,"ph":0.03,"d":24,"set":"s.setTorus(true)","n":120},
+ {"name":"torusBoth","th":0.4,"ph":1.45,"d":12,"set":"s.setTorus(true);S.tdir='both'","n":70},
+ {"name":"gold","th":-0.5,"ph":1.4,"d":2.2,"set":"S.fmode=0"},
+ {"name":"glass","th":0.9,"ph":1.5,"d":2.2,"set":"S.fmode=2"},
+ {"name":"hand","th":0.5,"ph":1.5,"d":0.75,"ty":-0.12},
+ {"name":"bright","th":0.4,"ph":1.4,"d":4,"set":"document.querySelector('#tGlow').click()"}
+]
