@@ -55,6 +55,8 @@ function handles(){
     // a part as a picture. Alone on black, or (over) the light that it adds to all the other layers: a part can look strong on black and still be lost behind them. The grid lines are the walls with them, less the walls without them, and the walls are drawn without them, so that each is judged by itself.
     part(k, over){ if(!over && k !== 'grid') return G.url({ only:k, lines:k === 'walls' || k === 'blessing' }); const w = k === 'grid' && !over ? { only:'walls' } : {}, a = G.pic(w), b = G.pic(k === 'grid' ? { ...w, lines:true } : { without:[k] }).data, d = a.data, m = k === 'grid' ? 3 : 1; for(let i = 0; i < d.length; i++) if(i % 4 < 3) d[i] = Math.min(255, Math.max(0, d[i] - b[i])*m); cx.putImageData(a, 0, 0); return canvas.toDataURL('image/png'); },
   };
+  // the protections, the forms of damage and the elements are built only when they are first shown, from the same streams of chance: all of them are built now, always in the same order (the model builds one form in every frame)
+  for(const o of [S.prot, S.dmg, S.el]) for(const k in o || {}) o[k] = true; s.sync(); for(let i = Object.keys(S.dmg || {}).length + 9; i > 0; i--) __step(50); G.reset(); __step(50);
   return Object.keys(PART).filter(k => { try{ return !PART[k]().length; }catch(e){ return true; } });      // the parts that were not found
 }
 
