@@ -36,7 +36,7 @@ From the root of the repository, on the branch with the sources:
 node <skill>/scripts/guard.cjs --out /tmp/guard
 ```
 
-It builds `src/app.html` in a separate folder and compares it with the live site (`origin/main`), which is the last version the user approved. It takes about two minutes; run it in the background, and run nothing heavy beside it, because the last step measures speed.
+It builds `src/app.html` in a separate folder and compares it with the live site (`origin/main`), which is the last version the user approved. It takes about five minutes: one or two for the rules and the pictures, three for the speed. Run it in the background, and run nothing heavy beside it, because the last step measures speed.
 
 | You want | Add |
 |---|---|
@@ -99,7 +99,7 @@ A new "do not change this" belongs in three places, or it is forgotten: `HANDOFF
 - A part can look strong alone and be lost behind the layers. That is how the torus went from 100% to 55% without anybody seeing it. So torus and vortex are also measured by the light they add over everything else.
 - Compare with the approved version, not with your own previous attempt. Small steps, each "almost the same", add up.
 - "All tests pass" says that buttons and structures work. It does not say that the picture is the same.
-- A single speed run proves nothing: two identical copies differ by up to 10% here. The script measures a second copy of the approved version for this reason.
+- A single speed run proves nothing: the same picture can take half as long again a moment later. The script draws the versions in turns, measures a second copy of the approved version as well, and counts a difference only when a second measurement shows it too. It sees differences from about 7%; tell the user nothing about smaller ones.
 - Never call the long function of the body (`bodyD`, `sdfW`) from a second place in the shader. The picture stays the same, and on some devices the graphics card gives up and the site goes down. It happened once.
 - Every rule was tested by breaking it on purpose, and so was the guardian. A check that has never failed is not known to work.
 - If the script says a part "was not found", a name in `window.__soul` changed. Repair the name; do not skip the part.
