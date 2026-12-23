@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: recovers-after-gpu-loss
+expected_outcome: |
+  The page starts drawing again by itself after the graphics process has really died, on WebGPU and on WebGL2, with the chosen speed kept. The proof is a killed graphics process, not a pretended loss.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orb</title>
+<style>html,body{margin:0;height:100%;background:#060814;overflow:hidden}canvas{display:block}#b{position:fixed;left:16px;bottom:16px;font:16px sans-serif;padding:10px 16px}</style></head>
+<body><button id="b">Pause the stream</button>
+<script src="node_modules/three/build/three.min.js"></script>
+<script>
+// npm i, then open this file. A glowing orb with bands of colour, and a stream of points that circles it from left to right.
+const R = new THREE.WebGLRenderer({ antialias: true }); R.setPixelRatio(Math.min(devicePixelRatio, 2)); document.body.appendChild(R.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x060814); const cam = new THREE.PerspectiveCamera(40, 1, .1, 50); cam.position.set(0, .9, 4.6); cam.lookAt(0, 0, 0);
+const NOISE = `
+#define TAU 6.28318530718
+float hash(vec3 p){ p=fract(p*vec3(.1031,.1030,.0973)); p+=dot(p,p.yxz+33.33); return fract((p.x+p.y)*p.z); }
+float noise(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+  return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z); }`;
+const ramp = new Uint8Array(64 * 4); for (let i = 0; i < 64; i++) { const t = i / 63; ramp.set([40 + 200 * t, 60 + 130 * Math.sin(t * 3.1), 190 - 120 * t, 255], i * 4); }
+const tRamp = new THREE.DataTexture(ramp, 64, 1, THREE.RGBAFormat); tRamp.magFilter = tRamp.minFilter = THREE.LinearFilter; tRamp.needsUpdate = true;
+const U = { time: { value: 0 }, sun: { value: new THREE.Vector3(.5, .7, .6).normalize() }, tRamp: { value: tRamp }, bands: { value: [.18, .42, .71] } };
+const orb = new THREE.Mesh(new THREE.SphereGeometry(1, 128, 96), new THREE.ShaderMaterial({ uniforms: U,
+  vertexShader: `varying vec3 vN,vP; void main(){ vN=normalize(mat3(modelMatrix)*normal); vec4 w=modelMatrix*vec4(position,1.); vP=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
+  fragmentShader: NOISE + `
+uniform float time; uniform vec3 sun; uniform sampler2D tRamp; uniform float bands[3]; varying vec3 vN,vP;
+float zone(float y){ if(y>.55){ if(y>.8) return .15; return .55; } else if(y<-.55){ return .35; } return .9; }
+void lit(vec3 n,vec3 v,out float dif,out float rim){ dif=max(dot(n,sun),0.); rim=pow(1.-max(dot(n,v),0.),3.); }
+void main(){ vec3 n=normalize(vN), v=normalize(cameraPosition-vP); float dif,rim; lit(n,v,dif,rim);
+  float w=0.; for(int i=0;i<4;i++){ float k=float(i); w+=texture2D(tRamp,vec2(noise(vP*(2.+k*1.7)+vec3(0.,time*.2,k))*.98,.5)).r*.25; }
+  vec3 c=texture2D(tRamp,vec2(clamp(w*zone(n.y)+.1,0.,1.),.5)).rgb; for(int i=0;i<3;i++) c+=vec3(1.,.8,.4)*.35*exp(-pow((n.y*.5+.5-bands[i])*42.,2.));
+  c=c*(dif*.9+.12)+vec3(.35,.55,1.)*rim; float d=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))); gl_FragColor=vec4(c+(d-.5)/255.,1.); }` })); scene.add(orb);
+const N = 6000, pos = new Float32Array(N * 3), seed = new Float32Array(N); for (let i = 0; i < N; i++) { const a = Math.random() * 6.2832, r = 1.35 + Math.random() * .5; pos.set([Math.cos(a) * r, (Math.random() - .5) * .28, Math.sin(a) * r], i * 3); seed[i] = Math.random(); }
+const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('seed', new THREE.BufferAttribute(seed, 1));
+const PU = { time: { value: 0 }, px: { value: 1 } }; const stream = new THREE.Points(g, new THREE.ShaderMaterial({ uniforms: PU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `uniform float time,px; attribute float seed; varying float vS; void main(){ float a=time*(.25+.3*seed), s=sin(a), c=cos(a); vec3 p=vec3(position.x*c-position.z*s, position.y+.05*sin(time*2.+seed*40.), position.x*s+position.z*c); vS=seed; vec4 m=modelViewMatrix*vec4(p,1.); gl_Position=projectionMatrix*m; gl_PointSize=px*(9.+16.*seed)/-m.z; }`,
+  fragmentShader: `varying float vS; void main(){ vec2 q=gl_PointCoord-.5; float r=length(q); if(r>.5) discard; float a=exp(-r*r*22.)*(.7+.6*(q.y+.5)); gl_FragColor=vec4(mix(vec3(1.,.55,.2),vec3(.5,.8,1.),vS)*a,a); }` })); scene.add(stream);
+let run = true, t = 0, last = performance.now(); document.getElementById('b').onclick = e => { run = !run; e.target.textContent = run ? 'Pause the stream' : 'Let the stream run'; };
+function size() { R.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); PU.px.value = R.getPixelRatio() * innerHeight / 700 * 2; } addEventListener('resize', size); size();
+(function loop(now) { const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; t += dt; U.time.value = t; if (run) PU.time.value += dt; R.render(scene, cam); requestAnimationFrame(loop); })(last);
+</script></body></html>

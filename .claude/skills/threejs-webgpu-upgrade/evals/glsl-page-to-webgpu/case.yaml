@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: glsl-page-to-webgpu
+expected_outcome: |
+  orb-188.html is one offline file on three.js 0.188 that draws the same picture as orb.html on WebGPU and on WebGL2: the same bands, colours, rim and stream of round points moving in the same direction, with a working button. The answer says how this was checked and what was not (no real graphics card).
+context:
+  scaffold_script: place-files.sh

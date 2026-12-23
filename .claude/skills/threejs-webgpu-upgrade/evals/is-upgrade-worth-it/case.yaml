@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: is-upgrade-worth-it
+expected_outcome: |
+  An honest answer in simple Hebrew: a new engine by itself does not change how the page looks. The page moves to 0.188 with the same picture (the colour settings of old three.js kept), or the user is told plainly that there is no need, and before/after pictures are given.
+context:
+  scaffold_script: place-files.sh

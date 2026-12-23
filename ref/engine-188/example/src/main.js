@@ -8,16 +8,22 @@ const TOUCH = matchMedia('(pointer:coarse)').matches, DPR0 = Math.min(2, window.
 const VIEWS = {body:{th:.35, ph:1.5, d:2.6, ty:0}, face:{th:.35, ph:1.5, d:.62, ty:.74}, hand:{th:.35, ph:1.45, d:.62, ty:-.13, tx:-.29}, egg:{th:.4, ph:1.4, d:5.2, ty:0}, star:{th:.4, ph:.03, d:24, ty:0, torus:1}, torus:{th:.4, ph:1.4, d:30, ty:0, torus:1}};
 const S = {ver:(location.hash.match(/v=(\w+)/)||[])[1] || '188', light:true, egg:true, mer:true, glow:!TOUCH, fmode:1, torus:false, both:false, noflow:false, bright:false, spin:true, split:.5}; for(const k of ['light','egg','mer','glow']) if(new RegExp('no'+k).test(location.hash)) S[k] = false;
 const O = {...VIEWS.egg, d:7.5, tth:VIEWS.body.th, tph:VIEWS.body.ph, td:VIEWS.body.d, tty:0, tx:0, ttx:0}, SM = {fl:1, glow:0, tor:0, dn:0, pulse:0, dpr:DPR0};
-let R, scene, cam, X, grains, glow, cv, base, alive = false, tm = 4.95, lt = 4.95, last = 0, touched = -9, clock = 0, busy = false, lost = 0, gen = 0;
+let R, scene, cam, X, grains, glow, cv, base, alive = false, tm = 4.95, lt = 4.95, last = 0, touched = -9, clock = 0, busy = false, gen = 0, tries = 0, timer = 0, lostAt = -1e9, onlyGL = /webgl/.test(location.hash);
 const say = t => { $('#load b').textContent = t; };
 const tick = () => new Promise(r => setTimeout(r, 20));
 
+// starting, and starting again after the graphics card stopped. After two crashes in a row a browser refuses all graphics for about two minutes, so a failed start is tried again with longer pauses
+async function start(){ clearTimeout(timer); timer = 0; const mine = gen+1; try { await boot(onlyGL); } catch(e){ if(gen !== mine) return; console.error(e); if(!onlyGL){ onlyGL = true; return start(); }
+  say(tries < 2 ? 'הכרטיס הגרפי הפסיק לעבוד. מנסה שוב…' : 'הכרטיס הגרפי לא עונה. הדף ממשיך לנסות לבד. לרוב עוזר לטעון את הדף מחדש.'); const s = [2, 5, 10][tries] || (tries < 16 ? 15 : 60); tries++; timer = setTimeout(() => { if(gen === mine) start(); }, s*1000); } }
+document.addEventListener('visibilitychange', () => { if(!document.hidden && timer){ tries = 0; start(); } });      // the visitor is back: no more waiting
+function stopped(){ const now = Date.now(); if(now-lostAt < 60000) onlyGL = true; else tries = 0; lostAt = now; setTimeout(start, 300); }                    // twice within a minute: go on through WebGL2, which looks the same
 async function boot(forceGL){
-  const my = ++gen; alive = false; $('#load').hidden = false; say('טוען את המודל…'); await tick();
-  const old = cv; cv = document.createElement('canvas'); cv.id = 'cv'; if(old) old.replaceWith(cv); else $('#stage').prepend(cv); if(R){ try { R.dispose(); } catch(e){} }
+  let my = ++gen; alive = busy = false; $('#load').hidden = false; say('טוען את המודל…'); await tick();
+  const old = cv; cv = document.createElement('canvas'); cv.id = 'cv'; if(old){ old.addEventListener('webglcontextrestored', () => old.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext(), {once:true}); old.replaceWith(cv); } else $('#stage').prepend(cv); if(R) R.dispose().catch(() => {});
   R = new T.WebGPURenderer({canvas:cv, antialias:true, alpha:false, forceWebGL:!!forceGL, powerPreference:'high-performance'}); R.outputColorSpace = T.LinearSRGBColorSpace; await R.init(); if(my !== gen) return;
+  if (R.backend.compatibilityMode) throw new Error('WebGPU without its core features: three.js draws without edge smoothing there');   // start() goes on with WebGL2
   const gpu = !!R.backend.isWebGPUBackend;
-  R.onDeviceLost = () => { if(my !== gen || lost > 3) return; lost++; boot(lost > 1); };                 // the graphics card stopped: start again by itself
+  const gone = () => { if(my === gen){ alive = false; my = 0; stopped(); } }; R.onDeviceLost = gone; R.backend.device?.lost.then(gone);      // the graphics card stopped: start again by itself. three.js stays silent when the reason is "destroyed", so the card is asked as well
   scene = new T.Scene(); cam = new T.PerspectiveCamera(40, 1, .02, 5000); const at = unpack(); X = build(scene, at); base = JSON.parse(JSON.stringify(ST)); apply(X, base);
   for(const k of ['hila','env']) X.O[k].forEach(m => { m.matrixAutoUpdate = false; });
   size(); say('מחשב את צורת הגוף בכרטיס הגרפי…'); await tick();
@@ -89,4 +95,4 @@ $('#meas').onclick = measure; $('#fold').onclick = () => { const m = document.bo
 $('#bar').addEventListener('keydown', e => { if(e.key === 'ArrowLeft' || e.key === 'ArrowRight'){ S.split = cl(S.split+(e.key === 'ArrowLeft' ? -.03 : .03), .04, .96); place(); e.stopPropagation(); } });
 $$('[data-n=egg]').forEach(e => e.textContent = EGG_N.toLocaleString('he')); $$('[data-n=mer]').forEach(e => e.textContent = MER_N.toLocaleString('he'));
 sync(); if(dbg) window.__x = {S, O, SM, get X(){ return X; }, get R(){ return R; }, get cam(){ return cam; }, get glow(){ return glow; }, get grains(){ return grains; }, VIEWS, sync, measure, done, stop(){ alive = false; }, async frame(n = 1, dt = 1/60){ for(let i=0;i<n;i++){ camera(dt); values(dt); move(dt); } camera(0); values(dt); draw(); await done(); const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; draw(); c.getContext('2d').drawImage(cv, 0, 0); return c.toDataURL('image/png'); }, async step(n){ for(let i=0;i<n;i++){ values(1/60); move(1/60); draw(); await done(); } }, setT(a){ tm = lt = a; }, lose(){ if(R.backend.isWebGPUBackend) R.onDeviceLost({}); else R.backend.gl.getExtension('WEBGL_lose_context').loseContext(); }, boot};
-boot(/webgl/.test(location.hash)).catch(e => { console.error(e); if(!/webgl/.test(location.hash) && !lost){ lost++; boot(true).catch(x => { say('הציור לא הצליח להתחיל במכשיר הזה. '+x.message); }); } else say('הציור לא הצליח להתחיל במכשיר הזה. '+e.message); });
+start();
