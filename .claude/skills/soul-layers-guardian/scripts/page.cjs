@@ -67,16 +67,18 @@ async function open(b, file, o = {}){
   // nothing is drawn while the page is loading: without a graphics card that is what takes the time
   await p.addInitScript(() => { window.__idle = true; for(const C of [window.WebGL2RenderingContext, window.WebGLRenderingContext]) if(C) for(const k of ['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced']) if(C.prototype[k]){ const f = C.prototype[k]; C.prototype[k] = function(...a){ if(!window.__idle) return f.apply(this, a); }; } });
   await p.goto('file://' + path.resolve(file) + (o.hash ?? '#dbg&hq'), { timeout:180000 });
-  await p.waitForFunction(bare => { if(window.__step) __step(50); return !document.getElementById('load') && (bare || window.__soul); }, !!o.bare, { timeout:180000, polling:50 }); if(o.bare) return p;
+  await p.waitForFunction(bare => { if(window.__step) try{ __step(50); }catch(e){ window.__stopped = String(e && e.message || e).slice(0, 200); return true; } return !document.getElementById('load') && (bare || window.__soul); }, !!o.bare, { timeout:180000, polling:50 });
+  const stopped = await p.evaluate(() => window.__stopped); if(stopped) err('התנועה נעצרת: ' + stopped); if(o.bare) return p; if(stopped) throw Error('התנועה נעצרת: ' + stopped);
   p.missing = await p.evaluate(handles); await p.evaluate(() => { window.__idle = false; }); return p;
 }
 
 // The page as a visitor opens it: no special address, so with the opening film and with the sharpness that follows the speed. Frames come fast, then very slowly, then fast again.
 // Returns the sharpness (pixels of the picture for every pixel of the page) along the way: a version that gives up sharpness sooner, or does not come back, is seen here.
 async function visit(b, file, o){
-  const p = await open(b, file, { ...o, hash:'', bare:true }), sharp = await p.evaluate(() => { const c = [...document.querySelectorAll('canvas')].sort((x, y) => y.clientWidth*y.clientHeight - x.clientWidth*x.clientHeight)[0], L = [], run = (n, ms) => { for(let i = 0; i < n; i++) __step(ms); L.push(+(c.width/c.clientWidth).toFixed(2)); };
-    run(40, 16); for(let i = 0; i < 8; i++) run(30, 70); for(let i = 0; i < 6; i++) run(80, 16); return L; });
-  await p.evaluate(() => { window.__idle = false; __step(16); }); const errs = p.errs; await p.context().close(); return { sharp, errs };
+  const p = await open(b, file, { ...o, hash:'', bare:true }), r = p.errs.some(e => /נעצרת/.test(e)) ? { sharp:[] } : await p.evaluate(() => { const c = [...document.querySelectorAll('canvas')].sort((x, y) => y.clientWidth*y.clientHeight - x.clientWidth*x.clientHeight)[0], L = [], run = (n, ms) => { for(let i = 0; i < n; i++) __step(ms); L.push(+(c.width/c.clientWidth).toFixed(2)); };
+    // an error in a frame stops the movement for a visitor for good
+    try{ run(40, 16); for(let i = 0; i < 8; i++) run(30, 70); for(let i = 0; i < 6; i++) run(80, 16); window.__idle = false; __step(16); }catch(e){ return { sharp:L, stopped:String(e && e.message || e).slice(0, 200) }; } return { sharp:L }; });
+  const errs = [...p.errs, ...(r.stopped ? ['התנועה נעצרת: ' + r.stopped] : [])]; await p.context().close(); return { sharp:r.sharp, errs };
 }
 
 // The page around the model, without the model itself: the panel in its full length, the buttons, the names of the layers. On a phone: closed, and with the sheet open.

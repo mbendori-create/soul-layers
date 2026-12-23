@@ -56,7 +56,7 @@ It builds `src/app.html` in a separate folder and compares it with the live site
 | 2 | something changed, there is more to draw, it is heavier, or the change he asked for cannot be seen | show him before and after, and let him decide |
 | 3 | the check did not work, or a part of it was not checked (the report says which) | repair that first. It is not a pass |
 
-Then open the pictures yourself: `pics/big_*` for what changed, and `*_map.png` (green got stronger, red got weaker). Numbers say how much; only looking says whether it is ugly.
+Then open the pictures yourself: `pics/big_*` for what changed, and `*_map.png` (green got stronger, red got weaker). Numbers say how much; only looking says whether it is ugly. When a part got neither weaker, stronger nor displaced and only a trace of it differs, the answer is 2 and not 1: look, and let him decide.
 
 When a rule is broken, `references/rules.md` has for every rule what he asked for, what broke it before and where in the code it lives. Read the part of the broken rule before fixing.
 
