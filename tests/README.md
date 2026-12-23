@@ -4,6 +4,12 @@
 
 הריצו את הפקודות משורש הענף, אחרי `python3 src/build.py vendor`.
 
+הבדיקות כאן בודקות שהכול עובד. הן לא אומרות אם התמונה נשארה כמו שהמשתמש אישר. לזה יש את "שומר המודל" (`.claude/skills/soul-layers-guardian/`), שגם מריץ את הבדיקות המהירות:
+
+```bash
+node .claude/skills/soul-layers-guardian/scripts/guard.cjs --steps rules,pictures,weight,tests
+```
+
 ## `ui/`: הממשק
 
 - `err.js`: טוען את המודל ומדפיס שגיאות. גודל המסך נקבע ב-`VW`, ו-`MOBILE=1` מדמה טלפון. בסוף הוא מדפיס `load present: false` אם הטעינה הסתיימה, ו-`load present: true` אם היא לא הסתיימה בתוך 25 שניות.

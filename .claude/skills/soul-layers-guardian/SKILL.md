@@ -1,0 +1,103 @@
+---
+name: soul-layers-guardian
+description: שומר המודל. Guards the soul-layers 3D model ("רבדי הנשמה") against damage from its own upgrades - compares every new version with the version the user approved, checks that his rules were kept (exact torus star, 12 vortex tubes, strong grid lines, full body detail), that the picture is the same, and that the model did not become heavier. Use it after ANY change to src/app.html of this model, however small, during any speed-up, before showing a new version and before every upload to the live site - also when he only says "לשדרג", "לשנות במודל", "להוסיף כפתור", "משהו נראה חלש", "זה נראה שונה", "כבד", "לא חלק", "תבדוק שלא הרסת כלום", "להעלות לאתר" or "שומר המודל". Not for other 3D pages, and not for moving a page to a new engine (that is threejs-webgpu-upgrade).
+---
+
+# שומר המודל: the guardian of the soul-layers model
+
+## Summary
+
+An upgrade once weakened the torus and the grid lines, and it was the user who noticed. All tests had passed, because nobody had compared the new picture with the one he liked. This skill does that comparison before he has to.
+
+One command draws the approved version and the new one at exactly the same moment, each part of the model alone and the whole picture in 16 looks, and answers three questions:
+
+1. Are the user's rules kept?
+2. Is the picture the same, except for what he asked to change?
+3. Did the model become heavier?
+
+The answer is a report in Hebrew with before/after pictures.
+
+## When to Use
+
+- After every change to the model's code, also "only a refactor" and "only a button". The faults that reached the live site were side effects of a change to something else.
+- While making it faster: a speed-up counts only when the picture stays the same.
+- When the user says that something looks weaker, different or heavy: compare with the version he liked (`--approved <commit>`), and the report shows where the difference is.
+- Before an upload, with the tests.
+
+## Steps
+
+### 1. Before the change
+Write down what is supposed to change, in his words, and translate it into parts: `torus, vortex, grid, figure, egg, blessing, walls, meridians, crowns, creator`. That is the `--expect` list. No visible change planned means no `--expect`. Decide this before you look at results; adding a part afterwards to make a failure go away defeats the purpose.
+
+### 2. Run the guardian
+From the root of the repository, on the branch with the sources:
+
+```bash
+node <skill>/scripts/guard.cjs --out /tmp/guard
+```
+
+It builds `src/app.html` in a separate folder and compares it with the live site (`origin/main`), which is the last version the user approved. It takes about two minutes; run it in the background, and run nothing heavy beside it, because the last step measures speed.
+
+| You want | Add |
+|---|---|
+| a change he asked for | `--expect figure` or `--expect figure,meridians` |
+| another approved version | `--approved <branch, commit or file>` |
+| a built file | `--new <file>` |
+| a quick look while working | `--steps rules,pictures` |
+| everything, before an upload | `--steps rules,pictures,weight,tests` |
+| also the slow test suites | the same with `--full` (half an hour or more) |
+
+### 3. Read the answer
+
+| Exit code | Meaning | What to do |
+|---|---|---|
+| 0 | everything is kept | go on |
+| 1 | a rule is broken | fix the code and run again. Do not show it as finished and do not upload |
+| 2 | something changed, or it is heavier | show him before and after, and let him decide |
+| 3 | the check did not work, or not everything was checked | repair that first. It is not a pass |
+
+Then open the pictures yourself: `pics/big_*` for what changed, and `*_map.png` (green got stronger, red got weaker). Numbers say how much; only looking says whether it is ugly.
+
+When a rule is broken, `references/rules.md` has for every rule what he asked for, what broke it before and where in the code it lives. Read the part of the broken rule before fixing.
+
+Do not loosen a limit in the scripts to make a version pass. If a limit is really wrong, say so to the user with the picture, and change it in a commit of its own.
+
+### 4. If it is heavier, or he says it is not smooth
+
+```bash
+node <skill>/scripts/layers.cjs
+```
+
+shows what every group of layers costs. Work on the most expensive one, with better code and the same picture. Fewer details, lower sharpness, fewer points or a light view for weak devices are not options here: he refused all of them. `references/speed.md` has the known costs, ideas that worked, ideas that did not, and how to avoid fooling yourself with noise.
+
+This machine draws without a graphics card. Its times compare versions; they do not say how smooth the model is on his phone. When that matters, ask him to open the version on his device, and say plainly that you could not test it.
+
+### 5. Tell the user
+In Hebrew, short, without file names or numbers he did not ask for. First the verdict, then the pictures, then one question if there is something to decide:
+
+> בדקתי את הגרסה החדשה מול האתר החי.
+> **נשמר:** הטורוס, הוורטקס, קווי הרשת, הגוף, וכל הכפתורים.
+> **השתנה:** רק הדמות, כמו שביקשת. (תמונות לפני ואחרי)
+> **משקל:** אין הבדל שאפשר להוכיח.
+> **לא נבדק:** חלקות במכשיר אמיתי.
+>
+> להעלות לאתר?
+
+Send `report.html` when something changed. If the guardian caught a fault and you fixed it, say so in one sentence; he should know what almost happened.
+
+### 6. Before and after an upload
+- Upload only after he approved this version in words. Approval of an idea or of an earlier picture is not approval of the upload.
+- Before: the full run, exit code 0, or 2 with only changes he approved.
+- After: the file that the site serves must be the file that was checked (`curl -s <site> | sha256sum` against `app/index.html`). From then on this is the approved version, and the guardian compares with it by itself.
+
+### 7. When he makes a new decision
+A new "do not change this" belongs in three places, or it is forgotten: `HANDOFF.md` (the section with his decisions), `references/rules.md` here, and a check, as a part or view in `scripts/page.cjs` or a test in `tests/ui/`. Then prove the check: break the rule on purpose in a copy, and see that it is caught.
+
+## Gotchas
+
+- A part can look strong alone and be lost behind the layers. That is how the torus went from 100% to 55% without anybody seeing it. So torus and vortex are also measured by the light they add over everything else.
+- Compare with the approved version, not with your own previous attempt. Small steps, each "almost the same", add up.
+- "All tests pass" says that buttons and structures work. It does not say that the picture is the same.
+- A single speed run proves nothing: two identical copies differ by up to 10% here. The script measures a second copy of the approved version for this reason.
+- Never call the long function of the body (`bodyD`, `sdfW`) from a second place in the shader. The picture stays the same, and on some devices the graphics card gives up and the site goes down. It happened once.
+- If the script says a part "was not found", a name in `window.__soul` changed. Repair the name; do not skip the part.

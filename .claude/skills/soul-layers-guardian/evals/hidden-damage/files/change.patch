@@ -1,0 +1,28 @@
+diff --git a/src/app.html b/src/app.html
+index d7640ca..b896e78 100644
+--- a/src/app.html
++++ b/src/app.html
+@@ -577,7 +577,7 @@ const TIERS = [
+   txt:'החלק הרגשי של הנשמה. 12 רבדים: מעטפת הרגש הגבוה של הנשמה, שעוטפת את עולם היצירה. לכל רובד תפקיד משלו.'},
+  {id:'chaya', name:'חיה', world:'עולם האצילות · החלק המנטלי', count:12, col:'#ad82ff', r0:9.6, r1:17, op:.36, M:36,P:22,th:.013, roles:1,
+   txt:'החלק המנטלי של הנשמה. 12 רבדים: מעטפת חיצונית, רחבה וצלולה יותר. לכל רובד תפקיד משלו.'},
+- {id:'yechida', name:'יחידה', world:'עולם אדם קדמון · החלק הרוחני', count:12, col:'#ff80d2', r0:19.5, r1:33, op:.32, M:40,P:24,th:.011, roles:1,
++ {id:'yechida', name:'יחידה', world:'עולם אדם קדמון · החלק הרוחני', count:12, col:'#ff6fd8', r0:19.5, r1:33, op:.32, M:40,P:24,th:.011, roles:1,
+   txt:'החלק הרוחני של הנשמה. 12 רבדים: מעטפת גבוהה, מעל עולם האצילות. לכל רובד תפקיד משלו.'},
+  {id:'goral', name:'שדות הגורל', world:'עולמות אור אין-סוף · 7 שדות', count:7, col:'#e0a868', r0:35.5, r1:40.5, op:.3, M:48,P:28,th:.01, field:1, shellOnly:1,
+   txt:'שבעה שדות בעולמות אור אין-סוף, בין היחידה לנשמה האלוהית. לשדות הגורל אין גוף: כל שדה הוא מעטפת בלבד. בספר: "7 שדות הגורל".'},
+@@ -1160,12 +1160,12 @@ function wall(geo, uniforms, vertexShader, fragmentShader){
+ }
+ const lod = (g, geo) => { if(g.children[0].geometry !== geo) for(const m of g.children) m.geometry = geo; };
+ // the strength of the grid lines on the walls: over all the layers they stand out as they did before the engine was rebuilt (tests/ui/grid_lines.js)
+-const GRID = {hila:.2, ruach:.28, elohit:.19, elohut:.22, atid:.22, bracha:.22};
++const GRID = {hila:.13, ruach:.18, elohit:.12, elohut:.14, atid:.14, bracha:.14};
+ TIERS.forEach((t, ti) => t.r.forEach((a, i) => {
+   let c = t.col;
+   if(t.id==='hila') c = ['#ffd65a','#f0a91f','#ffc04d'][i];
+   const uniforms = {col:tint(c, t.id==='hila' ? 1.2 : 1.35), op:{value:t.op*(t.ops ? t.ops[i] : 1)}, M:{value:t.M}, P:{value:t.P}, th:{value:t.th}, hat:{value:t.hat||0},
+-    hi:{value:1}, cutc:UN.cutc, a0:{value:1}, gw:{value:t.gw}, gn:{value:GRID[t.id] || .26}, grid:UN.grid, glow:UN.glow, veil:UN.veil, cf:{value:1}, sc:{value:new T.Vector3(1,1,1)}, egg:{value:EGG}, rot:{value:(i*.137)%1},
++    hi:{value:1}, cutc:UN.cutc, a0:{value:1}, gw:{value:t.gw}, gn:{value:GRID[t.id] || .17}, grid:UN.grid, glow:UN.glow, veil:UN.veil, cf:{value:1}, sc:{value:new T.Vector3(1,1,1)}, egg:{value:EGG}, rot:{value:(i*.137)%1},
+     gloss:{value:t.id==='hila' ? .3 : 0}, dfm:t.id==='hila' ? DFM : DFM0, wvy:WVY, key:UN.key, rimL:UN.rimL, disp:{value:DISP[t.id]||0}, fn:{value:prism(DISP[t.id]||0)}, ix:{value:0}, time:UN.lt, seed:{value:(ti*.37+i*.173)%1}};
+   const mesh = wall(SPH[2], uniforms, SVS, SFS);
+   let env = null;
