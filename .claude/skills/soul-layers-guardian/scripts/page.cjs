@@ -81,8 +81,11 @@ async function visit(b, file, o){
 
 // The page around the model, without the model itself: the panel in its full length, the buttons, the names of the layers. On a phone: closed, and with the sheet open.
 async function panel(b, file, o){
-  const p = await open(b, file, { ...o, bare:true }), shot = async () => 'data:image/png;base64,' + (await p.screenshot({ animations:'disabled', caret:'hide', timeout:60000 })).toString('base64'), run = n => p.evaluate(n => { for(let i = 0; i < n; i++) __step(50); }, n);
-  await p.addStyleTag({ content:'canvas{visibility:hidden!important}' }); await run(60); const out = [];
+  const p = await open(b, file, { ...o, bare:true }), one = async () => 'data:image/png;base64,' + (await p.screenshot({ animations:'disabled', caret:'hide', timeout:60000 })).toString('base64'),
+    // some of the page moves by the real clock: wait until two pictures in a row are the same
+    shot = async () => { let u = await one(); for(let i = 0; i < 8; i++){ await p.waitForTimeout(350); await run(3); const v = await one(); if(v === u) return v; u = v; } return u; }, run = n => p.evaluate(n => { const s = __soul, O = s.O; s.S.auto = false; for(let i = 0; i < n; i++){ O.th = O.tth = .4; O.ph = O.tph = 1.4; O.d = O.td = 30; O.ty = O.tty = 0; if(s.setT) s.setT(20); __step(50); } }, n);
+  await p.addStyleTag({ content:'canvas{visibility:hidden!important}#hint,#toast{display:none!important}' });      // the hints come and go by the real clock
+  await run(60); const out = [];
   if(o.phone){ out.push(await shot()); await p.evaluate(() => { __soul.ctlSheet.set('full', false); }); await run(40); out.push(await shot()); }
   else { const h = await p.evaluate(() => { const a = document.getElementById('panel'); return a ? a.scrollHeight : 0; }); await p.setViewportSize({ width:o.w, height:Math.min(5000, Math.max(o.h, h + 40)) }); await run(40); out.push(await shot()); }
   await p.context().close(); return out;
