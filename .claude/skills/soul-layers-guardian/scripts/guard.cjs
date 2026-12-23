@@ -4,7 +4,8 @@
 //   node guard.cjs                                       the approved version (the live site) against a fresh build of src/app.html
 //   node guard.cjs --new page.html --approved old.html   two built files, or for --approved a branch or commit that holds index.html or app/index.html
 //   --expect figure,egg    the parts that were meant to change: they are shown, and everything else has to stay the same
-//                          panel = the buttons, the names and the texts on the page
+//                          panel = the page around the model: buttons, names, texts and the colours beside the names
+//                          walls:yechida = only this layer was meant to change (more than one: walls:chaya+goral). walls alone lets every layer change
 //   --steps rules,pictures,weight,tests                  only some of the steps (default: rules, pictures and weight)
 //   --full                 with the tests also the slow ones (about half an hour)
 //   --out folder           where the report goes (default: a new folder in the temporary folder)
@@ -18,10 +19,10 @@ const T0 = Date.now(), say = s => console.log(`[${String(Math.round((Date.now() 
 const stop = m => { console.log('הבדיקה עצמה לא עבדה: ' + m); if(R.out) try{ report(Object.assign(R, { rules:[{ id:'works', he:'הבדיקה עצמה', state:'unchecked', why:[m] }], parts:[], looks:[], weight:[], tests:[], ran:[], approved:R.approved || '', fresh:R.fresh || '', date:'' }), R.out); }catch(e){} process.exit(3); };
 const OPTS = {}; { const L = process.argv.slice(2), known = ['new', 'approved', 'expect', 'steps', 'full', 'out', 'help']; for(let i = 0; i < L.length; i++){ const m = L[i].match(/^--([a-z]+)(?:=(.*))?$/); if(!m || !known.includes(m[1])) stop(`${L[i]} is not an option. The options: ${known.map(k => '--' + k).join(' ')}`); OPTS[m[1]] = m[2] ?? (!['full', 'help'].includes(m[1]) && L[i + 1] !== undefined && !L[i + 1].startsWith('--') ? L[++i] : true); if(OPTS[m[1]] === true && !['full', 'help'].includes(m[1])) stop(`--${m[1]} needs a value`); } }
 const arg = (k, d) => OPTS[k] ?? d;
-if(arg('help')){ console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 13).join('\n').replace(/^\/\/ ?/gm, '')); process.exit(0); }
-const STEPS = String(arg('steps', 'rules,pictures,weight')).split(','), FULL = !!arg('full', false), EXPECT = String(arg('expect', '')).split(',').filter(x => x && x !== 'true');
+if(arg('help')){ console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 14).join('\n').replace(/^\/\/ ?/gm, '')); process.exit(0); }
+const STEPS = String(arg('steps', 'rules,pictures,weight')).split(','), FULL = !!arg('full', false), LAYERS = [], EXPECT = String(arg('expect', '')).split(',').filter(x => { const m = x.match(/^walls:(.+)$/); if(m) LAYERS.push(...m[1].split('+')); return x && !m; });
 { const known = [...P.PARTS.map(p => p.part), 'panel'], bad = EXPECT.filter(x => !known.includes(x)); if(bad.length) stop(`--expect: ${bad.join(', ')} is not a part. The parts: ${known.join(', ')}`); const s = STEPS.filter(x => !['rules', 'pictures', 'weight', 'tests'].includes(x)); if(s.length) stop('--steps: ' + s.join(', ') + ' is not a step'); }
-const OUT = path.resolve(arg('out', fs.mkdtempSync(path.join(os.tmpdir(), 'soul-guard-')))); fs.mkdirSync(path.join(OUT, 'pics'), { recursive:true });
+const OUT = path.resolve(arg('out') || fs.mkdtempSync(path.join(os.tmpdir(), 'soul-guard-'))); fs.mkdirSync(path.join(OUT, 'pics'), { recursive:true });
 // nothing of an earlier run stays in the folder
 for(const f of ['report.html', 'summary.txt', 'result.json', 'a.html', 'b.html', 'approved.html', 'guard-build']) fs.rmSync(path.join(OUT, f), { recursive:true, force:true }); for(const f of fs.readdirSync(path.join(OUT, 'pics'))) if(/_(before|after|map)\.png$/.test(f)) fs.rmSync(path.join(OUT, 'pics', f)); R.out = OUT; R.expect = EXPECT;
 const git = (...a) => execFileSync('git', a, { maxBuffer:1 << 28, stdio:['ignore', 'pipe', 'ignore'] }), isFile = f => { try{ return fs.statSync(f).isFile(); }catch(e){ return false; } };
@@ -61,7 +62,7 @@ function rulesStep(A, B, files){
   rule('blessing', 'שדות הברכה: שבע מעטפות, בלי גופים', b.blessing.fields === 7 && !b.blessing.bodies ? 'ok' : 'broken', b.blessing.fields === 7 && !b.blessing.bodies ? '' : `${b.blessing.fields} שדות, ${b.blessing.bodies} גופים בתוכם`);
   const PROP = { walls:'מעטפות', bodies:'גופים', op:'עמעום' };
   for(const k in a.layers){ const x = a.layers[k], y = b.layers[k], he = x.name || k; if(!y){ rule('dimming', RULE.dimming, 'broken', `השכבה "${he}" חסרה`); continue; }
-    for(const q in PROP) if(x[q] !== y[q]) rule('dimming', RULE.dimming, EXPECT.includes('walls') ? 'expected' : 'broken', `השכבה "${he}", ${PROP[q]}: ${x[q]} ← ${y[q]}`);
+    for(const q in PROP) if(x[q] !== y[q]) rule('dimming', RULE.dimming, EXPECT.includes('walls') || LAYERS.includes(k) ? 'expected' : 'broken', `השכבה "${he}", ${PROP[q]}: ${x[q]} ← ${y[q]}`);
     if(x.lines && y.lines && x.lines.some((v, i) => v !== null && y.lines[i] !== null && v !== y.lines[i])) rule('grid', RULE.grid, EXPECT.includes('grid') ? 'expected' : 'broken', `השכבה "${he}": ` + ['אור הקווים', 'אטימות הקווים', 'הקווים האלכסוניים'].flatMap((n, i) => x.lines[i] === y.lines[i] ? [] : [`${n} ${x.lines[i]} ← ${y.lines[i]}`]).join(', ')); }
   const df = Object.keys(a.defaults).filter(k => !same(a.defaults[k], b.defaults[k])), sl = Object.keys(a.sliders).filter(k => a.sliders[k] !== b.sliders[k]);
   rule('dimming', RULE.dimming, df.length || sl.length ? 'broken' : 'ok', df.length || sl.length ? 'השתנה: ' + [...df.map(k => `${k}: ${a.defaults[k]} ← ${b.defaults[k]}`), ...sl.map(k => `המחוון ${k}: ${a.sliders[k]} ← ${b.sliders[k]}`)].slice(0, 6).join(', ') : '');
@@ -87,7 +88,7 @@ function memory(file, browser, sizes){
   const key = crypto.createHash('sha256').update(fs.readFileSync(file)).update(fs.readFileSync(path.join(__dirname, 'page.cjs'))).update(fs.readFileSync(path.join(__dirname, 'facts.cjs'))).update(browser.version()).digest('hex').slice(0, 24), dir = path.join(os.tmpdir(), 'soul-guard-memory', key), pages = {}; fs.mkdirSync(dir, { recursive:true });
   const page = dev => pages[dev] = pages[dev] || P.open(browser, file, sizes[dev]), keep = async (name, f) => { const to = path.join(dir, name); if(isFile(to)) return JSON.parse(fs.readFileSync(to, 'utf8')); const v = await f(); fs.writeFileSync(to + '.' + process.pid, JSON.stringify(v)); fs.renameSync(to + '.' + process.pid, to); return v; };
   return { page, visit:dev => keep('visit_' + dev, () => P.visit(browser, file, VISIT[dev])), panel:dev => keep('panel_' + dev, () => P.panel(browser, file, PANEL[dev])),
-    ask:(dev, f, x) => keep(crypto.createHash('sha1').update(dev + f + JSON.stringify(x ?? null)).digest('hex'), async () => { const p = await page(dev), v = await p.evaluate(f, x); if(await p.evaluate(LOST)) throw Error('the approved version lost its picture on this machine: run the check again'); return v; }), about:() => keep('about', async () => { const p = await page('desk'); return { missing:p.missing, errs:p.errs }; }) };
+    ask:(dev, f, x) => keep(crypto.createHash('sha1').update(dev + f + JSON.stringify(x ?? null)).digest('hex'), async () => { const p = await page(dev), v = await p.evaluate(f, x); if(await p.evaluate(LOST)) throw Error('the approved version lost its picture on this machine: run the check again'); return v; }), about:() => keep('about', async () => { const p = await page('desk'); return { missing:p.missing, errs:p.errs, ...await p.evaluate(() => { const L = {}, size = {}; for(const h of __soul.shells){ L[h.t.id] = h.t.name; size[h.t.id] = Math.max(...h.t.r); } return { layers:L, size }; }) }; }) };
 }
 
 // ---- pictures. Runs in an empty page: how two pictures differ, and a picture of the difference
@@ -111,13 +112,15 @@ const save = (n, u) => { fs.writeFileSync(path.join(OUT, 'pics', n + '.png'), Bu
 
 // Several browsers work side by side, each with both versions. A picture does not depend on what was shown before it, so it does not matter who draws it.
 async function picturesStep(lanes, about){
-  const without = EXPECT.filter(k => k !== 'grid' && k !== 'panel'), lines = EXPECT.includes('grid'), jobs = [], res = [];
-  const PART = ([v, k]) => { G.look(v); return G.part(k, v.over); }, LOOK = v => { G.look(v); return G.url(); }, REST = ([v, o]) => { G.look(v); return G.url(o); }, HAS = he => [...document.querySelectorAll('button')].some(e => e.textContent.includes(he));
+  const but = LAYERS.join('+') || null, without = [...EXPECT.filter(k => k !== 'grid' && k !== 'panel'), ...(but ? ['layer:' + but] : [])], lines = EXPECT.includes('grid'), jobs = [], res = [];
+  const PART = ([v, k, but]) => { G.look(v); return G.part(k, v.over, but); }, LOOK = v => { G.look(v); return G.url(); }, REST = ([v, o]) => { G.look(v); return G.url(o); }, HAS = he => [...document.querySelectorAll('button')].some(e => e.textContent.includes(he));
   const both = async (l, dev, f, x) => { const [u, v] = await Promise.all([l.old.ask(dev, f, x), l.now[dev]().then(async p => { const v = await p.evaluate(f, x); if(await p.evaluate(LOST)) R.lost = true; return v; })]); return { u, v, c:await l.tool.evaluate(compare, [u, v]) }; };
   for(const dev of ['desk', 'phone']){ const ph = dev === 'phone', D = ph ? 'טלפון: ' : '';
     for(const q of P.PARTS){ if(ph && !['torus', 'vortex', 'grid', 'figure', 'egg'].includes(q.part)) continue;
       if(q.part !== 'grid' && (about.old.includes(q.part) || about.now.includes(q.part))){ if(!ph) jobs.push({ q, D, lost:!about.old.includes(q.part) }); continue; }
-      q.views.forEach((v, i) => { if(!ph || v.over || i < (q.part === 'grid' ? 2 : 1)) jobs.push({ q, v, i, D, ph, run:l => both(l, dev, PART, [v, q.part]) }); }); }
+      q.views.forEach((v, i) => { if(!ph || v.over || i < (q.part === 'grid' ? 2 : 1)) jobs.push({ q, v, i, D, ph, run:l => both(l, dev, PART, [v, q.part, ['walls', 'grid'].includes(q.part) ? but : null]) }); }); }
+    // a layer that was meant to change, alone: from outside and from inside. The distance comes from the approved version, so a layer that grew is seen to grow
+    if(!ph) for(const id of LAYERS) for(const [i, view, k] of [[0, 'מבחוץ', 5], [1, 'מבפנים', .8]]) { const v = { he:view, d:+(about.size[id]*k).toFixed(2), ph:1.3 }; jobs.push({ q:{ part:'layer:' + id, he:`השכבה "${about.layers[id]}"` }, v, i, D, ph, run:l => both(l, dev, PART, [v, 'layer:' + id, null]) }); }
     for(const v of P.LOOKS) if(!ph || ['opening', 'all', 'body', 'noflow'].includes(v.id)) jobs.push({ v, D, ph, run:async l => { const r = await both(l, dev, LOOK, v); if(EXPECT.length && grade(r.c) === 'changed') r.rest = (await both(l, dev, REST, [v, { without, lines }])).c;
       if(v.button && !ph && await l.old.ask(dev, HAS, v.button)){ const base = await (await l.now[dev]()).evaluate(LOOK, { ...v, js:v.base }); r.works = grade(await l.tool.evaluate(compare, [r.v, base])) === 'changed'; } return r; } }); }
   for(const dev of ['desk', 'phone']) jobs.push({ panel:dev, ph:dev === 'phone', run:async l => { const [a, b] = await Promise.all([l.old.panel(dev), l.now.panel(dev)]), out = []; for(let i = 0; i < a.length; i++) out.push({ u:a[i], v:b[i], c:await l.tool.evaluate(compare, [a[i], b[i]]) }); return out; } });
@@ -137,22 +140,24 @@ async function picturesStep(lanes, about){
       return rule('buttons', RULE.buttons, c.stands.moved > .05 && c.flow.moved < .03 ? 'ok' : 'broken', c.stands.moved > .05 ? c.flow.moved < .03 ? '' : 'ב"בלי זרימה" הטורוס נע אחרת מהרגיל' : 'ב"בלי זרימה" הטורוס עומד במקום'); }
     if(q && !r){ const say = j.lost ? 'החלק לא נמצא בגרסה החדשה' : 'אי אפשר לבדוק אותו לבד: הגרסה שאישרת ישנה מדי'; R.parts.push({ part:q.part, he:q.he, view:'', state:j.lost ? 'broken' : 'unchecked', say }); if(j.lost || q.rule) rule(q.rule || 'whole', q.rule ? RULE[q.rule] : 'כל החלקים קיימים', j.lost ? 'broken' : 'unchecked', q.he + ': ' + say); return; }
     const c = r.c; let st = grade(c, v.over ? NEAR.over : q && q.part === 'grid' && EXPECT.includes('walls') ? NEAR.grid : null);
-    if(q){ const empty = !c.size && c.la < .05 && c.lb < .05; if(empty) st = 'unchecked'; else if(st === 'changed') st = EXPECT.includes(q.part) ? 'expected' : q.rule && !trace(c) ? 'broken' : 'changed';
+    if(q){ const empty = !c.size && c.la < .05 && c.lb < .05; if(empty) st = 'unchecked'; else if(st === 'changed') st = EXPECT.includes(q.part) || q.part.startsWith('layer:') || (q.part === 'blessing' && LAYERS.includes('bracha')) ? 'expected' : q.rule && !trace(c) ? 'broken' : 'changed';
       const say = empty ? 'התמונה ריקה בשתי הגרסאות, לא נבדק' : st === 'ok' ? '' : st === 'tiny' ? 'הבדל שאי אפשר לראות' : words(c);
-      R.parts.push({ part:q.part, he:D + q.he, view:v.he, look:v, state:st, say, light:c.light, detail:c.detail, moved:c.moved, worst:c.worst, ph, ...keep(`${ph ? 'phone_' : ''}${q.part}${i}`) }); if(q.rule) rule(q.rule, RULE[q.rule], st, st === 'ok' || st === 'tiny' ? '' : `${D}${v.he}: ${say}`); return; }
+      R.parts.push({ part:q.part, he:D + q.he + (but && ['walls', 'grid'].includes(q.part) ? ' (בלי מה שביקשת לשנות)' : ''), view:v.he, look:v, but:['walls', 'grid'].includes(q.part) ? but : null, state:st, say, light:c.light, detail:c.detail, moved:c.moved, worst:c.worst, ph, ...keep(`${ph ? 'phone_' : ''}${q.part.replace(':', '_')}${i}`) }); if(q.rule) rule(q.rule, RULE[q.rule], st, st === 'ok' || st === 'tiny' ? '' : `${D}${v.he}: ${say}`); return; }
     const id = (ph ? 'phone_' : '') + 'look_' + v.id, pics = keep(id); let say = st === 'changed' ? words(c) : st === 'tiny' ? 'הבדל שאי אפשר לראות' : '';
     if(!c.size && c.la < 2 && c.lb < 2) st = 'unchecked', say = 'התמונה ריקה בשתי הגרסאות'; else if(!c.size && c.lb < 1) st = 'broken', say = 'התמונה ריקה בגרסה החדשה';
     else if(r.rest){ if(grade(r.rest) !== 'changed') st = 'expected', say = 'השתנה רק מה שביקשת. ' + say; else { say = 'גם בלי החלקים שביקשת לשנות: ' + words(r.rest); if(r.rest.map){ pics.map = save(id + '_map', r.rest.map); pics.mapJ = r.rest.J.map; } } }
     R.looks.push({ id:v.id, he:D + v.he, look:v, ph, state:st, say, light:c.light, detail:c.detail, worst:c.worst, ...pics }); if('works' in r) rule('buttons', RULE.buttons, r.works ? 'ok' : 'broken', r.works ? '' : `"${v.button}" לא משנה את התמונה`); });
-  R.still = EXPECT.filter(k => k === 'panel' ? !R.looks.some(x => /panel/.test(x.id) && x.state === 'expected') : !R.parts.some(x => x.part === k && x.state === 'expected')).map(k => k === 'panel' ? 'התפריט והכפתורים' : P.PARTS.find(q => q.part === k).he);
+  // all the layers were meant to change, so the full pictures can not tell the walls from their grid lines: when the lines are broken, no full picture counts as "only what you asked"
+  if(EXPECT.includes('walls') && R.rules.some(r => r.id === 'grid' && r.state === 'broken')) for(const x of R.looks) if(x.state === 'expected' && !/panel/.test(x.id)) x.state = 'changed', x.say = 'אולי לא רק מה שביקשת, כי גם קווי הרשת השתנו. ' + x.say.replace('השתנה רק מה שביקשת. ', '');
+  R.still = [...EXPECT, ...LAYERS.map(id => 'layer:' + id)].filter(k => k === 'panel' ? !R.looks.some(x => /panel/.test(x.id) && x.state === 'expected') : !R.parts.some(x => x.part === k && x.state === 'expected')).map(k => k === 'panel' ? 'התפריט והכפתורים' : k.startsWith('layer:') ? `השכבה "${about.layers[k.slice(6)]}"` : P.PARTS.find(q => q.part === k).he);
 }
 const RULE = { torus:'שדה הטורוס: כוכב מדויק וחזק', vortex:'הוורטקס: 12 צינורות אור, והאור זורם בהם בספירלה', grid:'קווי הרשת על המעטפות חזקים', figure:'הדמות: כל הפרטים, בעור, בזהב ובזכוכית', egg:'ביצת הזהב: האור יורד מבחוץ ועולה בציר', blessing:'שדות הברכה: שבע מעטפות, בלי גופים', dimming:'השכבות: אותו מראה, אותו עמעום ואותן ברירות מחדל', buttons:'הכפתורים "צבעים בהירים וזוהרים", "ניגודיות גבוהה", "בלי זרימה" ו"כתר זהב" עובדים' };
 
 // the pictures for the user: twice as sharp, only of what changed
 async function bigPictures(lanes, only = 6){
   const list = [...R.parts, ...R.looks].filter(x => ['broken', 'changed', 'expected'].includes(x.state) && x.before && !x.ph && x.look), seen = {}, pick = list.filter(x => { const k = x.part || x.id; seen[k] = (seen[k] || 0) + 1; return seen[k] === 1; }).slice(0, only).flatMap(x => [[x, 'before'], [x, 'after']]);
-  const f = ([v, part]) => { const R = __soul.R; R.setPixelRatio(2); G.look(v); if(part) G.part(part, v.over); else G.url(); const u = [G.canvas.toDataURL('image/png'), G.canvas.toDataURL('image/jpeg', .88)]; R.setPixelRatio(1); __step(0); return u; };
-  await Promise.all(lanes.map(async l => { while(pick.length){ const [x, k] = pick.shift(), y = [x.look, x.part ?? null], u = await (k === 'before' ? l.old.ask('desk', f, y) : (await l.now.desk()).evaluate(f, y)); x[k + 'Big'] = save(`big_${x.part || x.id}_${k}`, u[0]); x[k + 'J'] = u[1]; } }));
+  const f = ([v, part, but]) => { const R = __soul.R; R.setPixelRatio(2); G.look(v); if(part) G.part(part, v.over, but); else G.url(); const u = [G.canvas.toDataURL('image/png'), G.canvas.toDataURL('image/jpeg', .88)]; R.setPixelRatio(1); __step(0); return u; };
+  await Promise.all(lanes.map(async l => { while(pick.length){ const [x, k] = pick.shift(), y = [x.look, x.part ?? null, x.but ?? null], u = await (k === 'before' ? l.old.ask('desk', f, y) : (await l.now.desk()).evaluate(f, y)); x[k + 'Big'] = save(`big_${(x.part || x.id).replace(':', '_')}_${k}`, u[0]); x[k + 'J'] = u[1]; } }));
 }
 
 // ---- the tests of the repository, a few at a time
@@ -182,10 +187,12 @@ async function testsStep(file){
   if(!b) rule('works', 'המודל נפתח', 'broken', 'הגרסה החדשה לא נפתחה: ' + R.dead.slice(0, 200));
   else {
     b.errs.forEach(e => errs.add(e)); const about = await L(1).old.about();
+    for(const [i, x] of LAYERS.entries()){ const id = about.layers[x] ? x : Object.keys(about.layers).find(k => about.layers[k] === x); if(!id) stop(`--expect: there is no layer ${x}. The layers: ${Object.entries(about.layers).map(([k, v]) => `${k} (${v})`).join(', ')}`); LAYERS[i] = id; }
+    if(EXPECT.includes('walls')) say('--expect walls lets every layer change. For one layer write walls:<layer>, and the others stay strict');
     if(STEPS.includes('rules')){ const now = async (l, s) => (await l.now[s]()).evaluate(F.inPage), [da, qa, db, qb] = await Promise.all([L(0).old.ask('sharpDesk', F.inPage), L(1).old.ask('sharpPhone', F.inPage), now(L(2), 'sharpDesk'), now(L(3), 'sharpPhone')]);
       const [va, wa, vb, wb] = await Promise.all([L(0).old.visit('desk'), L(1).old.visit('phone'), L(2).now.visit('desk'), L(3).now.visit('phone')]); about.errs.push(...va.errs, ...wa.errs); [...vb.errs, ...wb.errs].forEach(e => errs.add('כמו שמבקר פותח: ' + e)); about.errs.push(...about.errs.map(e => 'כמו שמבקר פותח: ' + e));
       rulesStep({ desk:da, phone:qa, visit:{ desk:va, phone:wa } }, { desk:db, phone:qb, visit:{ desk:vb, phone:wb } }, files); R.ran.push('rules'); say('rules read'); }
-    if(STEPS.includes('pictures')){ await picturesStep(lanes, { old:about.missing, now:b.missing }); R.ran.push('pictures'); say('pictures compared'); await bigPictures(lanes); }
+    if(STEPS.includes('pictures')){ await picturesStep(lanes, { old:about.missing, now:b.missing, layers:about.layers, size:about.size }); R.ran.push('pictures'); say('pictures compared'); await bigPictures(lanes); }
     if(R.lost) errs.add('הקשר הגרפי אבד בזמן הציור'); const fresh = [...errs].filter(e => !about.errs.includes(e)); rule('works', 'המודל נפתח בלי שגיאות', fresh.length ? 'broken' : 'ok', fresh.slice(0, 2).join(' | '));
   }
   await Promise.all(lanes.map(l => l.browser.close())); const write = () => report(R, OUT); write();

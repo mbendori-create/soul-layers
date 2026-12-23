@@ -36,6 +36,8 @@ function handles(){
     torus:() => has(s.torObjs.map(o => o.g)), vortex:() => has(column, tubes, spiral), egg:() => has(fountain), figure:() => s.scene.children.filter(c => c.material === s.vm), aura:() => s.scene.children.filter(c => c.material === s.vm),
     walls:() => has(s.shells.flatMap(h => [h.mesh, h.env && h.env.mesh])), blessing:() => has(s.shells.filter(h => h.t.id === 'bracha').flatMap(h => [h.mesh, h.env && h.env.mesh])),
     meridians:() => has(s.meridians), crowns:() => has(s.crownTop), creator:() => has(s.crSrc, s.crHalo) };
+  // layer:chaya = only this layer; others:chaya = all the layers but this one; more than one: chaya+goral
+  const part = k => { if(PART[k]) return PART[k](); const [n, ids] = k.split(':'), L = ids.split('+'); return has(s.shells.filter(h => (n === 'layer') === L.includes(h.t.id)).flatMap(h => [h.mesh, h.env && h.env.mesh])); };
   const under = (o, L) => { for(let q = o; q; q = q.parent) if(L.includes(q)) return true; return false; };
   const grid = f => { const L = s.shells.flatMap(h => ['gn', 'gw', 'hat'].map(k => h.u && h.u[k])).filter(Boolean), v = L.map(u => u.value); L.forEach(u => { u.value = 0; }); const r = f(); L.forEach((u, i) => { u.value = v[i]; }); return r; };
   const canvas = document.createElement('canvas'), cx = canvas.getContext('2d', { willReadFrequently:true });
@@ -47,13 +49,14 @@ function handles(){
       const c = () => { if(v.own) return; O.th = O.tth = v.th ?? .4; O.ph = O.tph = v.ph ?? 1.4; O.d = O.td = v.d; O.ty = O.tty = v.ty || 0; };
       for(let i = 0; i < 200; i++){ c(); __step(50); } for(let i = 0; i < 2; i++){ if(s.setT) s.setT(v.t ?? 20); if(s.settle) s.settle(); c(); __step(0); } },
     // draws this moment: the whole picture, only one part on black, the picture without some parts, or (lines) without the grid lines
-    render(o = {}){ const on = o.only && PART[o.only](), off = (o.without || []).flatMap(k => PART[k]()), vis = s.scene.children.map(c => [c, c.visible]);
+    render(o = {}){ const on = o.only && part(o.only), off = (o.without || []).flatMap(part), vis = s.scene.children.map(c => [c, c.visible]);
       vis.forEach(([c]) => { if(c.isCamera || c.isLight) return; if(on ? !on.includes(c) : off.includes(c)) c.visible = false; }); R.setClearColor(on ? 0 : 0x050820, 1);
       try{ draw(s.scene, s.cam); }finally{ vis.forEach(([c, v]) => { c.visible = v; }); } },
     pic(o){ if(o && o.lines) grid(() => G.render(o)); else G.render(o); return grab(); },
     url(o){ G.pic(o); return canvas.toDataURL('image/png'); },
     // a part as a picture. Alone on black, or (over) the light that it adds to all the other layers: a part can look strong on black and still be lost behind them. The grid lines are the walls with them, less the walls without them, and the walls are drawn without them, so that each is judged by itself.
-    part(k, over){ if(!over && k !== 'grid') return G.url({ only:k, lines:k === 'walls' || k === 'blessing' }); const w = k === 'grid' && !over ? { only:'walls' } : {}, a = G.pic(w), b = G.pic(k === 'grid' ? { ...w, lines:true } : { without:[k] }).data, d = a.data, m = k === 'grid' ? 3 : 1; for(let i = 0; i < d.length; i++) if(i % 4 < 3) d[i] = Math.min(255, Math.max(0, d[i] - b[i])*m); cx.putImageData(a, 0, 0); return canvas.toDataURL('image/png'); },
+    // but: layers that were meant to change; walls and grid lines are then judged without them
+    part(k, over, but){ if(!over && k !== 'grid') return G.url({ only:k === 'walls' && but ? 'others:' + but : k, lines:k === 'walls' || k === 'blessing' }); const w = k === 'grid' ? !over ? { only:but ? 'others:' + but : 'walls' } : but ? { without:['layer:' + but] } : {} : {}, a = G.pic(w), b = G.pic(k === 'grid' ? { ...w, lines:true } : { without:[k] }).data, d = a.data, m = k === 'grid' ? 3 : 1; for(let i = 0; i < d.length; i++) if(i % 4 < 3) d[i] = Math.min(255, Math.max(0, d[i] - b[i])*m); cx.putImageData(a, 0, 0); return canvas.toDataURL('image/png'); },
   };
   // the protections, the forms of damage and the elements are built only when they are first shown, from the same streams of chance: all of them are built now, always in the same order (the model builds one form in every frame)
   for(const o of [S.prot, S.dmg, S.el]) for(const k in o || {}) o[k] = true; s.sync(); for(let i = Object.keys(S.dmg || {}).length + 9; i > 0; i--) __step(50); G.reset(); __step(50);
@@ -103,7 +106,7 @@ const PARTS = [
   { part:'aura', he:'ההילה וגופי האור, בלי הגוף', views:[{ he:'מקרוב', d:3.4, th:.35, ph:1.5, js:'S.fig=false' }, { he:'מהצד', d:4.6, th:1.4, ph:1.4, t:22, js:'S.fig=false' }] },
   { part:'egg', he:'המזרקה של ביצת הזהב', rule:'egg', views:[{ he:'רגע אחד', d:5.2 }, { he:'שתי שניות אחרי', d:5.2, t:22 }] },
   { part:'blessing', he:'שדות הברכה', views:[{ he:'מרחוק', d:700 }] },
-  { part:'walls', he:'המעטפות והגופים שבתוכן', rule:'dimming', views:[{ he:'כל הרבדים', d:30 }, { he:'ליד הדמות', d:4.77 }] },
+  { part:'walls', he:'המעטפות והגופים שבתוכן', rule:'dimming', views:[{ he:'כל הרבדים', d:30 }, { he:'ליד הדמות', d:4.77 }, { he:'מרחוק', d:130 }] },
   { part:'meridians', he:'המרידיאנים', views:[{ he:'על הגוף', d:2.6, th:.35, ph:1.5 }] },
   { part:'crowns', he:'הכתרים', views:[{ he:'מקרוב', d:3.4, ph:1.45 }] },
   { part:'creator', he:'אורות הבורא', views:[{ he:'מרחוק', d:900 }] },

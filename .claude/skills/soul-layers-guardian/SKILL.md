@@ -26,8 +26,19 @@ The answer is a report in Hebrew with before/after pictures.
 
 ## Steps
 
-### 1. Before the change
-Write down what is supposed to change, in his words, and translate it into parts: `torus, vortex, grid, figure, aura, egg, blessing, walls, meridians, crowns, creator`, and `panel` for buttons, names and texts on the page. That is the `--expect` list. No visible change planned means no `--expect`. Decide this before you look at results; adding a part afterwards to make a failure go away defeats the purpose.
+### 1. What was supposed to change
+Write down what is supposed to change, in his words. If the change is already made, by him or by an earlier session, read `git diff` against the approved version first and hold every changed line against those words. A line that nobody mentioned is a finding, even before any picture.
+
+Then translate the words into parts. That is the `--expect` list:
+
+| He asked to change | `--expect` |
+|---|---|
+| the figure, the golden egg, the crowns ... | `figure`, `egg`, `crowns`, `torus`, `vortex`, `aura`, `meridians`, `creator`, `blessing`, `grid` |
+| one layer (its colour, its look) | `walls:yechida` (more than one: `walls:chaya+goral`). The other layers and all grid lines stay strict. Plain `walls` lets every layer change, so use it only when he asked for all of them |
+| buttons, names, texts, and the colour beside a name | `panel`. The colour of a layer also colours its name, so it needs `walls:<layer>,panel` |
+| nothing visible | nothing |
+
+Decide this before you look at results; adding a part afterwards to make a failure go away defeats the purpose.
 
 ### 2. Run the guardian
 From the root of the repository, on the branch with the sources:
@@ -36,7 +47,7 @@ From the root of the repository, on the branch with the sources:
 node <skill>/scripts/guard.cjs --out /tmp/guard
 ```
 
-It builds `src/app.html` in a separate folder and compares it with the live site (`origin/main`), which is the last version the user approved. It takes about five minutes: one or two for the rules and the pictures, three for the speed. Run it in the background, and run nothing heavy beside it, because the last step measures speed.
+It builds `src/app.html` in a separate folder and compares it with the live site (`origin/main`, which it fetches and never changes), the last version the user approved. It takes about six minutes: one or two for the rules and the pictures, up to four for the speed. Run it in the background, and run nothing heavy beside it, because the last step measures speed.
 
 | You want | Add |
 |---|---|
@@ -52,9 +63,11 @@ It builds `src/app.html` in a separate folder and compares it with the live site
 | Exit code | Meaning | What to do |
 |---|---|---|
 | 0 | everything is kept | go on |
-| 1 | a rule is broken | fix the code and run again. Do not show it as finished and do not upload |
+| 1 | a rule is broken | do not show it as finished and do not upload. Your own change: fix it and run again. His own edit: leave his file alone, repair a copy, check the copy, and ask him which one he wants |
 | 2 | something changed, there is more to draw, it is heavier, or the change he asked for cannot be seen | show him before and after, and let him decide |
 | 3 | the check did not work, or a part of it was not checked (the report says which) | repair that first. It is not a pass |
+
+If the only finding is that the change he asked for cannot be seen, first look for it yourself from a place where it should show (another distance, the layer selected, a button on). A change that shows nowhere was probably not built in.
 
 Then open the pictures yourself: `pics/big_*` for what changed, and `*_map.png` (green got stronger, red got weaker). Numbers say how much; only looking says whether it is ugly. When a part got neither weaker, stronger nor displaced and only a trace of it differs, the answer is 2 and not 1: look, and let him decide.
 
@@ -87,7 +100,7 @@ Send `report.html` when something changed. If the guardian caught a fault and yo
 
 ### 6. Before and after an upload
 - Upload only after he approved this version in words. Approval of an idea or of an earlier picture is not approval of the upload.
-- Before: the full run, exit code 0, or 2 with only changes he approved.
+- Before: the full run (`--full`) on the version that will go up, not on one that still has a broken rule. Exit code 0, or 2 with only changes he approved.
 - Upload exactly the file that was checked: the guardian prints its `sha256`, and says when `app/index.html` in the folder was not built from the same source.
 - After: the site must serve that same file (`curl -s <site> | sha256sum`). From then on this is the approved version, and the guardian compares with it by itself.
 
