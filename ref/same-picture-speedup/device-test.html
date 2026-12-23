@@ -5,7 +5,7 @@
 #mz button[aria-pressed=true]{background:#fff;color:#0a1038}#mz table{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}#mz td,#mz th{padding:5px 0;text-align:start;border-bottom:1px solid #ffffff2e;font-weight:400}#mz th{color:#c5ceff;font-size:14px}#mz b{color:#ffd65a}
 #mz progress{width:100%;height:10px;accent-color:#ffd65a}
 </style>
-<section id="mz" aria-live="polite"><h2>בדיקת חלקות במכשיר שלך</h2><div id="mzB"><p>הבדיקה מציירת את המודל של היום ואת הגרסה המהירה, לסירוגין, ומודדת כל אחת. זה לוקח בערך חצי דקה. בזמן הבדיקה התמונה עומדת במקום.</p><button class="go" id="mzGo">התחלת הבדיקה</button></div></section>
+<section id="mz" aria-live="polite"><h2>בדיקת חלקות במכשיר שלך</h2><div id="mzB"><p>הבדיקה מציירת את המודל של היום ואת גרסת הניסיון, לסירוגין, ומודדת כל אחת. זה לוקח בערך חצי דקה. בזמן הבדיקה התמונה עומדת במקום.</p><button class="go" id="mzGo">התחלת הבדיקה</button></div></section>
 <script>
 {
 const $m = i => document.getElementById(i), nap = () => new Promise(r => requestAnimationFrame(r)), wait = ms => new Promise(r => setTimeout(r, ms));
@@ -41,10 +41,10 @@ async function run(){
     finally { R.render = draw; } }
   [S.auto, S.breath] = keep; s.sync(); use(true); O.td = 24;
   const a = res.reduce((x, r) => x + (r.a + r.c) / 2, 0), b = res.reduce((x, r) => x + r.b, 0), noise = res.reduce((x, r) => x + Math.abs(r.a - r.c), 0) / a * 100, gain = (1 - b / a) * 100, worst = Math.max(...res.map(r => r.w));
-  $m('mzB').innerHTML = `<p><b>${gain > noise + 1 ? 'הגרסה המהירה חוסכת ' + gain.toFixed(0) + '% מהעבודה' : gain < -noise - 1 ? 'הגרסה המהירה איטית יותר ב-' + (-gain).toFixed(0) + '%' : 'אין הבדל שאפשר להרגיש'}</b>. היום המכשיר מצייר ${fps.toFixed(0)} תמונות בשנייה.</p>
-   <table><tr><th>זמן לתמונה, אלפיות שנייה</th><th>היום</th><th>מהירה</th></tr>${res.map(r => `<tr><td>${r.name}</td><td>${f1((r.a + r.c) / 2)}</td><td>${f1(r.b)}</td></tr>`).join('')}</table>
+  $m('mzB').innerHTML = `<p><b>${gain > noise + 1 ? 'גרסת הניסיון חוסכת ' + gain.toFixed(0) + '% מהעבודה' : gain < -noise - 1 ? 'גרסת הניסיון איטית יותר ב-' + (-gain).toFixed(0) + '%' : 'אין הבדל שאפשר להרגיש'}</b>. היום המכשיר מצייר ${f1(fps)} תמונות בשנייה.</p>
+   <table><tr><th>זמן לתמונה, אלפיות שנייה</th><th>היום</th><th>ניסיון</th></tr>${res.map(r => `<tr><td>${r.name}</td><td>${f1((r.a + r.c) / 2)}</td><td>${f1(r.b)}</td></tr>`).join('')}</table>
    <p>הבדל בתמונה: ${worst} מתוך 255 (עד 2 העין לא רואה). רעש המדידה: ${noise.toFixed(0)}%. גודל הציור: ${g.drawingBufferWidth}×${g.drawingBufferHeight}.</p>
-   <p>צלם מסך ושלח לי. אפשר גם להחליף ולראות בעצמך:</p><div class="row"><button id="mzA" aria-pressed="false">היום</button><button id="mzF" aria-pressed="true">מהירה</button><button id="mzX">שוב</button></div>`;
+   <p>צלם מסך ושלח לי. אפשר גם להחליף ולראות בעצמך:</p><div class="row"><button id="mzA" aria-pressed="false">היום</button><button id="mzF" aria-pressed="true">ניסיון</button><button id="mzX">שוב</button></div>`;
   const set = f => { use(f); $m('mzA').setAttribute('aria-pressed', !f); $m('mzF').setAttribute('aria-pressed', f); }; $m('mzA').onclick = () => set(false); $m('mzF').onclick = () => set(true); $m('mzX').onclick = go;
   window.__mz = {fps, gain, noise, res, used};
 }
