@@ -8,17 +8,17 @@ function inPage(){
   const fig = bare(s.vm.fragmentShader), calls = f => (fig.match(new RegExp('\\b' + f + '\\(', 'g')) || []).length - 1; out.bodyD = calls('bodyD'); out.sdfW = calls('sdfW');
   const mats = new Set(); s.scene.traverse(o => { for(const m of [].concat(o.material || [])) if(m.isShaderMaterial) mats.add(m); }); out.shaders = [...new Set([...mats].map(m => bare(m.fragmentShader)))];
   // the torus: where the lines run, the moment of the breath at every point (so also the place where the pulses meet), and where a breath starts
-  out.torus = s.torObjs.length && s.torObjs[0].g.children.map(c => { const a = c.geometry.attributes, sum = k => a[k] ? +Array.from(a[k].array).reduce((x, y) => x + Math.abs(y), 0).toFixed(2) : null, m = c.material.uniforms; return { n:a.position.count, line:sum('position'), when:[sum('td'), sum('tu'), m.off && m.off.value], strength:sum('w') }; });
+  out.torus = s.torObjs.length && s.torObjs[0].g.children.map(c => { const a = c.geometry.attributes, sum = k => a[k] ? +Array.from(a[k].array).reduce((x, y) => x + Math.abs(y), 0).toFixed(2) : null, m = c.material.uniforms, n = a.position.count; return { n, when:[sum('td')/n, sum('tu')/n, m.off && +m.off.value || 0] }; });
   let tubes = null; s.scene.traverse(o => { if(o.isLineSegments && o.geometry.attributes.tk) tubes = o; });
   const V = G.PART.vortex().filter(Boolean); out.vortex = { tubes:tubes ? new Set(tubes.geometry.attributes.tk.array).size : 0, asLines:!!tubes, column:s.scene.children.some(c => c.material === s.vxm), points:V.reduce((n, o) => n + (o.isPoints ? o.geometry.attributes.position.count : 0), 0) };
   const f = G.PART.egg()[0], fv = f ? bare(f.material.vertexShader).replace(/\s/g, '') : ''; out.egg = { points:f ? f.geometry.attributes.position.count : 0, down:/fract\(position\.y\+time\*position\.z/.test(fv) && /y=cos\(th\)/.test(fv), up:/mix\(-b,b,v\)/.test(fv) };
   const bl = s.shells.filter(h => h.t.id === 'bracha'); out.blessing = { fields:bl.length, bodies:bl.filter(h => h.env).length };
-  out.layers = {}; for(const h of s.shells){ const L = out.layers[h.t.id] = out.layers[h.t.id] || { walls:0, bodies:0, op:h.t.op }; L.walls++; if(h.env) L.bodies++; }
+  out.layers = {}; for(const h of s.shells){ const L = out.layers[h.t.id] = out.layers[h.t.id] || { walls:0, bodies:0, op:h.t.op }; L.walls++; if(h.env) L.bodies++; if(L.walls === 1){ L.name = h.t.name; L.lines = ['gn', 'gw', 'hat'].map(k => h.u && h.u[k] ? +(+h.u[k].value).toFixed(4) : null); } }
   // the choices with which the model opens, and the sliders
-  const flat = (o, p, r) => { for(const k in o){ const v = o[k]; if(v && typeof v === 'object') flat(v, p + k + '.', r); else r[p + k] = v; } return r; }; out.defaults = flat(S, '', {}); delete out.defaults.auto;
+  const flat = (o, p, r) => { for(const k in o){ const v = o[k]; if(v && typeof v === 'object') flat(v, p + k + '.', r); else r[p + k] = v; } return r; }; out.defaults = flat(S, '', {});
   out.sliders = {}; document.querySelectorAll('input[type=range]').forEach(e => { out.sliders[e.id] = [e.min, e.max, e.defaultValue].join(' '); });
-  // the sharpness of the three levels, on this screen
-  out.sharp = [0, 1, 2].map(q => { s.setQ(q); __step(50); const r = +s.R.getPixelRatio().toFixed(2); return { start:r, max:s.QL[q].max, min:s.QL[q].min }; }); s.setQ(S.q || 0); __step(50);
+  // the sharpness of the three levels on this screen, and the times (ms for one picture) at which it steps down and up again. Nothing is resized: only the number is read
+  const size = s.R.setSize; s.R.setSize = () => {}; out.sharp = [0, 1, 2].map(q => { s.setQ(q); return { start:+s.R.getPixelRatio().toFixed(2), max:s.QL[q].max, min:s.QL[q].min, slow:s.QL[q].slow, up:s.QL[q].up }; }); s.setQ(S.q || 0); s.R.setSize = size;
   out.antialias = !!s.R.getContext().getContextAttributes().antialias;
   // how much there is of every part
   out.count = {}; for(const k in G.PART){ let tri = 0, line = 0, pt = 0; const seen = new Set(); for(const r of G.PART[k]()) if(r) r.traverse(o => { const g = o.geometry; if(!g || seen.has(o)) return; seen.add(o); const n = Math.min(g.drawRange.count, g.index ? g.index.count : g.attributes.position ? g.attributes.position.count : 0); if(o.isPoints) pt += n; else if(o.isLine) line += n/2; else if(o.isMesh) tri += n/3; }); out.count[k] = { tri:Math.round(tri), line:Math.round(line), pt }; }

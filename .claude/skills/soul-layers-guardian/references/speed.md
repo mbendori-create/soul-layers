@@ -25,7 +25,7 @@ About 160 objects and 2 million triangles are drawn in the view of all the layer
 - Two identical pages differ by up to 10% here. An earlier "16% faster" was only noise, and had to be taken back in front of the user. Always measure a second copy of the approved version as a control; `speed.cjs` does.
 - Draw the versions in turns, not one after the other: the machine changes with time.
 - Do not measure while anything else is running, not even the test suites.
-- `speed.cjs` says "no difference that can be proven" when the difference is not clearly bigger than the noise. Tell the user exactly that, not "a little faster".
+- `speed.cjs` says "no difference that can be proven" when the difference is not clearly bigger than the noise. Tell the user exactly that, not "a little faster". When two identical copies differ too much it says that nothing was measured: free the machine and measure again.
 - Drawing without a graphics card counts pixels and formulas. It does not show the gain of a better order of triangles, or the heat of a phone. Only his device can answer that: build him a page that draws both versions in turns and shows two numbers (`ref/same-picture-speedup/make-device-test.py`).
 
 ## A speed-up is finished when

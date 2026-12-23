@@ -9,7 +9,7 @@ description: שומר המודל. Guards the soul-layers 3D model ("רבדי ה�
 
 An upgrade once weakened the torus and the grid lines, and it was the user who noticed. All tests had passed, because nobody had compared the new picture with the one he liked. This skill does that comparison before he has to.
 
-One command draws the approved version and the new one at exactly the same moment, each part of the model alone and the whole picture in 16 looks, and answers three questions:
+One command draws the approved version and the new one at exactly the same moment, each part of the model alone, the whole picture in more than 20 looks (gold, glass, torus, exploded, every button) and the panel, and answers three questions:
 
 1. Are the user's rules kept?
 2. Is the picture the same, except for what he asked to change?
@@ -27,7 +27,7 @@ The answer is a report in Hebrew with before/after pictures.
 ## Steps
 
 ### 1. Before the change
-Write down what is supposed to change, in his words, and translate it into parts: `torus, vortex, grid, figure, egg, blessing, walls, meridians, crowns, creator`. That is the `--expect` list. No visible change planned means no `--expect`. Decide this before you look at results; adding a part afterwards to make a failure go away defeats the purpose.
+Write down what is supposed to change, in his words, and translate it into parts: `torus, vortex, grid, figure, aura, egg, blessing, walls, meridians, crowns, creator`, and `panel` for buttons, names and texts on the page. That is the `--expect` list. No visible change planned means no `--expect`. Decide this before you look at results; adding a part afterwards to make a failure go away defeats the purpose.
 
 ### 2. Run the guardian
 From the root of the repository, on the branch with the sources:
@@ -44,8 +44,8 @@ It builds `src/app.html` in a separate folder and compares it with the live site
 | another approved version | `--approved <branch, commit or file>` |
 | a built file | `--new <file>` |
 | a quick look while working | `--steps rules,pictures` |
-| everything, before an upload | `--steps rules,pictures,weight,tests` |
-| also the slow test suites | the same with `--full` (half an hour or more) |
+| also the quick test suites | `--steps rules,pictures,weight,tests` |
+| everything, before an upload | `--steps rules,pictures,weight,tests --full` (half an hour or more) |
 
 ### 3. Read the answer
 
@@ -53,8 +53,8 @@ It builds `src/app.html` in a separate folder and compares it with the live site
 |---|---|---|
 | 0 | everything is kept | go on |
 | 1 | a rule is broken | fix the code and run again. Do not show it as finished and do not upload |
-| 2 | something changed, or it is heavier | show him before and after, and let him decide |
-| 3 | the check did not work, or not everything was checked | repair that first. It is not a pass |
+| 2 | something changed, there is more to draw, it is heavier, or the change he asked for cannot be seen | show him before and after, and let him decide |
+| 3 | the check did not work, or a part of it was not checked (the report says which) | repair that first. It is not a pass |
 
 Then open the pictures yourself: `pics/big_*` for what changed, and `*_map.png` (green got stronger, red got weaker). Numbers say how much; only looking says whether it is ugly.
 
@@ -65,10 +65,10 @@ Do not loosen a limit in the scripts to make a version pass. If a limit is reall
 ### 4. If it is heavier, or he says it is not smooth
 
 ```bash
-node <skill>/scripts/layers.cjs
+node <skill>/scripts/layers.cjs /tmp/guard/guard-build/app/index.html
 ```
 
-shows what every group of layers costs. Work on the most expensive one, with better code and the same picture. Fewer details, lower sharpness, fewer points or a light view for weak devices are not options here: he refused all of them. `references/speed.md` has the known costs, ideas that worked, ideas that did not, and how to avoid fooling yourself with noise.
+shows what every group of layers costs in the version that was just checked (without a file: in the live site). Work on the most expensive one, with better code and the same picture. Fewer details, lower sharpness, fewer points or a light view for weak devices are not options here: he refused all of them. `references/speed.md` has the known costs, ideas that worked, ideas that did not, and how to avoid fooling yourself with noise.
 
 This machine draws without a graphics card. Its times compare versions; they do not say how smooth the model is on his phone. When that matters, ask him to open the version on his device, and say plainly that you could not test it.
 
@@ -88,7 +88,8 @@ Send `report.html` when something changed. If the guardian caught a fault and yo
 ### 6. Before and after an upload
 - Upload only after he approved this version in words. Approval of an idea or of an earlier picture is not approval of the upload.
 - Before: the full run, exit code 0, or 2 with only changes he approved.
-- After: the file that the site serves must be the file that was checked (`curl -s <site> | sha256sum` against `app/index.html`). From then on this is the approved version, and the guardian compares with it by itself.
+- Upload exactly the file that was checked: the guardian prints its `sha256`, and says when `app/index.html` in the folder was not built from the same source.
+- After: the site must serve that same file (`curl -s <site> | sha256sum`). From then on this is the approved version, and the guardian compares with it by itself.
 
 ### 7. When he makes a new decision
 A new "do not change this" belongs in three places, or it is forgotten: `HANDOFF.md` (the section with his decisions), `references/rules.md` here, and a check, as a part or view in `scripts/page.cjs` or a test in `tests/ui/`. Then prove the check: break the rule on purpose in a copy, and see that it is caught.
@@ -100,4 +101,5 @@ A new "do not change this" belongs in three places, or it is forgotten: `HANDOFF
 - "All tests pass" says that buttons and structures work. It does not say that the picture is the same.
 - A single speed run proves nothing: two identical copies differ by up to 10% here. The script measures a second copy of the approved version for this reason.
 - Never call the long function of the body (`bodyD`, `sdfW`) from a second place in the shader. The picture stays the same, and on some devices the graphics card gives up and the site goes down. It happened once.
+- Every rule was tested by breaking it on purpose, and so was the guardian. A check that has never failed is not known to work.
 - If the script says a part "was not found", a name in `window.__soul` changed. Repair the name; do not skip the part.
