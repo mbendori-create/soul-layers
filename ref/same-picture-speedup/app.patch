@@ -1,0 +1,78 @@
+--- a/src/app.html
++++ b/src/app.html
+@@ -891,7 +891,8 @@
+ const PSIZE = `float psize(float px,float pr,float top,out float dim,out float blur){ float lo=1.6*pr, s=clamp(px,lo,top*pr); blur=smoothstep(12.*pr,44.*pr,s); dim=min(1.,px/lo); dim*=dim*(1.-.45*blur); return s; }`;
+ const BOKEH = `float bokeh(float blur){ float r2=4.*dot(gl_PointCoord-.5,gl_PointCoord-.5); if(r2>=1.) discard; float e=1.-r2;
+  return mix(exp(-7.*r2)+.25*e*e*exp(-1.6*r2),.5*exp(-26.*r2)+.4*e*e,blur)*min(1.,e*4.); }`;
+-const LN = `float ln(float v,float t){ float f=fwidth(v), q=abs(fract(v+.5)-.5)/max(t*.8,.75*f); return .82*exp(-q*q)+.18*exp(-1.1*q); }`;      // a thread of light: a bright core with a soft glow around it
++const LN = `float lnf(float v,float t,float f){ float q=abs(fract(v+.5)-.5)/max(t*.8,.75*f); vec2 e=exp(vec2(-q*q,-1.1*q)); return .82*e.x+.18*e.y; }
++float ln(float v,float t){ return lnf(v,t,fwidth(v)); }`;      // a thread of light: a bright core with a soft glow around it
+ const LO = `float lo(float v,float t){ float f=fwidth(v), h=max(t,.55*f); return 1.-smoothstep(h,h+f*1.3,abs(fract(v+.5)-.5)); }`;      // a crisp line, for the bright look
+ 
+ /* what the forms of damage do to the healthy model (all zero at rest). DFM: the first field, x dents, y its top sinks in.
+@@ -1062,7 +1063,26 @@
+   geo.userData.half = (y1-y0)/2; geo.userData.cy = (y1+y0)/2;
+   return geo;
+ }
+-const ENVS = [envelope(.036), envelope(.018)], envGeo = ENVS[1];      // coarse (for a body that is small on the screen) and fine
++/* The same triangles in another order (tipsify, Sander et al. 2007). A graphics card remembers only the last few vertices; row by row
++   it worked out every vertex of a wall twice, now almost always once. The picture stays the same. */
++function tidy(geo, K = 18){
++  const I = geo.index.array, nV = geo.attributes.position.count, nT = I.length/3, live = new Int32Array(nV), at = new Int32Array(nV+1), when = new Int32Array(nV), done = new Uint8Array(nT), adj = new Int32Array(I.length), out = [], dead = [];
++  for(const v of I) live[v]++;
++  for(let v=0;v<nV;v++) at[v+1] = at[v]+live[v];
++  const fill = at.slice(); for(let i=0;i<I.length;i++) adj[fill[I[i]]++] = i/3|0;
++  let s = K+1, cur = 0, f = 0;
++  while(f>=0){
++    const near = [];
++    for(let a=at[f];a<at[f+1];a++){ const t = adj[a]; if(done[t]) continue; done[t] = 1;
++      for(let k=0;k<3;k++){ const v = I[t*3+k]; out.push(v); dead.push(v); near.push(v); live[v]--; if(s-when[v]>K) when[v] = s++; } }
++    let best = -1; f = -1;
++    for(const v of near) if(live[v]>0){ const p = s-when[v]+2*live[v]<=K ? s-when[v] : 0; if(p>best){ best = p; f = v; } }
++    while(f<0 && dead.length){ const v = dead.pop(); if(live[v]>0) f = v; }
++    while(f<0 && cur<nV){ if(live[cur]>0) f = cur; cur++; }
++  }
++  geo.setIndex(out); return geo;
++}
++const ENVS = [envelope(.036), envelope(.018)].map(g => tidy(g)), envGeo = ENVS[1];      // coarse (for a body that is small on the screen) and fine
+ const ENVH = envGeo.userData.half;
+ 
+ /* =====================================================================
+@@ -1099,14 +1119,14 @@
+  if(cutc<1.12){ vec3 pn=vW/a0; if(pn.x>cutc&&pn.z>cutc) discard;
+   float dd=pn.z>cutc?abs(pn.x-cutc):(pn.x>cutc?abs(pn.z-cutc):1e9); ed=exp(-dd/.012); }
+  vec3 N=normalize(vN), V=normalize(cameraPosition-vW); float nv=min(1.,abs(dot(N,V)));
+- float f=1.-nv, path=.16/(nv+.16), wide=pow(f,2.4);
++ float f=1.-nv, path=.16/(nv+.16), lf=log2(max(f,1e-6)), wide=exp2(2.4*lf);      // one logarithm for all the powers of f
+  float k=dot(N,key)*.5+.5, lit=SIDE>.5?mix(.6,1.4,k):mix(1.5,.55,k);              // the light falls on the near wall, passes through and gathers on the opposite side of the far wall
+  float spec=0.; if(gloss>0.){ float h=max(dot(N,normalize(rimL+V)),0.); spec=gloss*(pow(h,70.)+.25*pow(h,12.)*f); }
+- vec3 film=pow(vec3(f),6.5+disp*vec3(-2.6,0.,3.2))*smoothstep(vec3(0.),.07+disp*vec3(.08,.04,0.),vec3(nv));      // on the outer layers each colour of light has its own edge, as in a prism
++ vec3 film=exp2(lf*(6.5+disp*vec3(-2.6,0.,3.2)))*smoothstep(vec3(0.),.07+disp*vec3(.08,.04,0.),vec3(nv));      // on the outer layers each colour of light has its own edge, as in a prism
+  float u=fract(vUv.x+rot), pole=smoothstep(.0,.09,min(vUv.y,1.-vUv.y));
+- float fw=max(fwidth(vUv.y*P),fwidth(u*M)), gf=1.-smoothstep(.03,.12,fw);
+- float g=max(ln(vUv.y*P,th),ln(u*M,th)*pole)*gf;
+- float hz=hat>0.?ln((u*M-vUv.y*P)*2.,th*.45)*hat*(1.-g)*pole*gf:0.;
++ float vp=vUv.y*P, um=u*M, wv=fwidth(vp), wu=fwidth(um), wh=hat>0.?fwidth((um-vp)*2.):0., fw=max(wv,wu), gf=1.-smoothstep(.03,.12,fw), g=0., hz=0.;
++ if(gf>0.){ g=max(lnf(vp,th,wv),lnf(um,th,wu)*pole)*gf;                    // where the lines are too dense to show, they are not worked out
++  if(hat>0.) hz=lnf((um-vp)*2.,th*.45,wh)*hat*(1.-g)*pole*gf; }
+  float flow=smoothstep(-.8,1.,vF.x+.55*vF.y), wave=1.+.22*sin(vF.z*8.-time*.7+seed*6.2832+2.*vF.x);      // patches of light that drift over the wall, and a phase wave that climbs it
+  float t=(.02*path+.2*wide)*wave*(.4+1.2*flow)+grid*(gn*g+.34*hz)*(.79+.42*flow);      // the grid lines take only a little of the drifting patches: they stay visible all around the wall
+  gl_FragColor=wallOf(op*hi*cf*SIDE*((t+1.15*fn*film)*lit+spec)+ed*.85*min(hi,1.5),col,ORDER);
+@@ -1129,7 +1149,7 @@
+  if(cutc<1.12){ vec3 pn=vW/a0; if(pn.x>cutc&&pn.z>cutc) discard;
+   float dd=pn.z>cutc?abs(pn.x-cutc):(pn.x>cutc?abs(pn.z-cutc):1e9); ed=exp(-dd/.012); }
+  float nv=min(1.,abs(dot(normalize(vN),normalize(cameraPosition-vW))));
+- float path=.16/(nv+.16), wide=pow(1.-nv,2.4), film=pow(1.-nv,6.);
++ float path=.16/(nv+.16), f1=1.-nv, f2=f1*f1, wide=pow(f1,2.4), film=f2*f2*f2;
+  float yv=vL.y*lines+ph, g=ln(yv,.035)*(1.-smoothstep(.1,.35,fwidth(yv)));
+  float pulse=1.+flow*.8*pow(.5005+.4995*sin(vL.y*6.-time*1.4+ph*6.),10.);
+  float lit=SIDE>.5?mix(.65,1.35,dot(normalize(vN),key)*.5+.5):1.;
+@@ -1138,7 +1158,7 @@
+  if(glow>.001){ float rim=pow(1.-nv,2.6), gl=lo(yv,.035)*(1.-smoothstep(.1,.35,fwidth(yv))), a=min(1.,hi*cf*(.001+.2*rim*pulse+.07*gl*(.2+.8*(1.-nv)))+ed*.4*min(hi,1.5));
+   gl_FragColor=mix(gl_FragColor,vec4(dither(min(col*(1.+.45*rim),1.)*a,ORDER),veil*a),glow); }
+ }`;
+-const SPH = [new T.SphereGeometry(1, 40, 26), new T.SphereGeometry(1, 72, 46), new T.SphereGeometry(1, 128, 80)];     // picked by the size on the screen
++const SPH = [new T.SphereGeometry(1, 40, 26), new T.SphereGeometry(1, 72, 46), new T.SphereGeometry(1, 128, 80)].map(g => tidy(g));     // picked by the size on the screen
+ const shells = [];
+ // the three colours of a prism edge (film in SFS) get the same total light, so that many layers together stay white-balanced
+ function prism(disp){

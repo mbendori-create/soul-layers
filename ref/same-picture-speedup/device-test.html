@@ -1,0 +1,54 @@
+<style>
+#mz{position:fixed;inset-inline:12px;bottom:max(12px,env(safe-area-inset-bottom));margin-inline:auto;max-width:460px;z-index:9999;background:#0a1038f2;color:#fff;border:1px solid #5b6bd0;border-radius:18px;padding:16px 18px;font:16px/1.5 inherit;font-family:inherit;direction:rtl;box-shadow:0 10px 40px #000a}
+#mz h2{margin:0 0 4px;font-size:21px;line-height:1.2}#mz p{margin:6px 0}#mz button{font:inherit;font-weight:700;min-height:46px;padding:8px 18px;border-radius:12px;border:1px solid #8ea0ff;background:#1b2470;color:#fff;cursor:pointer}
+#mz button.go{background:#ffd65a;color:#1a1200;border-color:#ffd65a;width:100%;margin-top:6px}#mz button:focus-visible{outline:3px solid #fff;outline-offset:2px}#mz .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#mz .row button{flex:1}
+#mz button[aria-pressed=true]{background:#fff;color:#0a1038}#mz table{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}#mz td,#mz th{padding:5px 0;text-align:start;border-bottom:1px solid #ffffff2e;font-weight:400}#mz th{color:#c5ceff;font-size:14px}#mz b{color:#ffd65a}
+#mz progress{width:100%;height:10px;accent-color:#ffd65a}
+</style>
+<section id="mz" aria-live="polite"><h2>בדיקת חלקות במכשיר שלך</h2><div id="mzB"><p>הבדיקה מציירת את המודל של היום ואת הגרסה המהירה, לסירוגין, ומודדת כל אחת. זה לוקח בערך חצי דקה. בזמן הבדיקה התמונה עומדת במקום.</p><button class="go" id="mzGo">התחלת הבדיקה</button></div></section>
+<script>
+{
+const $m = i => document.getElementById(i), nap = () => new Promise(r => requestAnimationFrame(r)), wait = ms => new Promise(r => setTimeout(r, ms));
+// the changes in the shaders of the envelopes: the same sums with fewer steps
+const SWAP = [
+ ["float ln(float v,float t){ float f=fwidth(v), q=abs(fract(v+.5)-.5)/max(t*.8,.75*f); return .82*exp(-q*q)+.18*exp(-1.1*q); }", "float lnf(float v,float t,float f){ float q=abs(fract(v+.5)-.5)/max(t*.8,.75*f); vec2 e=exp(vec2(-q*q,-1.1*q)); return .82*e.x+.18*e.y; }\nfloat ln(float v,float t){ return lnf(v,t,fwidth(v)); }"],
+ ["path=.16/(nv+.16), wide=pow(f,2.4);", "path=.16/(nv+.16), lf=log2(max(f,1e-6)), wide=exp2(2.4*lf);"],
+ ["vec3 film=pow(vec3(f),6.5+disp*vec3(-2.6,0.,3.2))*smoothstep", "vec3 film=exp2(lf*(6.5+disp*vec3(-2.6,0.,3.2)))*smoothstep"],
+ [" float fw=max(fwidth(vUv.y*P),fwidth(u*M)), gf=1.-smoothstep(.03,.12,fw);\n float g=max(ln(vUv.y*P,th),ln(u*M,th)*pole)*gf;\n float hz=hat>0.?ln((u*M-vUv.y*P)*2.,th*.45)*hat*(1.-g)*pole*gf:0.;",
+  " float vp=vUv.y*P, um=u*M, wv=fwidth(vp), wu=fwidth(um), wh=hat>0.?fwidth((um-vp)*2.):0., fw=max(wv,wu), gf=1.-smoothstep(.03,.12,fw), g=0., hz=0.;\n if(gf>0.){ g=max(lnf(vp,th,wv),lnf(um,th,wu)*pole)*gf;\n  if(hat>0.) hz=lnf((um-vp)*2.,th*.45,wh)*hat*(1.-g)*pole*gf; }"],
+ ["wide=pow(1.-nv,2.4), film=pow(1.-nv,6.);", "f1=1.-nv, f2=f1*f1, wide=pow(f1,2.4), film=f2*f2*f2;"]];
+/*TIDY*/
+const all = () => { const L = []; for (const h of __soul.shells) for (const g of [h.mesh, h.env && h.env.mesh]) if (g) L.push(...g.children); return L; };
+let fast = false, used = 0;
+function use(f){ fast = f; for (const m of all()) { const u = m.userData, g = m.geometry.userData;
+  if (!u.a) { u.a = m.material; u.b = m.material.clone(); u.b.uniforms = u.a.uniforms; for (const [x, y] of SWAP) if (u.b.fragmentShader.includes(x)) { u.b.fragmentShader = u.b.fragmentShader.replace(x, () => y); used++; } }
+  if (!g.a) { g.a = m.geometry.index; tidy(m.geometry); g.b = m.geometry.index; }
+  m.material = f ? u.b : u.a; m.geometry.index = f ? g.b : g.a; } }
+const med = a => [...a].sort((x, y) => x - y)[a.length >> 1], f1 = v => v.toFixed(v < 10 ? 1 : 0);
+const VIEWS = [['הגוף מקרוב', {th:.35, ph:1.5, d:2.6}], ['ביצת הזהב', {th:.4, ph:1.4, d:5.2}], ['כל הרבדים', {th:.4, ph:1.4, d:30}]];
+const say = (t, k) => { $m('mzB').innerHTML = '<p></p><progress max="1"></progress>'; $m('mzB').firstChild.textContent = t; $m('mzB').lastChild.value = k; };
+async function run(){
+  const s = __soul, S = s.S, O = s.O, R = s.R, g = R.getContext(), px = new Uint8Array(4), draw = R.render.bind(R), keep = [S.auto, S.breath], res = [];
+  S.auto = S.breath = false; s.sync();
+  let n = 0, t0 = performance.now(); say('סופר כמה תמונות בשנייה המכשיר מצייר היום…', .05); while (performance.now() - t0 < 3000) { await nap(); n++; } const fps = n / (performance.now() - t0) * 1000;
+  const cost = () => { const a = performance.now(); let k = 0; do { draw(s.scene, s.cam); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); k++; } while (performance.now() - a < 45); return (performance.now() - a) / k; };
+  const picture = () => { draw(s.scene, s.cam); const w = g.drawingBufferWidth, h = g.drawingBufferHeight, d = new Uint8Array(w * h * 4); g.readPixels(0, 0, w, h, g.RGBA, g.UNSIGNED_BYTE, d); return d; };
+  for (let v = 0; v < VIEWS.length; v++) { const [name, c] = VIEWS[v]; say('מודד: ' + name, (v + .4) / 3.3);
+    R.render = () => {}; for (let i = 0; i < 40; i++) { O.th = O.tth = c.th; O.ph = O.tph = c.ph; O.d = O.td = c.d; O.ty = O.tty = 0; s.settle(); await nap(); }
+    const A = [], B = [], C = []; try { use(true); cost(); use(false); cost();
+      const stop = performance.now() + 9000; for (let i = 0; i < 9 && (i < 3 || performance.now() < stop); i++) { for (const [f, L] of i % 2 ? [[false, C], [true, B], [false, A]] : [[false, A], [true, B], [false, C]]) { use(f); L.push(cost()); await nap(); } }
+      use(false); const p = picture(); use(true); const q = picture(); let w = 0; for (let i = 0; i < p.length; i++) if (i % 4 < 3) w = Math.max(w, Math.abs(p[i] - q[i])); res.push({name, a:med(A), b:med(B), c:med(C), w}); }
+    finally { R.render = draw; } }
+  [S.auto, S.breath] = keep; s.sync(); use(true); O.td = 24;
+  const a = res.reduce((x, r) => x + (r.a + r.c) / 2, 0), b = res.reduce((x, r) => x + r.b, 0), noise = res.reduce((x, r) => x + Math.abs(r.a - r.c), 0) / a * 100, gain = (1 - b / a) * 100, worst = Math.max(...res.map(r => r.w));
+  $m('mzB').innerHTML = `<p><b>${gain > noise + 1 ? 'הגרסה המהירה חוסכת ' + gain.toFixed(0) + '% מהעבודה' : gain < -noise - 1 ? 'הגרסה המהירה איטית יותר ב-' + (-gain).toFixed(0) + '%' : 'אין הבדל שאפשר להרגיש'}</b>. היום המכשיר מצייר ${fps.toFixed(0)} תמונות בשנייה.</p>
+   <table><tr><th>זמן לתמונה, אלפיות שנייה</th><th>היום</th><th>מהירה</th></tr>${res.map(r => `<tr><td>${r.name}</td><td>${f1((r.a + r.c) / 2)}</td><td>${f1(r.b)}</td></tr>`).join('')}</table>
+   <p>הבדל בתמונה: ${worst} מתוך 255 (עד 2 העין לא רואה). רעש המדידה: ${noise.toFixed(0)}%. גודל הציור: ${g.drawingBufferWidth}×${g.drawingBufferHeight}.</p>
+   <p>צלם מסך ושלח לי. אפשר גם להחליף ולראות בעצמך:</p><div class="row"><button id="mzA" aria-pressed="false">היום</button><button id="mzF" aria-pressed="true">מהירה</button><button id="mzX">שוב</button></div>`;
+  const set = f => { use(f); $m('mzA').setAttribute('aria-pressed', !f); $m('mzF').setAttribute('aria-pressed', f); }; $m('mzA').onclick = () => set(false); $m('mzF').onclick = () => set(true); $m('mzX').onclick = go;
+  window.__mz = {fps, gain, noise, res, used};
+}
+const go = () => run().catch(e => { $m('mzB').innerHTML = '<p></p>'; $m('mzB').firstChild.textContent = 'הבדיקה נעצרה: ' + e.message; });
+$m('mzGo').onclick = go;
+}
+</script>
