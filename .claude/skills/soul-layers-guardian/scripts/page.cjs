@@ -112,11 +112,12 @@ const PARTS = [
   { part:'creator', he:'אורות הבורא', views:[{ he:'מרחוק', d:900 }] },
 ];
 
-// Looks: the whole picture as a visitor sees it. js runs with s = __soul, S = its state and click(id) = press a button. base: the same look without the button.
+// Looks: the whole picture as a visitor sees it. From inside the model many layers are not drawn at all (at 30 only 43 of the 89 walls), so "all the layers" means together, not all. js runs with s = __soul, S = its state and click(id) = press a button. base: the same look without the button.
 const LOOKS = [
-  { id:'opening', he:'המבט הפותח, קרוב', d:4.77, th:.55, ph:1.36 },
-  { id:'all', he:'כל הרבדים', d:30 },
-  { id:'far', he:'הכול מרחוק, עד שדות הברכה', d:700 },
+  { id:'opening', he:'המבט שבו המודל נפתח', d:24, th:.55, ph:1.36 },
+  { id:'together', he:'"הכל ביחד": כל השכבות, עד שדות הברכה', d:791.5, dp:1150.6 },      // where the button puts the camera; dp: on a phone
+  { id:'near', he:'הדמות והרבדים שסביבה', d:4.77, th:.55, ph:1.36 },
+  { id:'all', he:'בין רבדי הנשמה', d:30 },
   { id:'top', he:'מבט מלמעלה', d:30, ph:.3 },
   { id:'body', he:'הגוף מקרוב (עור)', d:2.6, th:.35, ph:1.5 },
   { id:'gold', he:'הגוף בזהב', d:2.2, th:-.5, js:'S.fmode=0' },

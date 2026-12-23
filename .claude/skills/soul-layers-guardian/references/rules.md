@@ -29,7 +29,7 @@ Contents: torus, vortex, grid lines, figure, golden egg, blessing fields, defaul
 - **He asked:** do not take details away; skin, gold and glass all stay.
 - **Broke before:** a simpler figure was once built as a fallback for weak cards, and he refused it.
 - **In the code:** `VFS`: `bodyD` (the fine body), `finger`, `hand`, `lid`, `mouth`, `skin`, `shade`, `fmode` (1 skin, 0 gold, 2 glass). The JavaScript twin is `skinJ` with the tables `SK_*`: whoever changes `bodyD` changes them too, or the meridians float beside the skin. `COARSE` / `bodyCJ` stays as it is on purpose: the aura, the envelopes and the shadow are measured by it.
-- **The guardian:** face, both hands, body, back, gold and glass, without the layers in front; the aura without the body, separately (`aura`), because both are drawn by the same shader; and it counts triangles, lines and points of every part, because "a little less" is also less.
+- **The guardian:** face, both hands, body, back, gold and glass, without the layers in front; the aura without the body, separately (`aura`), because both are drawn by the same shader. When the figure is expected to change, the full pictures are judged without that object, so a change of the aura shows only in the part `aura`: read its line. The guardian also counts triangles, lines and points of every part, because "a little less" is also less.
 - **Test:** `figure_flows`.
 
 ## egg: the light of the golden egg goes down the outside and up the axis

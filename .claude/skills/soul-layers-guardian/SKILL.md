@@ -33,25 +33,34 @@ Then translate the words into parts. That is the `--expect` list:
 
 | He asked to change | `--expect` |
 |---|---|
-| the figure, the golden egg, the crowns ... | `figure`, `egg`, `crowns`, `torus`, `vortex`, `aura`, `meridians`, `creator`, `blessing`, `grid` |
+| the golden egg, the crowns, the torus ... | `egg`, `crowns`, `torus`, `vortex`, `aura`, `meridians`, `creator`, `blessing`, `grid` |
+| the figure | `figure:skin`, `figure:gold` or `figure:glass`: only the look he named may change. Plain `figure` lets all three change (its shape, for example) |
 | one layer (its colour, its look) | `walls:yechida` (more than one: `walls:chaya+goral`). The other layers and all grid lines stay strict. Plain `walls` lets every layer change, so use it only when he asked for all of them |
 | buttons, names, texts, and the colour beside a name | `panel`. The colour of a layer also colours its name, so it needs `walls:<layer>,panel` |
 | nothing visible | nothing |
 
+Name the narrowest part that covers his words. What you name is allowed to change, so a side effect inside it is not caught.
+
 Decide this before you look at results; adding a part afterwards to make a failure go away defeats the purpose.
+
+"A little" and "gently" are for him to judge, but the first choice is yours: make two or three strengths, look at them side by side and take the one that is seen without shouting.
+
+```bash
+node <skill>/scripts/sheet.cjs --view figure:0,body --names "היום,עדין,בינוני,חזק" --out <folder>/tones.jpg approved.html v1.html v2.html v3.html
+```
 
 ### 2. Run the guardian
 From the root of the repository, on the branch with the sources:
 
 ```bash
-node <skill>/scripts/guard.cjs --out /tmp/guard
+node <skill>/scripts/guard.cjs --out <a folder of its own>
 ```
 
-It builds `src/app.html` in a separate folder and compares it with the live site (`origin/main`, which it fetches and never changes), the last version the user approved. It takes about six minutes: one or two for the rules and the pictures, up to four for the speed. Run it in the background, and run nothing heavy beside it, because the last step measures speed.
+It builds `src/app.html` in a separate folder and compares it with the live site (`origin/main`, which it fetches and never changes), the last version the user approved. It takes six to eight minutes: two or three for the rules and the pictures, the rest for the speed. Run it in the background, and run nothing heavy beside it, because the last step measures speed. Any exit code but 0 is an answer, not a crash, even if the shell calls it "failed". The pictures of the approved version are remembered in the temporary folder (`soul-guard-memory`), so the next run is faster.
 
 | You want | Add |
 |---|---|
-| a change he asked for | `--expect figure` or `--expect figure,meridians` |
+| a change he asked for | `--expect figure:skin` or `--expect egg,meridians` |
 | another approved version | `--approved <branch, commit or file>` |
 | a built file | `--new <file>` |
 | a quick look while working | `--steps rules,pictures` |
@@ -69,7 +78,7 @@ It builds `src/app.html` in a separate folder and compares it with the live site
 
 If the only finding is that the change he asked for cannot be seen, first look for it yourself from a place where it should show (another distance, the layer selected, a button on). A change that shows nowhere was probably not built in.
 
-Then open the pictures yourself: `pics/big_*` for what changed, and `*_map.png` (green got stronger, red got weaker). Numbers say how much; only looking says whether it is ugly. When a part got neither weaker, stronger nor displaced and only a trace of it differs, the answer is 2 and not 1: look, and let him decide.
+Then open the pictures yourself: `before-after.jpg` (up to four of the changes, ready to send), `pics/big_*` for what changed, and `*_map.png` (green got stronger, red got weaker, blue kept its light and changed its hue). Numbers say how much; only looking says whether it is ugly. When a part got neither weaker, stronger nor displaced and only a trace of it differs, the answer is 2 and not 1: look, and let him decide.
 
 When a rule is broken, `references/rules.md` has for every rule what he asked for, what broke it before and where in the code it lives. Read the part of the broken rule before fixing.
 
@@ -78,12 +87,20 @@ Do not loosen a limit in the scripts to make a version pass. If a limit is reall
 ### 4. If it is heavier, or he says it is not smooth
 
 ```bash
-node <skill>/scripts/layers.cjs /tmp/guard/guard-build/app/index.html
+node <skill>/scripts/layers.cjs [built file] [views]
 ```
 
-shows what every group of layers costs in the version that was just checked (without a file: in the live site). Work on the most expensive one, with better code and the same picture. Fewer details, lower sharpness, fewer points or a light view for weak devices are not options here: he refused all of them. `references/speed.md` has the known costs, ideas that worked, ideas that did not, and how to avoid fooling yourself with noise.
+shows what every layer costs where the model opens, in "הכל ביחד" and near the body (without a file: the live site). The heavy layer is a different one in each, so answer for the view in which he feels it. Read `references/speed.md` first: the known costs, what was tried and dropped, and how not to fool yourself with noise.
 
-This machine draws without a graphics card. Its times compare versions; they do not say how smooth the model is on his phone. When that matters, ask him to open the version on his device, and say plainly that you could not test it.
+- **He asks what is heavy, or what can be done:** measure and answer. A trial belongs in a copy, and his files stay as they are.
+- **You make something faster:** work on the most expensive part, with better code and the same picture, and prove it with the guardian. Fewer details, lower sharpness, fewer points or a light view for weak devices are not options here: he refused all of them.
+- **No gain can be shown here:** say exactly that. This machine draws without a graphics card. Its times compare versions; they do not say how smooth the model is on his device. Let his device answer:
+
+```bash
+node <skill>/scripts/device-test.cjs approved.html new.html smooth.html
+```
+
+writes one page. He opens it where the model feels heavy, presses a button, waits half a minute and sends a screenshot. On a phone a file is hard to open, so offer to put it on a private page.
 
 ### 5. Tell the user
 In Hebrew, short, without file names or numbers he did not ask for. First the verdict, then the pictures, then one question if there is something to decide:
@@ -96,7 +113,7 @@ In Hebrew, short, without file names or numbers he did not ask for. First the ve
 >
 > להעלות לאתר?
 
-Send `report.html` when something changed. If the guardian caught a fault and you fixed it, say so in one sentence; he should know what almost happened.
+Send `before-after.jpg` with the message, and `report.html` for whoever wants every view. If the views it chose do not show his change well, make a better one with `sheet.cjs`. If the guardian caught a fault and you fixed it, say so in one sentence; he should know what almost happened.
 
 ### 6. Before and after an upload
 - Upload only after he approved this version in words. Approval of an idea or of an earlier picture is not approval of the upload.
