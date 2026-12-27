@@ -1,0 +1,48 @@
+<style>
+#dg{position:fixed;inset:12px;margin:auto;max-width:620px;height:fit-content;max-height:calc(100dvh - 24px);overflow:auto;z-index:9999;background:#0a1038f7;color:#fff;border:1px solid #5b6bd0;border-radius:18px;padding:16px 20px;font:16px/1.45 Assistant,sans-serif;direction:rtl;box-sizing:border-box}
+#dg h2{margin:0 0 4px;font-size:21px}#dg p{margin:6px 0}#dg b{color:#ffd65a}#dg ol{margin:8px 0;padding-inline-start:26px}#dg li{padding:2px 0}#dg li.bad{color:#ff9c9c;font-weight:700}
+#dg button{font:inherit;font-weight:700;min-height:46px;width:100%;padding:8px 18px;border-radius:12px;border:0;background:#ffd65a;color:#1a1200;cursor:pointer}#dg button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+<section id="dg" aria-live="polite"><h2>איפה הציור נופל?</h2><p id="dgT">הדף מתחיל מציור פשוט, ואז מוסיף את המודל חלק אחרי חלק. הוא עוצר במקום שבו הציור נופל. זה לוקח עד דקה.</p><ol id="dgL"></ol><button id="dgGo">התחלה</button></section>
+<script>
+{
+// Each step is written down before it is done, so the last line shows where the drawing fell. The model itself starts only after the simple drawings.
+const $d = i => document.getElementById(i), sleep = ms => new Promise(r => setTimeout(r, ms)), raf = window.requestAnimationFrame.bind(window), wait = () => new Promise(r => raf(r));
+let li = null, dead = false, began = 0, cur = ''; const log = window.__dg = [];
+const step = t => { if(dead) throw Error('stop'); cur = t; li = document.createElement('li'); li.textContent = t + '…'; $d('dgL').append(li); li.scrollIntoView({block:'nearest'}); log.push(t); };
+const done = t => { if(dead) throw Error('stop'); li.textContent = cur + ': ' + t; log[log.length-1] = cur + ': ' + t; };
+const end = (t, bad) => { if(dead) return; dead = true; if(bad && li){ li.className = 'bad'; li.textContent += ' כאן זה נפל'; } $d('dgT').innerHTML = `<b></b><br>צלם מסך ושלח לי.`; $d('dgT').firstChild.textContent = t; window.__dgEnd = t; };
+const fell = w => end(`${w}, ${((performance.now() - began)/1000).toFixed(1)} שניות אחרי ההתחלה.`, true);
+addEventListener('webglcontextlost', () => fell('הציור נפל'), true);
+const hold = (g, b = new Uint8Array(4)) => g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, b);      // waits until the card has finished
+const card = g => { const e = g.getExtension('WEBGL_debug_renderer_info'); return String(g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g.RENDERER)); };
+const ctx = o => { const c = document.createElement('canvas'); c.width = 640; c.height = 480; let why = ''; c.addEventListener('webglcontextcreationerror', e => why = e.statusMessage || ''); c.addEventListener('webglcontextlost', () => fell('הציור נפל')); return [c.getContext('webgl2', o), () => why]; };
+const VS = '#version 300 es\nvoid main(){ vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.); gl_Position=vec4(p,0.,1.); }', FS = '#version 300 es\nprecision highp float; out vec4 c; void main(){ c=vec4(.02,.03,.05,.1); }';
+async function simple(g, w, h, n){                            // n see-through layers over the whole picture; how many ms one picture takes
+  g.canvas.width = w; g.canvas.height = h; g.viewport(0, 0, w, h); const p = g.createProgram(); for(const [t, s] of [[g.VERTEX_SHADER, VS], [g.FRAGMENT_SHADER, FS]]){ const x = g.createShader(t); g.shaderSource(x, s); g.compileShader(x); g.attachShader(p, x); }
+  g.linkProgram(p); g.useProgram(p); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE); let ms = 0; for(let i = 0; i < 20; i++){ await wait(); if(dead) return 0; const a = performance.now(); g.clear(g.COLOR_BUFFER_BIT); for(let k = 0; k < n; k++) g.drawArrays(g.TRIANGLES, 0, 3); hold(g); ms = performance.now() - a; } return ms; }
+async function open(o, name){ step(name); let g, why; for(let i = 0; i < 16; i++){ [g, why] = ctx(o); if(g) break; li.textContent = `${name}: הדפדפן מסרב (${why() || 'בלי סיבה'}). מנסה שוב, ${i + 1} מתוך 16…`; await sleep(10000); } if(!g){ end('הדפדפן לא נותן לצייר בכלל, גם לא ציור פשוט. הסיבה: ' + (why() || 'לא נמסרה'), true); throw Error('stop'); } done(card(g)); return g; }
+async function run(){
+  began = performance.now(); $d('dgGo').remove(); const D = Math.min(2, devicePixelRatio || 1), st = $d('stage'), W = Math.round(st.clientWidth*D), H = Math.round(st.clientHeight*D);
+  const g1 = await open({antialias:false}, 'כרטיס רגיל'); step('ציור פשוט'); done(`${(await simple(g1, 640, 480, 1)).toFixed(1)} אלפיות`);
+  const g2 = await open({antialias:true, alpha:true, powerPreference:'high-performance'}, 'כרטיס חזק'); step(`ציור פשוט בגודל מלא (${W}×${H}), 50 שכבות`); done(`${(await simple(g2, W, H, 50)).toFixed(0)} אלפיות`);
+  step('האם הציור נעשה בכרטיס המסך'); { const c = document.createElement('canvas'); done(c.getContext('webgl2', {failIfMajorPerformanceCaveat:true}) ? 'כן' : 'לא, רק במעבד'); }
+  // the model: its own code, but its pictures are asked for from here, one at a time
+  step('פתיחת המודל'); let next = null; window.requestAnimationFrame = f => { next = f; return 1; }; const G = WebGL2RenderingContext.prototype, real = {}; let links = 0, each = null; const prog = new Map(); let now = null;
+  { const f = G.linkProgram; G.linkProgram = function(p){ prog.set(p, ++links); return f.call(this, p); }; const u = G.useProgram; G.useProgram = function(p){ now = p; return u.call(this, p); };
+    for(const n of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced']){ real[n] = G[n]; G[n] = function(...a){ const r = real[n].apply(this, a); if(each) each(this); return r; }; } }
+  const s = document.createElement('script'); s.textContent = $d('dgApp').textContent; document.body.append(s);
+  const until = async f => { while(!f()){ await wait(); if(dead) throw Error('stop'); } }, turn = async () => { await until(() => next); const f = next; next = null; f(await wait()); if(dead) throw Error('stop'); };
+  await until(() => next); const R = __soul.R, g = R.getContext(); done(`${g.drawingBufferWidth}×${g.drawingBufferHeight}`);
+  step('הכנת החלקים ברקע'); let a = performance.now(), px = 0, worst = 0, at = 0, n = 0; each = () => n++; while(!n && $d('load')) await turn(); done(`${links} חלקים, ${((performance.now() - a)/1000).toFixed(1)} שניות`);
+  step('ציור נקודה אחת מכל חלק'); do{ a = performance.now(); hold(g); const m = performance.now() - a; px++; if(m > worst){ worst = m; at = px; } li.textContent = `${cur}: ${px}…`; await turn(); }while($d('load')); done(`${px}, האיטי: מספר ${at}, ${worst.toFixed(0)} אלפיות`);
+  const w = st.clientWidth, h = st.clientHeight, size = k => R.setSize(Math.max(8, Math.round(w*k)), Math.max(8, Math.round(h*k)), false);
+  const frames = async c => { let m = 0; for(let i = 0; i < c; i++){ await turn(); a = performance.now(); hold(g); m = Math.max(m, performance.now() - a); if(dead) throw Error('stop'); } return m; };
+  each = null; for(const k of [.05, .1, .2, .35, .5, .7, 1]){ size(k); step(`המודל המלא, ${Math.round(k*100)}% מהגודל`); done(`${g.drawingBufferWidth}×${g.drawingBufferHeight}, ${(await frames(4)).toFixed(0)} אלפיות`);
+    if(k === .2){ step('החלקים הכבדים'); const T = new Map(); hold(g); let b = performance.now(); each = x => { hold(x); const c = performance.now(); T.set(now, (T.get(now) || 0) + c - b); b = performance.now(); }; await turn(); each = null; done([...T].sort((x, y) => y[1] - x[1]).slice(0, 4).map(([p, m]) => `מספר ${prog.get(p)} (${m.toFixed(0)})`).join(', ')); } }
+  step('המודל זז רגיל, 6 שניות'); a = performance.now(); n = 0; while(performance.now() - a < 6000){ await turn(); n++; } done(`${(n/6).toFixed(0)} תמונות בשנייה`);
+  window.requestAnimationFrame = raf; const f = next; next = null; raf(f); end('הציור החזיק עד הסוף.');
+}
+$d('dgGo').onclick = () => run().catch(e => { if(e.message !== 'stop') end('הבדיקה נעצרה: ' + e.message, true); });
+}
+</script>
