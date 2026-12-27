@@ -84,6 +84,7 @@ html.hc .lab.cr span{color:#ffe9a8;border-color:#ffe9a8}
 #hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--mute);background:#060a22b8;padding:4px 12px;border-radius:20px;white-space:nowrap;pointer-events:none}
 #load{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font:700 18px Assistant,sans-serif;color:var(--gold);z-index:8}
 #load.err{color:#ffe2d6;font-weight:400;line-height:1.7;background:#060a22}
+#load button{font:700 17px Assistant,sans-serif;margin-top:12px;min-height:46px;padding:8px 22px;border-radius:12px;border:1px solid var(--gold);background:#16205c;color:#fff;cursor:pointer}
 #load.err b{display:block;font-size:22px;color:var(--gold);margin-bottom:6px}
 aside{background:var(--panel);border-inline-end:1px solid var(--line);overflow-y:auto;padding:22px 18px 32px;scrollbar-color:#2c3778 transparent}
 h1{font:700 clamp(32px,4vw,44px)/1.05 "Frank Ruhl Libre",Georgia,serif;margin:0 0 8px;color:var(--gold)}
@@ -532,8 +533,20 @@ try{
   R = new T.WebGLRenderer({canvas:cv, antialias:true, alpha:true, powerPreference:'high-performance'});
   if(!R.getContext()) throw new Error('no context');
 }catch(e){ fail(NOGL); return; }
-cv.addEventListener('webglcontextlost', e => { e.preventDefault(); fail('<div><b>הקשר הגרפי אבד</b>רעננו את הדף כדי לטעון את המודל מחדש.</div>'); });
-cv.addEventListener('webglcontextrestored', () => { const l = $('load'); if(l) l.remove(); resize(); });      // the browser gave the drawing back, and three.js has already sent everything to the card again: go on as before
+/* The browser can take the drawing away ("webglcontextlost"). Usually it gives it back by itself, and the same page goes on. When it does not, the page loads
+   itself again with the same choices: twice in five minutes at most, and only while somebody looks at it. The button does the same at any time. */
+let warm = null, lost = 0;                                   // warm: the shaders that still have to be prepared (warmUp)
+function again(byHand){
+  let n = null; try{ n = JSON.parse(sessionStorage.getItem('rn-lost') || '[]').filter(x => Date.now() - x < 3e5); }catch(e){}
+  if(!byHand && (!n || n.length > 1 || window.top !== window)) return;
+  try{ sessionStorage.setItem('rn-lost', JSON.stringify([...n, Date.now()].slice(-4))); sessionStorage.setItem('rn-keep', JSON.stringify(picked())); }catch(e){}
+  location.reload();
+}
+function waitBack(id){ setTimeout(() => { if(lost!==id) return; if(document.hidden) document.addEventListener('visibilitychange', () => waitBack(id), {once:true}); else again(); }, 4000); }
+cv.addEventListener('webglcontextlost', e => { e.preventDefault(); warm = null; lost = performance.now();
+  fail('<div><b>הקשר הגרפי אבד</b>המודל אמור לחזור לבד בעוד כמה שניות. אם לא:<br><button type="button" id="again">לטעון את המודל שוב</button></div>');
+  $('again').onclick = () => again(true); waitBack(lost); });
+cv.addEventListener('webglcontextrestored', () => { lost = 0; warm = {}; resize(); });      // the browser gave the drawing back: prepare the shaders again, one by one, and go on as before
 
 /* =====================================================================
    DATA — texts from the book and from the bodies-and-layers text
@@ -4425,8 +4438,9 @@ function go(step){
 }
 
 /* persistence across republish */
-function save(){ try{ window.claude?.hot?.snapshot?.(() => { const c = JSON.parse(JSON.stringify(S));
-  if(dKeep){ c.dmg = {...dKeep.dmg}; c.dmode = dKeep.dmode; c.el = {...dKeep.el}; if(xSel()) c.sel = null; } return c; }); }catch(e){} }
+function picked(){ const c = JSON.parse(JSON.stringify(S));
+  if(dKeep){ c.dmg = {...dKeep.dmg}; c.dmode = dKeep.dmode; c.el = {...dKeep.el}; if(xSel()) c.sel = null; } return c; }
+function save(){ try{ window.claude?.hot?.snapshot?.(picked); }catch(e){} }
 function restore(d){
   if(!d || typeof d!=='object') return;
   for(const k of ['auto','breath','flow','labels','vortex','mer','crowns','earth','fig','creator','legend','hc','glow','noflow','gold','torus']) if(typeof d[k]==='boolean') S[k] = d[k];
@@ -4516,7 +4530,19 @@ function setGlow(k){                                          // k: 0 the deep c
 function lightBlend(root){ const to = UN.glow.value > .5 ? T.OneFactor : T.OneMinusSrcColorFactor;
   root.traverse(o => { const m = o.material; if(m && m.blending === T.CustomBlending && m.blendDst !== T.OneMinusSrcAlphaFactor) m.blendDst = to; }); }
 const LTM = {off:0};
+/* Before the first picture (and after the drawing came back) the shaders are prepared one in each frame, on a single pixel. Otherwise the graphics card gets all of them
+   and the first full picture in one piece, and a card that is busy for too long is stopped by the browser. The picture itself is the same. */
+const warmScene = new T.Scene(); warmScene.matrixWorldAutoUpdate = false;
+function warmUp(){                                            // one shader; true when all are ready
+  if(!warm.list){ const seen = new Set(); warm.list = []; scene.updateMatrixWorld();
+    scene.traverseVisible(o => { for(const m of o.material ? [].concat(o.material) : []){ const k = [o.type, m.type, m.side, m.transparent, m.blending, !!m.map, JSON.stringify(m.defines || 0), m.vertexShader, m.fragmentShader].join('|'); if(!seen.has(k)){ seen.add(k); warm.list.push(o); } } }); }
+  const o = warm.list.pop(); if(!o) return true;
+  const kids = o.children, cull = o.frustumCulled; o.children = []; o.frustumCulled = false; warmScene.children = [o]; R.setScissor(0, 0, 1, 1); R.setScissorTest(true);
+  try{ R.render(warmScene, cam); }finally{ o.children = kids; o.frustumCulled = cull; warmScene.children = []; R.setScissorTest(false); }
+  return false;
+}
 function frame(now){
+  if(warm && warm.list){ last = now; if(warmUp()){ warm = null; adaptHold = performance.now(); const l = $('load'); if(l) l.remove(); } requestAnimationFrame(frame); return; }
   const raw = (now-last)/1000, dt = Math.min(.05, raw); last = now; clock += dt; animT += dt*S.speed;
   adapt(Math.min(.1, raw));                                 // the real frame time: the animation step is capped, the slow thresholds of 50-60 ms are not
   if(S.auto && !ptrs.size && !reduce && clock-lastInteract>1.5) { O.tth += dt*.16*S.rot*(xSel() ? Math.cos(DM.sw*.35) : 1); DM.sw += dt; }      // a chosen form of damage: the model swings in front of it and does not turn its back
@@ -4729,18 +4755,19 @@ function frame(now){
 
   const covH = stage.clientHeight*.8, covered = sheetMode && !isPres() && !ctlSheet.drag && !infoSheet.drag && (ctlSheet.visH() > covH || (!infoEl.hidden && infoSheet.visH() > covH));
   drew = !covered || (++skipN % 3)===0;
-  if(drew){ R.render(scene, cam); placeLabels(); }
+  if(warm) warmUp(); else if(drew){ R.render(scene, cam); placeLabels(); }
   requestAnimationFrame(frame);
 }
 
 if(/dbg/.test(location.hash)) window.__soul = {get lean(){ return lean; }, set lean(v){ lean = v; flowPart(); }, bodyGeo, restore, setCrownName, fm, spM, merPts, spiral, fountain, meridians, merMat, fibMat, crownRingMat, crownTop, TOR, torObjs, skinJ, onSkin, flowPart, UN, settle(){ SM.jump = true; }, setT(v){ animT = v; }, ELEM, EL, elObjs, elV, ensureEl, EVIEW, ETOUR, DTOUR, DSTEP, tourList:() => TL, DM, DMG, DGROUPS, DMODES, DVIEW, dmgObjs, dmgV, dmgI, setDmode, ensureDmg, VDU, DFM, dLabs, SM, CRE, crSrc, crHalo, crSrcMat, crHaloMat, vxm, CAMA, camStart, camStop, fitAll, fitCreator, creatorLabs, tierLabs, QL, setQ, get dpr(){ return dpr; }, R, labScale, O, S, sync, shells, vm, scene, cam, scr, markerLabs, markerObjs, U, ctlSheet, infoSheet, VV, get mode(){ return {compact, sheetMode, side}; }, get tour(){ return {tourI, tourPaused}; }, INTRO, EX, QZ, CFX, modeA, setExplode, exFit, crY, fitR, tierOuter, OUTER, quizStart, protObjs, setTorus, select, view, EXl:() => exLayout(), qMake, tourStep, TOUR};
 function start(d){
+  try{ const k = sessionStorage.getItem('rn-keep'); if(k){ sessionStorage.removeItem('rn-keep'); d = JSON.parse(k); } }catch(e){}      // the page loaded itself again after the drawing was lost
   restore(d);
   dpr = qStart(S.q); labScale();
   setCrownName(S.name);
   layoutMode();
   sync(); resize(); uiAfterSel();
-  const l = $('load'); if(l) l.remove();
+  warm = {};
   O.td = 24;
   if(S.sel) select(S.sel, true); else if(!/dbg/.test(location.hash) || /intro/.test(location.hash)) startIntro();
   if(compact && TOUCHPTR) setTimeout(() => toast('גררו לסיבוב · צביטה להגדלה · נגיעה בתווית בוחרת רובד', 4600), 1400);
