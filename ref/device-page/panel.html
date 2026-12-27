@@ -28,6 +28,10 @@ async function run(){
   const low = Math.min(...res.map(r => r.fps)); at = 'אחרי הבדיקה';
   show(`<p><b>הציור החזיק. ${low > 50 ? 'המודל זז חלק בכל המבטים' : low > 28 ? 'יש מבט שזז פחות חלק' : 'יש מבט כבד במכשיר הזה'}.</b></p><table><tr><th>מבט</th><th>תמונות בשנייה</th><th>התמונה האיטית</th></tr>${res.map(r => `<tr><td>${r.title}</td><td>${r.fps.toFixed(0)}</td><td>${r.slow.toFixed(0)} אלפיות</td></tr>`).join('')}</table><p>כרטיס המסך: <bdi>${esc(name)}</bdi><br>גודל הציור: <bdi>${g.drawingBufferWidth}×${g.drawingBufferHeight}</bdi></p><p>צלם מסך ושלח לי.</p>`); window.__mz = {res, name};
 }
-const go = () => run().catch(e => show(`<p>הבדיקה נעצרה: ${esc(e.message)}</p>`)); $m('mzGo').onclick = go;
+// no drawing at all: ask the browser for the reason, with a canvas of our own
+const none = () => { const c = document.createElement('canvas'); let why = ''; c.addEventListener('webglcontextcreationerror', e => { why = e.statusMessage || ''; }); const g = c.getContext('webgl2') || c.getContext('webgl');
+  $m('mzB').innerHTML = `<p><b>${g ? 'הדפדפן מוכן לצייר שוב.' : 'הדפדפן לא נותן לדף לצייר.'}</b> ${g ? 'לחץ כדי לטעון את המודל.' : 'זה קורה לפני שהמודל מתחיל, ולכן אין מה למדוד. סגור את התוכנה לגמרי ופתח אותה שוב, או פתח את הדף בדפדפן אחר.'}</p>${g ? '' : `<p>הסיבה שהדפדפן נתן: <bdi>${esc(why || 'לא נמסרה')}</bdi></p>`}<button id="mzX">לטעון שוב</button>`; $m('mzX').onclick = () => location.reload(); window.__mz = {none:true, why}; };
+if($m('load') && $m('load').classList.contains('err')) none();
+const go = () => run().catch(e => show(`<p>הבדיקה נעצרה: ${esc(e.message)}</p>`)); if($m('mzGo')) $m('mzGo').onclick = go;
 }
 </script>

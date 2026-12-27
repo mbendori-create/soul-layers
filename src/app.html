@@ -532,7 +532,12 @@ let R;
 try{
   R = new T.WebGLRenderer({canvas:cv, antialias:true, alpha:true, powerPreference:'high-performance'});
   if(!R.getContext()) throw new Error('no context');
-}catch(e){ fail(NOGL); return; }
+}catch(e){                                                   // right after a lost drawing the browser may refuse a new one for a while: then the browser is not too old, and another try can help
+  let was = false; try{ was = JSON.parse(sessionStorage.getItem('rn-lost') || '[]').some(x => Date.now() - x < 6e5); }catch(x){}
+  fail(was ? '<div><b>הדפדפן עוד לא מחזיר את הציור</b>סגרו את הדפדפן לגמרי ופתחו אותו שוב, או נסו שוב בעוד כמה דקות.<br><button type="button" id="again">לטעון את המודל שוב</button></div>' : NOGL);
+  if(was) $('again').onclick = () => again(true);
+  return;
+}
 /* The browser can take the drawing away ("webglcontextlost"). Usually it gives it back by itself, and the same page goes on. When it does not, the page loads
    itself again with the same choices: twice in five minutes at most, and only while somebody looks at it. The button does the same at any time. */
 let warm = null, lost = 0;                                   // warm: the shaders that still have to be prepared (warmUp)

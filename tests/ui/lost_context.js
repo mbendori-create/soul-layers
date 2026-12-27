@@ -31,6 +31,9 @@ const check = (ok, what, extra='') => { if(!ok) failed++; console.log((ok ? 'PAS
   const fresh = ms => p.waitForFunction(() => !window.__old && window.__soul && !document.getElementById('load'), null, {timeout:ms}).then(() => true, () => false);
   for(const k of ['first', 'second']){ await lose(); check(await fresh(25000), `no drawing back, the ${k} time: the page loads itself again`); check(await p.evaluate(() => window.__soul.S.crowns===false && window.__soul.S.auto===false), `no drawing back, the ${k} time: the same choices`); }
   await lose(); check(!await fresh(7000), 'no drawing back, the third time: no endless loading'); await p.click('#again'); check(await fresh(25000), 'the button loads the model again'); check(await p.evaluate(() => window.__soul.S.crowns===false), 'the button: the same choices');
+  // the browser refuses a new drawing right after the loss: a message that fits, and a button
+  await p.addInitScript(() => { if(sessionStorage.getItem('no-gl')) HTMLCanvasElement.prototype.getContext = () => null; }); await p.evaluate(() => { sessionStorage.setItem('no-gl', '1'); location.reload(); }); await p.waitForSelector('#again', {timeout:20000});
+  check(/עוד לא מחזיר/.test(await p.textContent('#load')), 'no new drawing right after a loss: the message says so'); await p.evaluate(() => sessionStorage.removeItem('no-gl')); await p.click('#again'); check(await fresh(25000), 'the button works there too');
   check(!errs.length, 'no errors', errs.join(' | '));
   await b.close(); console.log(failed ? failed + ' failed' : 'all passed'); process.exit(failed ? 1 : 0);
 })().catch(e => { console.log('FAIL', e.message); process.exit(1); });
