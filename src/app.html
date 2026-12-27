@@ -4535,12 +4535,21 @@ function setGlow(k){                                          // k: 0 the deep c
 function lightBlend(root){ const to = UN.glow.value > .5 ? T.OneFactor : T.OneMinusSrcColorFactor;
   root.traverse(o => { const m = o.material; if(m && m.blending === T.CustomBlending && m.blendDst !== T.OneMinusSrcAlphaFactor) m.blendDst = to; }); }
 const LTM = {off:0};
-/* Before the first picture (and after the drawing came back) the shaders are prepared one in each frame, on a single pixel. Otherwise the graphics card gets all of them
-   and the first full picture in one piece, and a card that is busy for too long is stopped by the browser. The picture itself is the same. */
+/* Before the first picture (and after the drawing came back) the shaders are prepared. Windows needs seconds for the long one of the figure, and a page that asks for its result at once
+   blocks all drawing until it is ready: a browser that is blocked for too long takes the drawing away. So first the shaders are only ordered, and the browser prepares them in the background;
+   then each of them draws a single pixel, one in each frame; and only then comes the first full picture. The picture itself is the same. */
+const PAR = R.getContext().getExtension('KHR_parallel_shader_compile');
 const warmScene = new T.Scene(); warmScene.matrixWorldAutoUpdate = false;
 function warmUp(){                                            // one shader; true when all are ready
   if(!warm.list){ const seen = new Set(); warm.list = []; scene.updateMatrixWorld();
     scene.traverseVisible(o => { for(const m of o.material ? [].concat(o.material) : []){ const k = [o.type, m.type, m.side, m.transparent, m.blending, !!m.map, JSON.stringify(m.defines || 0), m.vertexShader, m.fragmentShader].join('|'); if(!seen.has(k)){ seen.add(k); warm.list.push(o); } } }); }
+  const g = R.getContext();
+  if(PAR && !warm.sent){ const link = g.linkProgram, ask = g.getProgramParameter, chk = R.debug.checkShaderErrors; warm.sent = [];
+    g.linkProgram = function(x){ warm.sent.push(x); return link.call(g, x); }; g.getProgramParameter = () => { throw warm; }; R.debug.checkShaderErrors = false;      // three.js asks about a shader right after ordering it: stop it there, it goes on from the same place later
+    try{ for(const o of warm.list){ const kids = o.children; o.children = []; warmScene.children = [o]; try{ R.compile(warmScene, cam); }catch(e){ if(e!==warm) throw e; }finally{ o.children = kids; warmScene.children = []; } } }
+    finally{ delete g.linkProgram; delete g.getProgramParameter; R.debug.checkShaderErrors = chk; }
+    return false; }
+  if(PAR && warm.sent.length){ if(!g.isContextLost()) warm.sent = warm.sent.filter(x => !g.getProgramParameter(x, PAR.COMPLETION_STATUS_KHR)); return false; }
   const o = warm.list.pop(); if(!o) return true;
   const kids = o.children, cull = o.frustumCulled; o.children = []; o.frustumCulled = false; warmScene.children = [o]; R.setScissor(0, 0, 1, 1); R.setScissorTest(true);
   try{ R.render(warmScene, cam); }finally{ o.children = kids; o.frustumCulled = cull; warmScene.children = []; R.setScissorTest(false); }

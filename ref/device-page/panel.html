@@ -9,7 +9,7 @@
 <script>
 {
 // The model draws exactly as it always does, and the page only counts. The page before this one drew many pictures in a row without a pause, and it went on counting after the drawing was lost.
-const $m = i => document.getElementById(i), nap = () => new Promise(r => requestAnimationFrame(r)), cv = $m('cv'), began = performance.now(); let at = 'בפתיחה, לפני הבדיקה', lostAt = '';
+const $m = i => document.getElementById(i), nap = () => new Promise(r => requestAnimationFrame(r)), cv = $m('cv'), began = performance.now(); let at = 'בזמן הכנת המודל, לפני התמונה הראשונה', lostAt = '', ready = 0;
 const esc = t => String(t).replace(/[<&]/g, c => c === '<' ? '&lt;' : '&amp;');
 const card = () => { try{ const g = __soul.R.getContext(), e = g.getExtension('WEBGL_debug_renderer_info'); return String(g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g.RENDERER) || 'לא ידוע'); }catch(e){ return 'לא ידוע'; } }; let name = '';
 const learn = () => { if(window.__soul && !name && !__soul.R.getContext().isContextLost()) name = card(); if(!name) setTimeout(learn, 200); }; learn();
@@ -28,6 +28,8 @@ async function run(){
   const low = Math.min(...res.map(r => r.fps)); at = 'אחרי הבדיקה';
   show(`<p><b>הציור החזיק. ${low > 50 ? 'המודל זז חלק בכל המבטים' : low > 28 ? 'יש מבט שזז פחות חלק' : 'יש מבט כבד במכשיר הזה'}.</b></p><table><tr><th>מבט</th><th>תמונות בשנייה</th><th>התמונה האיטית</th></tr>${res.map(r => `<tr><td>${r.title}</td><td>${r.fps.toFixed(0)}</td><td>${r.slow.toFixed(0)} אלפיות</td></tr>`).join('')}</table><p>כרטיס המסך: <bdi>${esc(name)}</bdi><br>גודל הציור: <bdi>${g.drawingBufferWidth}×${g.drawingBufferHeight}</bdi></p><p>צלם מסך ושלח לי.</p>`); window.__mz = {res, name};
 }
+// how long the preparing took: the sign of loading goes away with the first picture
+const first = () => { if($m('load')) return requestAnimationFrame(first); ready = (performance.now() - began)/1000; at = 'אחרי התמונה הראשונה, לפני הבדיקה'; if($m('mzGo')) $m('mzGo').insertAdjacentHTML('beforebegin', `<p>המודל נפתח אחרי ${ready.toFixed(1)} שניות.</p>`); }; first();
 // no drawing at all: ask the browser for the reason, with a canvas of our own
 const none = () => { const c = document.createElement('canvas'); let why = ''; c.addEventListener('webglcontextcreationerror', e => { why = e.statusMessage || ''; }); const g = c.getContext('webgl2') || c.getContext('webgl');
   $m('mzB').innerHTML = `<p><b>${g ? 'הדפדפן מוכן לצייר שוב.' : 'הדפדפן לא נותן לדף לצייר.'}</b> ${g ? 'לחץ כדי לטעון את המודל.' : 'זה קורה לפני שהמודל מתחיל, ולכן אין מה למדוד. סגור את התוכנה לגמרי ופתח אותה שוב, או פתח את הדף בדפדפן אחר.'}</p>${g ? '' : `<p>הסיבה שהדפדפן נתן: <bdi>${esc(why || 'לא נמסרה')}</bdi></p>`}<button id="mzX">לטעון שוב</button>`; $m('mzX').onclick = () => location.reload(); window.__mz = {none:true, why}; };

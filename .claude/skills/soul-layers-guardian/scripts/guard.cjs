@@ -166,7 +166,7 @@ async function bigPictures(lanes, only = 6){
 }
 
 // ---- the tests of the repository, a few at a time
-const FAST = [['torus_shape'], ['grid_lines'], ['lost_context'], ['lost_context', { MOBILE:'1' }], ['figure_flows'], ['look_and_names'], ['damages', { ONLY:'folder,groups,tour,leave' }], ['damages', { ONLY:'rest,names,repair,older,forms' }], ['elements', { ONLY:'folder,together,tour,rest' }], ['elements', { ONLY:'names,treat,tools,still,older' }]];
+const FAST = [['torus_shape'], ['grid_lines'], ['lost_context'], ['lost_context', { MOBILE:'1' }], ['lost_context', { BACK:'1' }], ['figure_flows'], ['look_and_names'], ['damages', { ONLY:'folder,groups,tour,leave' }], ['damages', { ONLY:'rest,names,repair,older,forms' }], ['elements', { ONLY:'folder,together,tour,rest' }], ['elements', { ONLY:'names,treat,tools,still,older' }]];
 const SLOW = [['elements', { ONLY:'calm' }], ...['fields_torus', 'creator_views', 'creator_quality', 'history_journeys'].flatMap(n => [[n], [n, { MOBILE:'1' }]])];
 const testName = ([n, e = {}]) => n + (e.MOBILE ? ' (טלפון)' : '') + (e.ONLY ? ` (${e.ONLY})` : '');
 async function testsStep(file){
