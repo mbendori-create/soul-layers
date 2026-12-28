@@ -1,0 +1,9 @@
+// Saves every shader of a built model, also of the parts that are made only when they are chosen: node tools/windows-shaders/dump.cjs model.html folder
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
+(async () => { const [file, out] = process.argv.slice(2), b = await chromium.launch({ args:['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport:{ width:500, height:400 } });
+  await p.addInitScript(() => { const G = WebGL2RenderingContext.prototype, l = G.linkProgram; window.__P = new Map(); G.linkProgram = function(x){ const s = this.getAttachedShaders(x).map(q => this.getShaderSource(q)); window.__P.set(s.join('\n#####\n'), s); return l.call(this, x); }; });
+  await p.goto('file://' + path.resolve(file) + '#dbg'); await p.waitForFunction(() => window.__soul && !document.getElementById('load'), null, { timeout:60000 });
+  const L = await p.evaluate(async () => { const s = window.__soul, note = []; for(const [name, make, ids] of [['damage', s.ensureDmg, s.DMG], ['elements', s.ensureEl, s.ELEM]]) for(const x of Array.isArray(ids) ? ids : Object.keys(ids)){ try{ make(x.id ?? x); }catch(e){ note.push(`${name} ${x.id ?? x}: ${e.message}`); } }
+    document.querySelectorAll('[data-prot], [data-p]').forEach(e => { try{ e.click(); }catch(x){} }); for(const id of Object.keys(s.S.prot || {})) s.S.prot[id] = true; s.sync();
+    s.scene.traverse(o => { for(const m of o.material ? [].concat(o.material) : []) m.needsUpdate = true; }); s.R.compile(s.scene, s.cam); await new Promise(r => setTimeout(r, 500)); return { note, P:[...window.__P.values()] }; });
+  fs.mkdirSync(out, { recursive:true }); L.P.forEach(([v, f], i) => { const n = path.join(out, String(i).padStart(3, '0')); fs.writeFileSync(n + '.vert', v); fs.writeFileSync(n + '.frag', f); }); console.log(L.P.length + ' shaders', L.note.slice(0, 5)); await b.close(); })();

@@ -38,6 +38,8 @@ const check = (ok, what, extra='') => { if(!ok) failed++; console.log((ok ? 'PAS
   await p.addInitScript(() => { if(sessionStorage.getItem('no-gl')) HTMLCanvasElement.prototype.getContext = () => null; }); await p.evaluate(() => { sessionStorage.setItem('no-gl', '1'); location.reload(); }); await p.waitForSelector('#again', {timeout:20000});
   check(/עוד לא מחזיר/.test(await p.textContent('#load')), 'no new drawing right after a loss: the message says so'); await p.evaluate(() => sessionStorage.removeItem('no-gl')); await p.click('#again'); check(await fresh(25000), 'the button works there too');
   if(BACK) check(await p.evaluate(() => window.__early)===0, 'after coming back, too');
+  // a function that holds a discard is called on its own, as float x=f(...): inside another call Windows' compiler fails, and the drawing is lost (28.12.2026)
+  const src = require('fs').readFileSync(require('path').join(__dirname, '../../src/app.html'), 'utf8').split('\n').filter(l => !/^\s*\/\//.test(l)).join('\n'), calls = [...src.matchAll(/(.{0,24})\bbokeh\(/g)].map(m => m[1]).filter(x => !/float $/.test(x)); check(calls.length >= 5 && calls.every(x => /(float |, )\w+=$/.test(x)), 'the round points are written the way Windows can compile', JSON.stringify(calls));
   check(!errs.length, 'no errors', errs.join(' | '));
   await b.close(); console.log(failed ? failed + ' failed' : 'all passed'); process.exit(failed ? 1 : 0);
 })().catch(e => { console.log('FAIL', e.message); process.exit(1); });

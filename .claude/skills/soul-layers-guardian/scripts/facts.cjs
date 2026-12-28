@@ -21,7 +21,7 @@ function inPage(){
   const size = s.R.setSize; s.R.setSize = () => {}; out.sharp = [0, 1, 2].map(q => { s.setQ(q); return { start:+s.R.getPixelRatio().toFixed(2), max:s.QL[q].max, min:s.QL[q].min, slow:s.QL[q].slow, up:s.QL[q].up }; }); s.setQ(S.q || 0); s.R.setSize = size;
   out.antialias = !!s.R.getContext().getContextAttributes().antialias;
   // how much there is of every part
-  out.count = {}; for(const k in G.PART){ let tri = 0, line = 0, pt = 0; const seen = new Set(); for(const r of G.PART[k]()) if(r) r.traverse(o => { const g = o.geometry; if(!g || seen.has(o)) return; seen.add(o); const n = Math.min(g.drawRange.count, g.index ? g.index.count : g.attributes.position ? g.attributes.position.count : 0); if(o.isDots) pt += g.instanceCount; else if(o.isPoints) pt += n; else if(o.isLine) line += n/2; else if(o.isMesh) tri += n/3; }); out.count[k] = { tri:Math.round(tri), line:Math.round(line), pt }; }
+  out.count = {}; for(const k in G.PART){ let tri = 0, line = 0, pt = 0; const seen = new Set(); for(const r of G.PART[k]()) if(r) r.traverse(o => { const g = o.geometry; if(!g || seen.has(o)) return; seen.add(o); const n = Math.min(g.drawRange.count, g.index ? g.index.count : g.attributes.position ? g.attributes.position.count : 0); if(o.isPoints) pt += n; else if(o.isLine) line += n/2; else if(o.isMesh) tri += n/3; }); out.count[k] = { tri:Math.round(tri), line:Math.round(line), pt }; }
   out.buttons = {}; document.querySelectorAll('button').forEach(e => { const d = Object.entries(e.dataset).filter(([k]) => k !== 'on').map(([k, v]) => k + '=' + v).join(' '), k = e.id ? '#' + e.id : d; if(k) out.buttons[k] = (e.textContent || '').replace(/\s+/g, ' ').trim() || e.getAttribute('aria-label') || ''; });
   return out;
 }

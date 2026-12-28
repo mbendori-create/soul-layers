@@ -854,8 +854,7 @@ R.setClearColor(0x000000, 0);
 const scene = new T.Scene();
 const cam = new T.PerspectiveCamera(40, 1, .02, 5000);
 // uniforms shared by many materials: each is one object, updated once a frame
-const UN = {vp:{value:new T.Vector2(1000, 1000)},      // vp: the size of the picture in its own pixels
-
+const UN = {
   tm:{value:0}, ft:{value:0},              // the animation time, and the time of the light's flow (stands still when the flow is off)
   lt:{value:0}, fl:{value:1},              // the same for the model's own flow: the golden egg, the vortex, the meridians, the crowns and the walls. "No flow" (S.noflow) stops lt where it is and fades fl to 0;
                                            // the torus field, the elements and all that has a button of its own keep moving
@@ -908,16 +907,9 @@ const LIGHT = Object.assign({premultipliedAlpha:true}, SCREEN);      // the same
    disc (bokeh). It is zero at the rim, so no square ever shows. psize: the size in pixels follows the distance; a far point
    never gets thinner than lo pixels, it grows dimmer instead, so it does not flicker. */
 const PSIZE = `float psize(float px,float pr,float top,out float dim,out float blur){ float lo=1.6*pr, s=clamp(px,lo,top*pr); blur=smoothstep(12.*pr,44.*pr,s); dim=min(1.,px/lo); dim*=dim*(1.-.45*blur); return s; }`;
+// always as `float s=bokeh(vb);` on its own, never inside another call: it holds a discard, and Windows' shader compiler fails on that ("invalid access of unbound variable"), after which the browser takes the whole drawing away. The same for any function with a discard
 const BOKEH = `float bokeh(float blur){ float r2=4.*dot(gl_PointCoord-.5,gl_PointCoord-.5); if(r2>=1.) discard; float e=1.-r2;
  return mix(exp(-7.*r2)+.25*e*e*exp(-1.6*r2),.5*exp(-26.*r2)+.4*e*e,blur)*min(1.,e*4.); }`;
-/* The dense flows (the golden egg, the meridians) are small squares and not gl.POINTS: on Windows a point becomes a square in an extra program on the graphics card,
-   and on an NVIDIA card with Direct3D 11 the drawing was lost in one of these two. dot(size) puts the corner of the square; the picture is the same. */
-const DOT = `attribute vec2 corner; uniform vec2 vp; varying vec2 vq; void dot4(float size){ vq=corner*.5; gl_Position.xy+=corner*size*gl_Position.w/vp; }`, BOKEHQ = 'varying vec2 vq; ' + BOKEH.replaceAll('gl_PointCoord-.5', 'vq');
-function dots(at, m, ro){                                     // at: the numbers of each point, by name
-  const g = new T.InstancedBufferGeometry(); g.setIndex([0,1,2,2,1,3]); g.setAttribute('corner', new T.Float32BufferAttribute([-1,-1, 1,-1, -1,1, 1,1], 2));
-  for(const n in at) g.setAttribute(n, new T.InstancedBufferAttribute(new Float32Array(at[n][0]), at[n][1]));
-  g.instanceCount = g.attributes.position.count; m.uniforms.vp = UN.vp; const o = new T.Mesh(g, m); o.frustumCulled = false; o.renderOrder = ro; o.isDots = true; return o;
-}
 const LN = `float ln(float v,float t){ float f=fwidth(v), q=abs(fract(v+.5)-.5)/max(t*.8,.75*f); return .82*exp(-q*q)+.18*exp(-1.1*q); }`;      // a thread of light: a bright core with a soft glow around it
 const LO = `float lo(float v,float t){ float f=fwidth(v), h=max(t,.55*f); return 1.-smoothstep(h,h+f*1.3,abs(fract(v+.5)-.5)); }`;      // a crisp line, for the bright look
 
@@ -1644,7 +1636,7 @@ const spM = new T.ShaderMaterial({uniforms:{...VDU, time:UN.tm, hi:{value:1}, ps
     vec4 mv=modelViewMatrix*vec4(n.x*r+(vdn>.001?vbend(y):0.),y,n.z*r,1.); vec3 V=normalize(cameraPosition-(modelMatrix*vec4(0.,y,0.,1.)).xyz); float dim;
     gl_PointSize=psize(.021*ps/-mv.z,pr,26.,dim,vb); gl_Position=projectionMatrix*mv;
     va=position.z*smoothstep(0.,.07,u)*(1.-smoothstep(.93,1.,u))*dim*mix(.55,1.,smoothstep(-.6,.5,dot(n,V)))*(1.-.6*pow(abs(V.y),6.)); if(vdn>.001) va*=min(1.,vgap(y,a)); }`,      // softer at both ends, behind the axis and when looking along it
-  fragmentShader:`uniform float hi; varying float va; varying float vb; ${TONE}${BOKEH} void main(){ gl_FragColor=light(vec3(1.,.92,.62)*bokeh(vb)*va*hi,82.); }`,
+  fragmentShader:`uniform float hi; varying float va; varying float vb; ${TONE}${BOKEH} void main(){ float s=bokeh(vb); gl_FragColor=light(vec3(1.,.92,.62)*s*va*hi,82.); }`,
   depthTest:false, ...SCREEN});
 const spiral = new T.Points(spG, spM); spiral.renderOrder = 22; spiral.frustumCulled = false; scene.add(spiral);
 
@@ -1721,36 +1713,37 @@ const meridians = segs(polyGeo(merLines), merMat, 22); scene.add(meridians);
 const MPN = merLines.length*421, merPts = (() => {
   const L = []; merLines.forEach((l, j) => { const c = new T.CatmullRomCurve3(l.map(v => V3(...v))), n = MPN/merLines.length - 1, len = c.getLength(); c.getSpacedPoints(n).forEach((v, i) => L.push([v.x, v.y, v.z, i/n*len, j*.37 + (j%2)*.21, Math.random()])); });
   for(let i=L.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [L[i], L[j]] = [L[j], L[i]]; }      // in a mixed order: any part of them covers all the channels
-    const m = new T.ShaderMaterial({uniforms:{time:UN.lt, fl:UN.fl, op:{value:1}, vis:VIS.mer, pr:UN.pr, ps:UN.ps}, vertexShader:`attribute vec3 q; uniform float time,pr,ps; varying float va; varying float vb; ${DOT}${PSIZE}
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(L.flatMap(p => p.slice(0, 3)), 3)); g.setAttribute('q', new T.Float32BufferAttribute(L.flatMap(p => p.slice(3)), 3));
+  const m = new T.ShaderMaterial({uniforms:{time:UN.lt, fl:UN.fl, op:{value:1}, vis:VIS.mer, pr:UN.pr, ps:UN.ps}, vertexShader:`attribute vec3 q; uniform float time,pr,ps; varying float va; varying float vb; ${PSIZE}
    void main(){ float f=fract(time*.42-q.x*2.6+q.y), h=exp(-pow((f-.5)*5.,2.)); vec3 p=position+normalize(vec3(position.x*.4,0.,position.z)+1e-4)*.006*(q.z-.3); vec4 mv=modelViewMatrix*vec4(p,1.); float dim;
-    float size=psize((.0032+.0036*h*q.z)*ps/-mv.z,pr,14.,dim,vb); va=(.06+.85*h*(.3+.7*q.z))*dim*(1.-smoothstep(.60,.65,position.y)*smoothstep(-.03,.03,position.z)); gl_Position=projectionMatrix*mv; dot4(size); }`,      // not on the face
-   fragmentShader:`uniform float vis,fl,op; varying float va; varying float vb; ${TONE}${BOKEHQ} void main(){ gl_FragColor=light(mix(vec3(.35,.85,1.),vec3(.85,1.,1.),va*.4)*bokeh(vb)*va*vis*fl*op,82.); }`, depthTest:false, ...SCREEN});
-  const pt = dots({position:[L.flatMap(p => p.slice(0, 3)), 3], q:[L.flatMap(p => p.slice(3)), 3]}, m, 22); meridians.add(pt); return pt; })();
+    gl_PointSize=psize((.0032+.0036*h*q.z)*ps/-mv.z,pr,14.,dim,vb); va=(.06+.85*h*(.3+.7*q.z))*dim*(1.-smoothstep(.60,.65,position.y)*smoothstep(-.03,.03,position.z)); gl_Position=projectionMatrix*mv; }`,      // not on the face
+   fragmentShader:`uniform float vis,fl,op; varying float va; varying float vb; ${TONE}${BOKEH} void main(){ float s=bokeh(vb); gl_FragColor=light(mix(vec3(.35,.85,1.),vec3(.85,1.,1.),va*.4)*s*va*vis*fl*op,82.); }`, depthTest:false, ...SCREEN});
+  const pt = new T.Points(g, m); pt.renderOrder = 22; pt.frustumCulled = false; meridians.add(pt); return pt; })();
 
 /* =====================================================================
    FOUNTAIN + SPOKES on the golden egg
    ===================================================================== */
 const FL = 34, FN = 1100*FL, fa = new Float32Array(FN*3), fk = new Float32Array(FN);      // 1,100 comets, each a string of FL points: k runs from its head to its tail
 for(let c=0;c<FN/FL;c++){ const a = Math.random()*Math.PI*2, u = Math.random(), v = .05+Math.random()*.05; for(let k=0;k<FL;k++){ const i = c*FL+k; fa[i*3] = a; fa[i*3+1] = u; fa[i*3+2] = v; fk[i] = k/FL; } }
+const fg = new T.BufferGeometry(); fg.setAttribute('position', new T.Float32BufferAttribute(fa,3)); fg.setAttribute('k', new T.Float32BufferAttribute(fk,1));
 const fm = new T.ShaderMaterial({uniforms:{time:UN.lt, a:{value:.9}, b:{value:.9*EGGY}, cutc:UN.cutc, hi:{value:1}, pr:UN.pr, ps:UN.ps},
- vertexShader:`attribute float k; uniform float time,a,b,cutc,pr,ps; varying float va; varying float vb; ${DOT}${PSIZE}${SIMPLEX}
- void main(){ float ph=position.x, u=fract(position.y+time*position.z-k*.052), fc=1., size, dim; bool axis=u>=.78, gone=axis&&(k>.001||fract(ph*7.31)>.818); vec3 p;      // on the axis only the heads, as few as they were: the 12 tubes of the vortex stay clear
-  if(!axis){ float th=u/.78*3.14159; float y=cos(th), s=sin(th); vec3 n=vec3(s*cos(ph),y,s*sin(ph)); float w=1.+${EGG.toFixed(3)}*y; p=vec3(n.x*a*w,y*b,n.z*a*w);
+ vertexShader:`attribute float k; uniform float time,a,b,cutc,pr,ps; varying float va; varying float vb; ${PSIZE}${SIMPLEX}
+ void main(){ float ph=position.x, u=fract(position.y+time*position.z-k*.052), fc=1., ax=0.; vec3 p;
+  if(u<.78){ float th=u/.78*3.14159; float y=cos(th), s=sin(th); vec3 n=vec3(s*cos(ph),y,s*sin(ph)); float k=1.+${EGG.toFixed(3)}*y; p=vec3(n.x*a*k,y*b,n.z*a*k);
    p+=.012*s*cross(n,snoise(n*2.4+vec3(0.,time*.1,0.)).yzw);                       // a light swirl on the way down the egg
    fc=dot(n,normalize(cameraPosition-(modelMatrix*vec4(p,1.)).xyz)); va=s*.6+.4; }
-  else { float v=(u-.78)/.22; p=vec3(cos(ph)*.03,mix(-b,b,v),sin(ph)*.03); va=.5; }
-  vec4 mv=modelViewMatrix*vec4(p,1.); 
-  if(axis) size=psize(.031*ps/-mv.z,pr,40.,dim,vb);
-  else { size=psize(mix(.0150,.0050,sqrt(k))*ps/-mv.z,pr,18.,dim,vb); va*=.95*pow(1.-k,1.3); }
+  else { float v=(u-.78)/.22; p=vec3(cos(ph)*.03,mix(-b,b,v),sin(ph)*.03); va=.5; ax=1.; }
+  vec4 mv=modelViewMatrix*vec4(p,1.); float dim; if(ax>.5){ if(k>.001||fract(ph*7.31)>.818){ gl_PointSize=1.; gl_Position=vec4(2.,2.,2.,1.); va=vb=0.; return; } gl_PointSize=psize(.031*ps/-mv.z,pr,40.,dim,vb); }      // on the axis only the heads, as few as they were: the 12 tubes of the vortex stay clear
+  else { gl_PointSize=psize(mix(.0150,.0050,sqrt(k))*ps/-mv.z,pr,18.,dim,vb); va*=.95*pow(1.-k,1.3); }
   va*=dim*mix(.45,1.,smoothstep(-.5,.4,fc));                                       // the far side of the egg is dimmer
-  gl_Position=projectionMatrix*mv; if(gone||(p.x>cutc*a&&p.z>cutc*a)) gl_Position=vec4(2.,2.,2.,1.); else dot4(size); }`,
- fragmentShader:`uniform float hi; varying float va; varying float vb; ${TONE}${BOKEHQ} void main(){ gl_FragColor=light(vec3(1.,.84,.42)*bokeh(vb)*va*1.15*hi,96.); }`,
+  gl_Position=p.x>cutc*a&&p.z>cutc*a?vec4(2.,2.,2.,1.):projectionMatrix*mv; }`,
+ fragmentShader:`uniform float hi; varying float va; varying float vb; ${TONE}${BOKEH} void main(){ float s=bokeh(vb); gl_FragColor=light(vec3(1.,.84,.42)*s*va*1.15*hi,96.); }`,
  ...SCREEN});
-const fountain = dots({position:[fa, 3], k:[fk, 1]}, fm, 5), fg = fountain.geometry; scene.add(fountain);
+const fountain = new T.Points(fg, fm); fountain.renderOrder = 5; fountain.frustumCulled = false; scene.add(fountain);
 // how many points of the golden egg and of the meridians are drawn: all of them on a computer, fewer on a phone, and half of those on a device that adapt() finds slow (lean)
 let lean = false, leanN = 0;
 function flowPart(){ const k = (TOUCHPTR ? [.6, .8, 1][S.q] : 1)*(lean ? .5 : 1);
-  fg.instanceCount = Math.round(FN/FL*k)*FL; merPts.geometry.instanceCount = Math.round(MPN*k); }
+  fg.setDrawRange(0, Math.round(FN/FL*k)*FL); merPts.geometry.setDrawRange(0, Math.round(MPN*k)); }
 const sp = [], spc = [];
 for(let i=0;i<520;i++){
   const z = Math.random()*2-1, an = Math.random()*Math.PI*2, rr = Math.sqrt(1-z*z);
@@ -2458,7 +2451,7 @@ function flock(N, path, o={}){
      vec3 path(float u,vec4 s,inout float k){ ${path} }
      void main(){ float u=fract(seed.x+time*sp), k=1.; vec3 p=path(u,seed,k); vec4 mv=modelViewMatrix*vec4(p,1.); gl_PointSize=psize(sz*(.55+.9*seed.y)*ps/-mv.z,pr,48.,vd,vb); vd*=k; float q=seed.z*4.; vC=q<1.?cs[0]:q<2.?cs[1]:q<3.?cs[2]:cs[3]; gl_Position=projectionMatrix*mv; }`,
     fragmentShader:`uniform float I,op; varying float vd,vb; varying vec3 vC; ${TONE}${BOKEH}
-     void main(){ ${o.dark ? 'vec2 q=gl_PointCoord-.5; float r=dot(q,q)*4.; if(r>1.) discard; float a=min(1.,vd*op*I)*(1.-r)*(1.-r), l=.7+.5*clamp(.5-q.y-q.x*.4,0.,1.); gl_FragColor=vec4(dither(vC*l*a,87.),a);' : 'float b=bokeh(vb)*vd*op*I; gl_FragColor=light(mix(vC,vec3(1.),smoothstep(.55,1.,bokeh(0.)))*b,87.);'} }`,
+     void main(){ ${o.dark ? 'vec2 q=gl_PointCoord-.5; float r=dot(q,q)*4.; if(r>1.) discard; float a=min(1.,vd*op*I)*(1.-r)*(1.-r), l=.7+.5*clamp(.5-q.y-q.x*.4,0.,1.); gl_FragColor=vec4(dither(vC*l*a,87.),a);' : 'float s=bokeh(vb), s0=bokeh(0.), b=s*vd*op*I; gl_FragColor=light(mix(vC,vec3(1.),smoothstep(.55,1.,s0))*b,87.);'} }`,
     depthTest:o.depthTest ?? true, ...(o.dark ? OVER : SCREEN)});
   const q = new T.Points(g, m); q.frustumCulled = false; q.renderOrder = o.ro ?? 58; return q;
 }
@@ -4625,7 +4618,7 @@ function frame(now){
   const ef = EX.f*EX.f*(3-2*EX.f), exL = ef > .0005 ? exLayout() : null;
   const cutc = ef > .01 ? 2 : 1.15 - 2*SM.cut;
   const pr = R.getPixelRatio(), px1 = cv.height/(2*Math.tan(20*Math.PI/180));        // px1: pixels per unit of length at distance 1
-  UN.tm.value = tm; UN.ft.value = ft2; UN.cutc.value = cutc; UN.pr.value = pr; UN.ps.value = px1; UN.vp.value.set(cv.width, cv.height); UN.qd.value = S.q; UN.veil.value = Math.min(.5, .09 + .6*Math.max(0, br-1)); UN.grid.value = Math.pow(Math.max(1, rollB(SM.bright)), -1.5); bgMat.uniforms.hc.value = SM.hc;
+  UN.tm.value = tm; UN.ft.value = ft2; UN.cutc.value = cutc; UN.pr.value = pr; UN.ps.value = px1; UN.qd.value = S.q; UN.veil.value = Math.min(.5, .09 + .6*Math.max(0, br-1)); UN.grid.value = Math.pow(Math.max(1, rollB(SM.bright)), -1.5); bgMat.uniforms.hc.value = SM.hc;
   if(INTRO.on){ INTRO.t += dt;
     const kL = TIERS.length-1, kk = Math.min(kL, Math.max(0, (INTRO.t-INTRO_T0)/INTRO_STEP)), k0 = Math.floor(kk), k1 = Math.min(kL, k0+1), fr = kk-k0;
     const dUp = k => { let m = 0; for(let j=0;j<=k;j++) m = Math.max(m, fitD(TIERS[j].id)); return m*1.1; }, d0 = dUp(k0), d1 = dUp(k1);
