@@ -3,7 +3,7 @@
 python3 ref/device-page/make_diag.py soul_architecture_360_pro.html page.html figure.frag
 figure.frag: the finished shader of the figure, saved from linkProgram in an open page."""
 import json, os, re, sys
-s = open(sys.argv[1], encoding='utf-8').read(); inj = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'diag.html'), encoding='utf-8').read()
+s = open(sys.argv[1], encoding='utf-8').read(); inj = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), os.environ.get('PAGE', 'diag.html')), encoding='utf-8').read()
 f = open(sys.argv[3], encoding='utf-8').read()
 def cut(t, name, new):                                        # the same shader with one function emptied
     m = re.search(r'^(?:float|vec[234]|void)\s+' + name + r'\([^)]*\)\s*\{', t, re.M); i = k = m.end(); d = 1
