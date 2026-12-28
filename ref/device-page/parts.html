@@ -1,0 +1,55 @@
+<style>
+#dg{position:fixed;inset:8px;margin:auto;max-width:760px;height:fit-content;max-height:calc(100dvh - 16px);overflow:auto;z-index:9999;background:#0a1038;color:#fff;border:1px solid #5b6bd0;border-radius:18px;padding:12px 20px;font:15px/1.3 Assistant,sans-serif;direction:rtl;box-sizing:border-box}
+#dg h2{margin:0;font-size:20px}#dg p{margin:4px 0}#dg b{color:#ffd65a}#dg ol{margin:6px 0;padding-inline-start:30px;columns:2;column-gap:28px}#dg li{break-inside:avoid}#dg li.bad{color:#ff9c9c;font-weight:700}
+@media(max-width:600px){#dg ol{columns:1}}
+#dg button{font:inherit;font-weight:700;min-height:46px;width:100%;padding:8px 18px;border-radius:12px;border:0;background:#ffd65a;color:#1a1200;cursor:pointer}#dg button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+<section id="dg" aria-live="polite"><h2>איזה חלק מפיל את הציור?</h2><p id="dgT">הדף מצייר כל חלק של המודל לבד, וממשיך הלאה גם אם הציור נופל. זה לוקח דקה עד כמה דקות. חכה עד שכתוב כאן "סיימתי".</p><p id="dgC"></p><ol id="dgL"></ol><button id="dgGo">התחלה</button></section>
+<script>
+{
+// The model starts, but none of its drawings is sent to the card: each is written down (its shaders, numbers and buffers) and then drawn alone, on a canvas of its own.
+const $d = i => document.getElementById(i), sleep = ms => new Promise(r => setTimeout(r, ms)), raf = window.requestAnimationFrame.bind(window), wait = () => new Promise(r => raf(r)), log = window.__dg = [];
+const line = t => { const li = document.createElement('li'); li.textContent = t; $d('dgL').append(li); li.scrollIntoView({block:'nearest'}); return li; };
+const GL = o => { const c = document.createElement('canvas'); c.width = 640; c.height = 480; let why = ''; const s = {lost:false}; c.addEventListener('webglcontextcreationerror', e => why = e.statusMessage || ''); c.addEventListener('webglcontextlost', e => { s.lost = true; s.why = e.statusMessage || ''; }); s.g = c.getContext('webgl2', {antialias:true, alpha:true, powerPreference:'high-performance', ...o}); s.no = () => why; return s; };
+let cx = null, falls = 0;
+async function fresh(){ for(let i = 0; i < 18; i++){ cx = GL(); if(cx.g){ await sleep(300); if(!cx.lost && !cx.g.isContextLost()) return true; } $d('dgT').textContent = `הדפדפן עוד לא מחזיר את הציור (${cx.no() || 'מחכה'}). מנסה שוב, ${i + 1} מתוך 18. להשאיר את הדף פתוח.`; await sleep(10000); } return false; }
+async function capture(){
+  const out = [], G = WebGL2RenderingContext.prototype; let next = null; window.requestAnimationFrame = f => { next = f; return 1; };
+  const kinds = {drawArrays:a => ({mode:a[0], first:a[1], count:a[2], inst:0}), drawElements:a => ({mode:a[0], count:a[1], type:a[2], off:a[3], inst:0}), drawArraysInstanced:a => ({mode:a[0], first:a[1], count:a[2], inst:a[3]}), drawElementsInstanced:a => ({mode:a[0], count:a[1], type:a[2], off:a[3], inst:a[4]})}, keep = {}, src = new Map();
+  { const f = G.linkProgram; keep.linkProgram = f; G.linkProgram = function(p){ src.set(p, this.getAttachedShaders(p).map(x => this.getShaderSource(x))); return f.call(this, p); }; }
+  // the bytes are kept from the moment they are handed over, so nothing is read back from the card
+  const bytes = new Map(); { const f = G.bufferData; keep.bufferData = f; G.bufferData = function(t, d, ...r){ const b = this.getParameter(t === this.ARRAY_BUFFER ? this.ARRAY_BUFFER_BINDING : this.ELEMENT_ARRAY_BUFFER_BINDING); if(b && d && d.buffer) bytes.set(b, d.slice()); return f.call(this, t, d, ...r); }; }
+  for(const n in kinds){ keep[n] = G[n]; G[n] = function(...a){ const g = this, p = g.getParameter(g.CURRENT_PROGRAM), d = kinds[n](a); d.src = src.get(p); d.at = []; d.un = [];
+    for(let i = 0; i < g.getProgramParameter(p, g.ACTIVE_ATTRIBUTES); i++){ const x = g.getActiveAttrib(p, i), l = g.getAttribLocation(p, x.name); if(l < 0) continue; const on = g.getVertexAttrib(l, g.VERTEX_ATTRIB_ARRAY_ENABLED), b = on && g.getVertexAttrib(l, g.VERTEX_ATTRIB_ARRAY_BUFFER_BINDING); d.at.push({name:x.name, data:b ? bytes.get(b) : null, size:g.getVertexAttrib(l, g.VERTEX_ATTRIB_ARRAY_SIZE), div:g.getVertexAttrib(l, g.VERTEX_ATTRIB_ARRAY_DIVISOR)}); }
+    for(let i = 0; i < g.getProgramParameter(p, g.ACTIVE_UNIFORMS); i++){ const x = g.getActiveUniform(p, i); for(let k = 0; k < x.size; k++){ const nm = x.size > 1 ? x.name.replace(/\[0\]$/, `[${k}]`) : x.name, l = g.getUniformLocation(p, nm); if(l) d.un.push([nm, x.type, g.getUniform(p, l)]); } }
+    if(d.type) d.index = bytes.get(g.getParameter(g.ELEMENT_ARRAY_BUFFER_BINDING)); d.blend = g.isEnabled(g.BLEND) && [g.BLEND_SRC_RGB, g.BLEND_DST_RGB, g.BLEND_SRC_ALPHA, g.BLEND_DST_ALPHA].map(e => g.getParameter(e)); d.eq = g.getParameter(g.BLEND_EQUATION_RGB); d.depth = g.isEnabled(g.DEPTH_TEST); out.push(d); }; }
+  const s = document.createElement('script'); s.textContent = $d('dgApp').textContent; document.body.append(s); for(let i = 0; !next && i < 600; i++) await wait();
+  for(let i = 0; $d('load') && !$d('load').classList.contains('err') && i < 4000; i++){ await wait(); if(next){ const f = next; next = null; f(performance.now()); } }
+  for(const n in keep) G[n] = keep[n]; return out; }
+const TY = g => ({[g.FLOAT]:'1f', [g.INT]:'1i', [g.BOOL]:'1i', [g.SAMPLER_2D]:'1i', [g.FLOAT_VEC2]:'2fv', [g.FLOAT_VEC3]:'3fv', [g.FLOAT_VEC4]:'4fv', [g.FLOAT_MAT3]:'M3', [g.FLOAT_MAT4]:'M4'});
+async function draw(d, full){
+  const g = cx.g, p = g.createProgram(), T = TY(g); d.src.forEach((s, i) => { const x = g.createShader(i ? g.FRAGMENT_SHADER : g.VERTEX_SHADER); g.shaderSource(x, s); g.compileShader(x); g.attachShader(p, x); }); const E = g.getExtension('KHR_parallel_shader_compile'), a = performance.now(); g.linkProgram(p);
+  while(E && !g.getProgramParameter(p, E.COMPLETION_STATUS_KHR) && !cx.lost && performance.now() - a < 90000) await sleep(20); if(cx.lost) return 'בהכנה'; if(!g.getProgramParameter(p, g.LINK_STATUS) && !g.isContextLost()) return ['לא נבנה: ' + String(g.getProgramInfoLog(p)).slice(0, 80)]; const pre = performance.now() - a;
+  await sleep(150); if(cx.lost) return 'בהכנה'; g.useProgram(p); g.bindVertexArray(g.createVertexArray()); for(const x of d.at){ const l = g.getAttribLocation(p, x.name); if(l < 0 || !x.data) continue; g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, x.data, g.STATIC_DRAW); g.enableVertexAttribArray(l); g.vertexAttribPointer(l, x.size, g.FLOAT, false, 0, 0); g.vertexAttribDivisor(l, x.div); }
+  if(d.index){ g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ELEMENT_ARRAY_BUFFER, d.index, g.STATIC_DRAW); }
+  for(const [n, t, v] of d.un){ const l = g.getUniformLocation(p, n), k = T[t]; if(!l || !k) continue; k === 'M3' ? g.uniformMatrix3fv(l, false, v) : k === 'M4' ? g.uniformMatrix4fv(l, false, v) : g['uniform' + k](l, v); }
+  if(d.blend){ g.enable(g.BLEND); g.blendFuncSeparate(...d.blend); g.blendEquation(d.eq); }else g.disable(g.BLEND); d.depth ? g.enable(g.DEPTH_TEST) : g.disable(g.DEPTH_TEST); g.viewport(0, 0, 640, 480); g.scissor(0, 0, 1, 1); let ms = 0;
+  for(const all of full ? [0, 1] : [0]){ all ? g.disable(g.SCISSOR_TEST) : g.enable(g.SCISSOR_TEST); await wait(); const b = performance.now(); if(d.type) d.inst ? g.drawElementsInstanced(d.mode, d.count, d.type, d.off, d.inst) : g.drawElements(d.mode, d.count, d.type, d.off); else d.inst ? g.drawArraysInstanced(d.mode, d.first, d.count, d.inst) : g.drawArrays(d.mode, d.first, d.count);
+    g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); ms = performance.now() - b; if(window.__lose && window.__lose(d.name)) g.getExtension('WEBGL_lose_context').loseContext(); await sleep(400); if(cx.lost || g.isContextLost()) return all ? 'בציור מלא' : 'בנקודה אחת'; }
+  const e = g.getError(); return [`${(pre/1000).toFixed(1)} שנ׳, ${ms.toFixed(0)} אלפיות${e ? ', שגיאה ' + e : ''}`]; }
+const SIMPLE = 'void main(){ gl_FragColor=vec4(.2,.2,.2,.2); }', cutMain = (s, m) => s.slice(0, s.lastIndexOf('void main()')) + m;
+async function run(){
+  $d('dgGo').remove(); const st = $d('stage'), c0 = GL(); if(c0.g){ const e = c0.g.getExtension('WEBGL_debug_renderer_info'); $d('dgC').textContent = c0.g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : c0.g.RENDERER) + ' · ' + ((navigator.userAgent.match(/Chrome\/[\d.]+/) || [''])[0]) + ` · ${st.clientWidth}×${st.clientHeight}×${devicePixelRatio}`; }
+  if(!await fresh()) return void ($d('dgT').innerHTML = `<b>סיימתי. הדפדפן לא נותן לצייר בכלל: ${cx.no()}</b><br>צלם מסך ושלח לי.`);
+  const L = await capture(); if(!L.length) return void ($d('dgT').innerHTML = '<b>סיימתי. המודל לא נפתח.</b><br>צלם מסך ושלח לי.');
+  if(cx.lost) line('הציור נפל כבר כשהמודל נפתח, בלי לצייר').className = 'bad'; const jobs = [], late = [], end = [];
+  L.forEach((d, i) => { const v = d.src[0], f = d.src[1], q = /k\*\.052/.test(v) ? 'ביצת הזהב' : /attribute vec3 q;/.test(v) ? 'גרגרי המרידיאנים' : /float bodyD/.test(f) ? 'הדמות' : ''; d.name = `${i + 1}${q ? ' ' + q : ''}`;
+    if(!q) jobs.push(d); else if(q === 'הדמות') end.push(d); else { late.push({...d, name:d.name + ', צבע אחיד', src:[v, cutMain(f, SIMPLE)]});
+      late.push(q === 'ביצת הזהב' ? {...d, name:d.name + ', בלי סלסול', src:[v.replace(/p\+=\.012\*s\*cross\([^;]*;/, ''), f]} : {...d, name:d.name + ', בלי הזזה', src:[v.replace(/vec3 p=position\+normalize\([^;]*;/, 'vec3 p=position;'), f]}); late.push(d); } });
+  late.sort((a, b) => /סלסול|הזזה|אחיד/.test(b.name) - /סלסול|הזזה|אחיד/.test(a.name));
+  for(const d of [...jobs, ...late, ...end]){ $d('dgT').textContent = `בודק את חלק ${d.name}. להשאיר את הדף פתוח.`; if(cx.lost && !await fresh()){ line('הדפדפן הפסיק לתת לצייר').className = 'bad'; break; } const li = line(`${d.name}…`), r = await draw(d, true);
+    if(typeof r === 'string'){ falls++; li.className = 'bad'; li.textContent = `${d.name}: נפל ${r}${cx.why ? ' (' + cx.why + ')' : ''}`; cx.lost = true; }else li.textContent = `${d.name}: ${r[0]}`; log.push(li.textContent); if(falls > 4) break; }
+  $d('dgT').innerHTML = `<b>סיימתי. ${falls ? 'נפילות: ' + falls : 'כל החלקים החזיקו לבד'}.</b> צלם מסך ושלח לי.`; window.__dgEnd = true; }
+$d('dgGo').onclick = () => run().catch(e => { $d('dgT').innerHTML = '<b></b><br>צלם מסך ושלח לי.'; $d('dgT').firstChild.textContent = 'סיימתי, עם תקלה בבדיקה: ' + e.message; window.__dgEnd = true; });
+}
+</script>
