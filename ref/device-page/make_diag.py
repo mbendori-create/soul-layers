@@ -11,6 +11,8 @@ def cut(t, name, new):                                        # the same shader 
     return t[:i] + new + t[k-1:]
 A = lambda t: cut(t, 'bodyD', 'return bodyC(p);'); C = lambda t: cut(t, 'shade', 'fr=0.;return n;')
 inj = inj.replace('/*FIG*/null', json.dumps([['בלי פרטים ובלי עור', A(C(f))], ['בלי פרטים', A(f)], ['בלי עור', C(f)], ['שלמה', f]], ensure_ascii=False).replace('</', '<\\/'))
+here = os.path.dirname(os.path.abspath(__file__)); old = lambda n: [open(f'{here}/old-dots/{n}.{e}', encoding='utf-8').read() for e in ('vert', 'frag')]
+inj = inj.replace('/*OLD*/null', json.dumps({n: old(n) for n in ('egg', 'meridians')}).replace('</', '<\\/'))
 def put(a, b):
     global s
     assert s.count(a) == 1, a[:60]; s = s.replace(a, b)
